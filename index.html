@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>팀툴</title>
+    <title>롤 내전 팀 짜기 · 전적 기록 | 팀툴</title>
     <meta name="description" content="롤 내전 팀 짜기의 모든 것. 라이엇 계정 연동으로 티어를 자동으로 불러와 점수를 계산하고, 자동 팀 분배로 5:5 밸런스를 맞추세요. 내전 전적·승률·듀오 순위 기록, 경매 드래프트, 포인트·출석·오늘의 운세·사다리타기까지. 설치·회원가입 없이 무료."/>
     <meta name="keywords" content="팀툴, 롤 내전, 롤 팀 짜기, 롤 팀 밸런스, 롤 내전 사이트, 롤 내전 팀 짜기, 팀 빌더, 5대5 팀짜기, 롤 스크림, 사내전, 내전 전적, 내전 기록, 듀오 승률, 롤 경매, 롤 옥션, 경매 내전, 롤 팀 랜덤, 자동 팀 분배, 티어 자동, 롤 운세, 오늘의 운세 롤, 사다리타기, 내전 포인트, 리그오브레전드 내전, LoL 내전, 롤 밸런스 팀, 디스코드 내전"/>
     <link rel="canonical" href="https://lol-teamtool.pages.dev/" />
@@ -38,142 +38,122 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
     }
     </script>
-    <!-- FAQ 구조화 데이터 (검색 리치 결과) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "롤 내전 팀을 어떻게 공정하게 짜나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "라이엇 계정을 등록하면 실제 랭크 티어·최근 활동량·승률로 참가자별 점수를 자동 계산합니다. 자동 팀 분배 버튼 한 번으로 팀 간 총점 차이를 최소화하고, 체감과 다르면 점수를 직접 조절할 수도 있습니다. 라인별 캐리 영향력 가중치까지 반영해 5:5에 가까운 팀을 만듭니다." } },
-        { "@type": "Question", "name": "회원가입이나 설치가 필요한가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 브라우저에서 바로 사용하며 팀 빌더는 로그인 없이 이용합니다. 내전 기록은 그룹 참여 코드로 모임을 구분합니다." } },
-        { "@type": "Question", "name": "롤 계정 비밀번호를 입력해야 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 비밀번호는 요구하지 않으며 라이엇 ID(게임명#태그)만으로 공개 전적·랭크 정보를 조회합니다." } },
-        { "@type": "Question", "name": "팀툴은 무료인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네. 모든 기능이 무료이며 운영은 광고로만 유지됩니다. 참가비·상금·가상 화폐 같은 결제 요소는 없습니다." } }
-      ]
-    }
-    </script>
     <meta name="theme-color" content="#1A1A2A" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" href="/team_icon.png" />
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
 
+    <meta name="google-adsense-account" content="ca-pub-1494698073875494" />
     <meta name="google-site-verification" content="L-PWqIBgj6ZXYd5y2_ZDTblifVCOpHwfzHmEFEQOX6g" />
 
     <!-- Pretendard: 한글 UI 표준 폰트. 로드 실패 시 시스템 폰트로 폴백 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
     <style>
-      /* 앱 로드 전 스플래시(#boot-splash) 전용 스타일 — 마운트되면 통째로 교체된다. 다크 전용 */
-      body { background: #222831; color: #FFFFFF; }
-      #boot-splash {
+      body {
+        margin: 0;
+        background: #222831;
+        color: #fff;
+        font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+      }
+      .tool-shell { display: flex; flex-direction: column; }
+      .tool-shell:has([data-view="builder"]) { min-height: 100svh; }
+      @media (min-width: 1100px) {
+        .tool-shell:has([data-view="builder"]) { height: 100svh; }
+      }
+      #root { display: flex; flex: 1; min-height: 0; flex-direction: column; align-items: center; }
+      #root:empty { display: none; }
+      .site-header {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.75rem 2rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.375rem 1rem;
+      }
+      .site-header h1 { margin: 0; font-size: 1.15rem; }
+      .site-header nav { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.875rem; }
+      .site-header a, #teamtool-info a { color: #dfd0b8; }
+      #teamtool-info {
         max-width: 680px;
         margin: 0 auto;
-        padding: 56px 20px 40px;
-        font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+        padding: 2rem 1.25rem 3rem;
         line-height: 1.7;
         font-size: 0.95rem;
       }
-      #boot-splash h1 { font-size: 1.5rem; margin-bottom: 6px; }
-      #boot-splash h2 { font-size: 1.15rem; margin: 26px 0 8px; }
-      #boot-splash .lead { font-size: 1rem; }
-      #boot-splash .feat { list-style: none; padding-left: 0; }
-      #boot-splash .feat li { margin: 8px 0; }
-      #boot-splash strong { opacity: 1; }
-      #boot-splash .loading {
-        display: flex; align-items: center; gap: 10px;
-        margin: 18px 0 26px; font-size: 0.9rem; opacity: 0.75;
-      }
-      #boot-splash .spinner {
-        width: 16px; height: 16px; border-radius: 50%;
-        border: 2px solid currentColor; border-top-color: transparent;
-        animation: boot-spin 0.8s linear infinite;
-      }
-      @keyframes boot-spin { to { transform: rotate(360deg); } }
-      #boot-splash p, #boot-splash li { opacity: 0.82; }
-      #boot-splash ul { padding-left: 20px; margin: 10px 0; }
-      #boot-splash a { color: inherit; }
-      #boot-splash .fineprint { font-size: 0.72rem; opacity: 0.5; margin-top: 22px; }
+      #teamtool-info h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+      #teamtool-info h2:first-child { margin-top: 0; }
+      #teamtool-info p, #teamtool-info li { margin: 0.5rem 0; }
+      #teamtool-info ul, #teamtool-info ol { padding-left: 1.25rem; }
+      #teamtool-info footer { margin-top: 1.5rem; font-size: 0.8rem; }
+      #teamtool-info .adsbygoogle { display: block; }
     </style>
   </head>
   <body>
-    <div id="root">
-      <!-- React 마운트 전 스플래시 + 정적 콘텐츠 — 검색엔진/심사 크롤러가 읽는 영역 (앱 로드 시 교체됨) -->
-      <div id="boot-splash">
-        <h1>팀툴</h1>
-        <div class="loading"><span class="spinner"></span>앱을 불러오는 중입니다…</div>
+    <div class="tool-shell">
+      <header class="site-header">
+        <h1>팀툴 · 롤 내전 팀 짜기</h1>
+        <nav aria-label="팀툴 안내">
+          <a href="#teamtool-info">팀 짜는 방법</a>
+          <a href="/guide.html">사용법</a>
+          <a href="/articles.html">내전 가이드</a>
+        </nav>
+      </header>
+      <div id="root"></div>
+    </div>
 
-        <p class="lead">
-          “팀 밸런스 누가 맞출래?” — 내전 시작 전 가장 오래 걸리는 그 10분을 팀툴이 대신합니다.
-          팀툴(lol_teamtool)은 친구, 대학 동아리, 직장 동료, 디스코드 커뮤니티의
-          <strong>리그 오브 레전드 내전</strong>(사내전·스크림·커스텀 게임)을 위한 무료 웹 도구입니다.
-          라이엇 계정만 등록하면 <strong>티어를 자동으로 불러와 점수를 계산</strong>하고, 버튼 한 번으로
-          <strong>총점이 비슷한 팀</strong>을 짜 드립니다. 전적 기록, 경매 드래프트, 포인트 놀이터까지 —
-          설치도 회원가입도 없이 PC·모바일 브라우저에서 바로 씁니다.
-        </p>
+    <section id="teamtool-info" aria-labelledby="teamtool-info-title">
+      <h2 id="teamtool-info-title">롤 내전 팀을 짜는 방법</h2>
+      <p>
+        팀툴은 리그 오브 레전드 내전에서 참가자를 팀으로 나누고 경기 결과를 기록하는 무료 도구입니다.
+        친구끼리 5대5로 한 판 할 때는 이름만 넣으면 됩니다. 정기적으로 내전을 연다면
+        그룹을 만들어 라이엇 ID(게임명#태그)와 경기 기록을 관리할 수 있습니다.
+      </p>
+      <ol>
+        <li>하단 입력칸에 참가자 이름을 띄어쓰기로 구분해 넣고 Enter를 누릅니다. 희망 포지션이 있다면 이름 카드를 해당 라인의 희망 칸에 끌어 놓으세요. 라이엇 ID가 없는 참가자의 티어와 점수는 이름을 우클릭해 조정할 수 있습니다.</li>
+        <li><strong>자동 분배</strong>를 누르면 팀 점수와 맞라인 격차, 희망 포지션을 고려해 배치를 제안합니다. 점수는 랭크 티어·LP를 기준으로 하고, 조회할 수 있는 경우 최근 게임 수와 승률도 반영합니다.</li>
+        <li>팀 총점이 비슷해도 같은 라인의 실력 차이가 크면 경기에서 체감 격차가 생길 수 있습니다. 분배 후에는 총점과 맞라인을 함께 확인하고 필요하면 카드를 옮기세요. 최종 배치는 이미지로 복사해 공유할 수 있습니다.</li>
+      </ol>
 
-        <h2>팀툴로 할 수 있는 것</h2>
-        <ul class="feat">
-          <li><strong>팀 빌더</strong> — 그룹에 등록된 라이엇 계정에서 티어·최근 활동량·승률을 자동으로 가져와 참가자별 점수를 계산합니다. 아이언부터 챌린저까지 티어 휘장이 붙은 카드를 드래그해 배치하고, <strong>자동 팀 분배</strong>로 팀 간 총점 차이를 최소화하세요. 팀 수는 2~6팀까지, 점수는 수동 조절도 가능합니다. 완성된 팀 화면은 이미지로 복사해 디스코드에 바로 공유할 수 있습니다.</li>
-          <li><strong>내전 기록</strong> — 그룹 참여 코드로 모임을 만들고 라이엇 ID를 등록하면 커스텀 게임 전적이 자동으로 쌓입니다. 참가자별 승률 순위, 듀오 승률, 챔피언별 성적, 경기별 상세 스코어보드(KDA·아이템·딜량), 잔디밭 활동 달력까지 — 우리 모임의 역사가 데이터로 남습니다.</li>
-          <li><strong>롤 경매(옥션)</strong> — 포인트로 선수를 낙찰받는 경매 드래프트. 사회자가 진행하는 중앙 방식과 팀장들이 각자 접속해 실시간 입찰하는 방식을 모두 지원하며, 타이머·유찰 라운드·라인 중복 금지 규칙을 자유롭게 설정합니다.</li>
-          <li><strong>포인트 놀이터</strong> — 내전에서 이기면 포인트가 쌓입니다. 출석 체크로 모으고, 동전 던지기·룰렛·슬롯머신 같은 미니게임으로 불리고(때로는 잃고), 칭호와 이름표 테두리를 사서 순위표를 꾸미세요. 화면 어딘가 숨은 1픽셀 보물을 찾으면 보너스도 있습니다. 모든 포인트는 무료 게임 점수이며 현금과 무관합니다.</li>
-          <li><strong>오늘의 운세 · 사다리타기</strong> — “오늘 랭크 돌려도 될까?”는 운세에게 물어보고, 벌칙자는 사다리타기로 공정하게 정하세요.</li>
-        </ul>
+      <h2>다음 내전을 준비할 때</h2>
+      <p>
+        10명보다 많이 모였다면 대기 인원의 교대 순서를 미리 정하세요. 밴픽 방식과 재경기 조건도 첫 경기 전에 합의해 두면
+        진행이 쉬워집니다. 참가자가 많아 여러 팀을 꾸릴 때는 <a href="/auction-guide.html">경매 드래프트</a>에서
+        팀장별 예산과 입찰 시간을 정하고 선수를 나눌 수 있습니다.
+      </p>
+      <p>
+        정기 내전이라면 <strong>내전 기록</strong>에서 경기별 전적과 참가자·듀오 승률을 모아 보세요.
+        두 사람이 몇 경기 함께 뛰었는지도 같이 보면, 몇 판의 결과만으로 팀 조합을 판단하는 일을 줄일 수 있습니다.
+      </p>
 
-        <h2>롤 내전 팀은 어떻게 짜야 공정할까?</h2>
+      <h2>가이드와 자주 묻는 질문</h2>
+      <p>팀 빌더는 회원가입 없이 쓸 수 있습니다. 랭크 조회에는 라이엇 ID만 쓰며 롤 계정 비밀번호를 입력할 필요가 없습니다.</p>
+      <ul>
+        <li><a href="/guide.html">팀 빌더·내전 기록 사용법</a></li>
+        <li><a href="/balance-theory.html">팀 점수 계산과 맞라인 밸런스</a></li>
+        <li><a href="/recruit-template.html">디스코드 내전 모집 공지 템플릿</a></li>
+        <li><a href="/articles.html">밴픽·대진·운영 가이드 모음</a> · <a href="/faq.html">자주 묻는 질문</a></li>
+      </ul>
+
+      <ins class="adsbygoogle"
+           data-ad-client="ca-pub-1494698073875494"
+           data-ad-slot="6344413074"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+
+      <footer>
+        <p><a href="/about.html">팀툴 소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="mailto:pogooo1103@gmail.com">문의·건의</a></p>
         <p>
-          내전에서 가장 흔한 불만은 “팀 밸런스가 안 맞는다”입니다. 티어만 보고 나누면 체감과 어긋나기 쉽습니다.
-          랭크 티어는 누적 지표라 <strong>오래 쉰 사람의 실제 폼</strong>을 반영하지 못하고, 같은 티어라도
-          승률이 높은 상승세와 하락세는 실력이 다르며, 라인마다 <strong>캐리 영향력</strong>도 다르기 때문입니다.
-          팀툴의 점수 알고리즘은 티어·디비전·LP를 연속 점수로 펴고, 최근 30일 게임 수로 녹슨 폼을 감점하고,
-          승률로 상승세를 보정하며, 실력대별 라인 가중치(저티어 정글·미드 강세, 고티어 서포터·원딜 재평가)까지 반영합니다.
-          계산이 체감과 다르면 점수를 직접 고칠 수 있습니다 — 도구는 숫자를 제시하고, 결정은 주최자가 합니다.
-        </p>
-
-        <h2>내전 운영, 이렇게 하면 편합니다</h2>
-        <p>
-          첫째, <strong>모집</strong>은 시작 시간을 못박고 대기 인원까지 받아 노쇼에 대비하세요.
-          둘째, <strong>규칙</strong>(밴픽 방식·재경기 기준)은 시작 전에 합의해야 분쟁이 없습니다.
-          셋째, <strong>밸런스</strong>는 한 판 끝날 때마다 기록을 보고 미세 조정하는 것이 정답입니다.
-          팀툴의 전적 기록을 쓰면 누가 요즘 강한지, 어떤 듀오가 사기인지 데이터로 보이므로
-          다음 판 팀 배분이 훨씬 쉬워집니다. 승리 팀에게는 포인트가 자동 지급되어 참가 동기도 생깁니다.
-        </p>
-
-        <h2>자주 묻는 질문</h2>
-        <p><strong>Q. 회원가입이나 설치가 필요한가요?</strong><br />
-          아니요. 브라우저에서 바로 사용하며, 팀 빌더는 로그인 없이 이용할 수 있습니다. 내전 기록은 그룹 참여 코드로 모임을 구분합니다.</p>
-        <p><strong>Q. 롤 계정 비밀번호를 입력하나요?</strong><br />
-          아니요. 비밀번호는 절대 요구하지 않습니다. 라이엇 ID(게임명#태그)만 등록하면 공개된 전적·랭크 정보만 조회합니다.</p>
-        <p><strong>Q. 모바일에서도 되나요?</strong><br />
-          네. 스마트폰·태블릿 브라우저에서도 동작하며, 팀장이 각자 접속하는 경매 방식도 모바일에서 참여할 수 있습니다.</p>
-        <p><strong>Q. 완전히 무료인가요?</strong><br />
-          네. 모든 기능이 무료이며, 운영은 광고로만 유지됩니다. 참가비·상금·결제 요소는 없습니다.
-          포인트와 미니게임 역시 재미를 위한 무료 게임 점수일 뿐, 현금으로 바꾸거나 구매할 수 없습니다.</p>
-        <p><strong>Q. 티어가 자동으로 뜨려면 어떻게 하나요?</strong><br />
-          내전 기록 탭에서 그룹을 만들고 참가자마다 라이엇 ID(게임명#태그)를 등록하면, 팀 빌더가 랭크 티어와
-          최근 활동량을 자동으로 불러와 점수를 계산합니다. 계정이 없는 참가자는 우클릭으로 티어를 직접 지정하면 됩니다.</p>
-
-        <h2>더 알아보기</h2>
-        <ul>
-          <li><a href="/articles.html">내전 아티클 모음</a> — 밴픽 선택, 대진 방식, 밸런싱 이론, 분쟁 중재까지 운영 노하우 전체</li>
-          <li><a href="/guide.html">사용법 가이드</a> — 팀 빌더·기록·경매·포인트 화면별 사용 방법</li>
-          <li><a href="/tips.html">내전 운영 가이드</a> — 모집·규칙·밸런스 조정 기본기</li>
-          <li><a href="/balance-theory.html">팀 밸런싱 이론</a> — 티어 점수화와 라인 가중치의 근거</li>
-          <li><a href="/recruit-template.html">모집 공지 템플릿</a> — 복붙해서 쓰는 디스코드 공지 3종</li>
-          <li><a href="/faq.html">자주 묻는 질문</a> · <a href="/about.html">팀툴 소개</a> · <a href="/privacy.html">개인정보처리방침</a></li>
-        </ul>
-
-        <p>문의·건의: <a href="mailto:pogooo1103@gmail.com">pogooo1103@gmail.com</a></p>
-        <p class="fineprint">
           팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
           리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
         </p>
-      </div>
-    </div>
+      </footer>
+    </section>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

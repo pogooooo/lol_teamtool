@@ -75,19 +75,22 @@
 
 ### 2.2 무스크롤 규칙 (팀 빌딩 화면)
 
-- **팀 빌딩 탭은 어떤 화면 높이에서도 세로 스크롤이 생기면 안 된다.**
-  `AppContainer`에 `$fitViewport`를 주면 `height: 100vh; overflow: hidden`이 적용된다.
+- 넓은 화면에서는 팀 빌더가 첫 화면 안에 들어온다. 상단 안내와 `AppContainer`를 담은
+  `.tool-shell`이 높이 `100svh`를 사용한다.
+- 좁은 화면에서 입력창과 최근 이름 목록에 공간이 더 필요하면 자연스럽게 세로로 늘어난다.
 - 팀 빌딩 탭에 요소를 추가할 때는 고정 높이 대신 위 CSS 변수를 사용해 화면 높이에 따라 축소되게 한다.
 - 내전 기록 등 다른 탭은 세로 스크롤 허용.
 
 ### 2.3 페이지 구조
 
 ```
-PageWrapper (가운데 정렬, 좌우 광고 사이드바 160px — 1200px 미만에서 숨김)
-└─ AppContainer (max-width 800px)
-   ├─ AppHeader (테마 토글, absolute)
-   ├─ TabBar (팀 빌더 | 내전 기록)
-   └─ 탭 콘텐츠
+.tool-shell
+├─ 사이트 제목과 가이드 링크
+└─ #root (React)
+   └─ AppContainer (max-width 1200px)
+      ├─ TabBar
+      └─ 탭 콘텐츠
+#teamtool-info (사용법·가이드 링크·광고)
 ```
 
 ## 3. 컴포넌트 규칙

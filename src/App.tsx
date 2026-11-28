@@ -5,8 +5,6 @@ import {
     GlobalStyle,
     darkTheme,
     AppContainer,
-    PageWrapper,
-    AdContainer,
     TabBar,
     TabButton,
     BuilderLayout,
@@ -21,7 +19,6 @@ import { TierPool } from './components/TierPool';
 import { LaneDisplay } from './components/LaneDisplay';
 import { PlayerInput } from './components/PlayerInput';
 import { AprilFoolsChat } from './components/AprilFoolsChat';
-import { AdSense } from './components/AdSense';
 import { MatchHistory } from './components/MatchHistory';
 import { AuctionTab } from './components/AuctionTab';
 import { FeedbackModal } from './components/FeedbackModal';
@@ -49,14 +46,11 @@ const App = () => {
     const [showFeedback, setShowFeedback] = useState(false);
 
     useEffect(() => {
-        const onHashChange = () => setView(viewFromHash());
+        const onHashChange = () => {
+            if (window.location.hash !== '#teamtool-info') setView(viewFromHash());
+        };
         window.addEventListener('hashchange', onHashChange);
         return () => window.removeEventListener('hashchange', onHashChange);
-    }, []);
-
-    // 부팅 스플래시 테마(index.html의 data-boot)는 마운트 후 제거 — 이후에는 앱 테마가 배경을 결정한다
-    useEffect(() => {
-        delete document.documentElement.dataset.boot;
     }, []);
 
     const go = (next: View) => { window.location.hash = HASH[next]; };
@@ -67,68 +61,57 @@ const App = () => {
             <AppContextMenu />
             <AprilFoolsChat />
 
-            <PageWrapper>
-                <AdContainer>
-                    <AdSense />
-                </AdContainer>
+            <AppContainer data-view={view}>
+                <TabBar>
+                    <TabButton
+                        $active={view === 'builder'}
+                        onClick={() => go('builder')}
+                    >
+                        팀 빌더
+                    </TabButton>
+                    <TabButton
+                        $active={view === 'history'}
+                        onClick={() => go('history')}
+                    >
+                        내전 기록
+                    </TabButton>
+                    <TabButton
+                        $active={view === 'auction'}
+                        onClick={() => go('auction')}
+                    >
+                        경매
+                    </TabButton>
+                    <TabButton $active={view === 'points'} onClick={() => go('points')}>포인트</TabButton>
+                    <TabButton $active={view === 'ladder'} onClick={() => go('ladder')}>운세·사다리</TabButton>
+                    {/* 그룹 배지 + 테마 버튼 — 탭 바 오른쪽 인라인 배치 */}
+                    <AppHeader />
+                </TabBar>
 
-                {/* 팀 빌딩 화면은 스크롤 없이 100vh 안에 들어가야 한다 (DESIGN.md) */}
-                <AppContainer $fitViewport={view === 'builder'}>
-                    <TabBar>
-                        <TabButton
-                            $active={view === 'builder'}
-                            onClick={() => go('builder')}
-                        >
-                            팀 빌더
-                        </TabButton>
-                        <TabButton
-                            $active={view === 'history'}
-                            onClick={() => go('history')}
-                        >
-                            내전 기록
-                        </TabButton>
-                        <TabButton
-                            $active={view === 'auction'}
-                            onClick={() => go('auction')}
-                        >
-                            경매
-                        </TabButton>
-                        <TabButton $active={view === 'points'} onClick={() => go('points')}>포인트</TabButton>
-                        <TabButton $active={view === 'ladder'} onClick={() => go('ladder')}>운세·사다리</TabButton>
-                        {/* 그룹 배지 + 테마 버튼 — 탭 바 오른쪽 인라인 배치 */}
-                        <AppHeader />
-                    </TabBar>
-
-                    {view === 'builder' ? (
-                        <BuilderLayout>
-                            <div className="main">
-                                <TierPool />
-                                <LaneDisplay />
-                                <PlayerInput />
-                                <ActionButtons />
-                            </div>
-                            {/* 최근 이름 + 간단 사용법 — 넓은 화면에서 오른쪽에 상시 표시 */}
-                            <RecentSidePanel>
-                                <h4>최근 이름</h4>
-                                <RecentNamesList />
-                                <BuilderTips />
-                            </RecentSidePanel>
-                        </BuilderLayout>
-                    ) : view === 'history' ? (
-                        <MatchHistory />
-                    ) : view === 'auction' ? (
-                        <AuctionTab />
-                    ) : view === 'points' ? (
-                        <PointsTab />
-                    ) : (
-                        <LadderTab />
-                    )}
-                </AppContainer>
-
-                <AdContainer>
-                    <AdSense />
-                </AdContainer>
-            </PageWrapper>
+                {view === 'builder' ? (
+                    <BuilderLayout>
+                        <div className="main">
+                            <TierPool />
+                            <LaneDisplay />
+                            <PlayerInput />
+                            <ActionButtons />
+                        </div>
+                        {/* 최근 이름 + 간단 사용법 — 넓은 화면에서 오른쪽에 상시 표시 */}
+                        <RecentSidePanel>
+                            <h4>최근 이름</h4>
+                            <RecentNamesList />
+                            <BuilderTips />
+                        </RecentSidePanel>
+                    </BuilderLayout>
+                ) : view === 'history' ? (
+                    <MatchHistory />
+                ) : view === 'auction' ? (
+                    <AuctionTab />
+                ) : view === 'points' ? (
+                    <PointsTab />
+                ) : (
+                    <LadderTab />
+                )}
+            </AppContainer>
 
             <FooterBar>
                 <a href="/guide.html">사용법 가이드</a>

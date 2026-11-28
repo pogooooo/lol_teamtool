@@ -98,38 +98,20 @@ export const GlobalStyle = createGlobalStyle`
     }
 `;
 
-export const PageWrapper = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    width: 100%;
-    min-height: 100vh;
-    gap: 20px;
-`;
-
-export const AdContainer = styled.div`
-    width: 160px;
-    min-width: 160px;
-    flex-shrink: 0;
-    position: sticky;
-    top: 20px;
-
-    @media (max-width: 1200px) {
-        display: none;
-    }
-`;
-
-export const AppContainer = styled.div<{ $fitViewport?: boolean }>`
+export const AppContainer = styled.div`
     display: flex;
     flex-direction: column;
-    height: ${({ $fitViewport }) => ($fitViewport ? '100vh' : 'auto')};
-    min-height: 100vh;
-    overflow: ${({ $fitViewport }) => ($fitViewport ? 'hidden' : 'visible')};
+    flex: 1;
+    min-height: 0;
     padding: 1.25rem 2rem;
     gap: var(--section-gap);
     width: 100%;
     /* 세 탭(팀 빌더·내전 기록·경매) 가로 폭 통일 */
     max-width: 1200px;
+
+    @media (min-width: 1100px) {
+        &[data-view='builder'] { overflow: hidden; }
+    }
 `;
 
 /* 팀 빌더 본문 + 오른쪽 최근 이름 패널 (좁은 화면에서는 패널 숨김 → 입력창 아래 인라인) */
