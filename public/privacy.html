@@ -4,123 +4,104 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>개인정보처리방침 | 팀툴</title>
-    <meta name="description" content="팀툴의 개인정보처리방침입니다. 쿠키, 광고, 로컬 저장소 사용에 대해 안내합니다." />
+    <meta name="description" content="팀툴에서 이름과 배치, 그룹 전적, 포인트, 문의 내용을 저장하는 위치와 삭제 방법, 라이엇·구글 시트 연동 및 광고 쿠키 설정을 안내합니다." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/privacy" />
-    <style>
-        /* DESIGN.md 라이트 팔레트 기준 */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background-color: #F9F8F6;
-            color: #3B352C;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            font-size: 16px;
-            line-height: 1.7;
-        }
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem 4rem;
-        }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .date { color: #8A7D6B; font-size: 0.9rem; margin-bottom: 2rem; }
-        h2 {
-            font-size: 1.2rem;
-            margin: 2rem 0 0.75rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid #D9CFC7;
-        }
-        p, li { color: #3B352C; margin-bottom: 0.5rem; }
-        ul { padding-left: 1.25rem; margin-bottom: 0.5rem; }
-        a { color: #8A7358; font-weight: 600; }
-        .card {
-            background: #EFE9E3;
-            border: 1px solid #D9CFC7;
-            border-radius: 12px;
-            padding: 1rem 1.25rem;
-            margin: 1rem 0;
-        }
-        .back {
-            display: inline-block;
-            margin-top: 2.5rem;
-            padding: 0.6rem 1.2rem;
-            background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%);
-            color: #F9F8F6;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        nav.top { display: flex; gap: 1rem; margin-bottom: 2rem; font-size: 0.9rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/tips.html">내전 운영</a>
-        <a href="/positions.html">포지션 밸런싱</a>
-        <a href="/faq.html">FAQ</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
     <h1>개인정보처리방침</h1>
-    <p class="date">시행일: 2026년 7월 7일</p>
+    <p class="date"><time datetime="2026-12-19">2026년 12월 19일</time> 개정</p>
 
     <p>
-        팀툴(이하 "본 사이트", https://lol-teamtool.pages.dev)은 이용자의 개인정보를
-        중요하게 생각하며, 관련 법령을 준수합니다. 본 방침은 본 사이트가 어떤 정보를 수집하고
-        어떻게 이용하는지 안내합니다.
+        팀툴은 회원가입 없이 이용할 수 있습니다. 팀 빌더의 명단과 배치는 이 브라우저에 저장하고,
+        모임에서 함께 쓰는 참가자 정보와 내전 기록은 팀툴 서버에 저장합니다.
+        그룹에 등록할 때는 참가자에게 어떤 정보를 공유하는지 먼저 알려 주세요.
     </p>
-
-    <h2>1. 수집하는 정보</h2>
+    <h2>브라우저에 남는 정보</h2>
     <ul>
-        <li><strong>직접 입력 정보:</strong> 본 사이트는 회원가입을 요구하지 않습니다. 팀 구성 화면에 입력하는
-            플레이어 이름은 이용자의 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.</li>
-        <li><strong>자동 수집 정보:</strong> 광고 게재 및 서비스 개선 과정에서 쿠키가 사용될 수 있습니다 (아래 2항).</li>
+        <li>명단, 최근 이름, 팀 배치, 팀장 표시, 선택한 그룹과 내 참가자 정보, 경매 진행 상태 등을
+            다음 방문 때 불러오도록 브라우저의 로컬 저장소에 보관합니다.</li>
+        <li>브라우저마다 임의의 식별자를 만들고 팀툴 서버에 요청할 때 함께 보냅니다.
+            서버는 이 식별자와 그룹 참여 기록을 연결해 ‘내 그룹’ 목록을 보여 줍니다.</li>
     </ul>
-    <div class="card">
-        "내전 기록" 기능에서 입력하는 그룹 이름, 참가자 표시명, 라이엇(Riot) 게임 계정 ID(Riot ID)는
-        현재 이용자의 브라우저 로컬 저장소(localStorage)에만 저장되며 서버로 전송되지 않습니다.
-        향후 기기 간 공유를 위한 서버 저장 및 라이엇 공개 전적 데이터 연동이 도입되는 경우,
-        시행 전에 본 방침을 갱신하여 고지합니다.
-    </div>
-
-    <h2>2. 쿠키 및 광고 (Google AdSense)</h2>
+    <h2>모임에서 함께 쓰는 정보</h2>
     <ul>
-        <li>본 사이트는 Google AdSense를 통해 광고를 게재합니다.</li>
-        <li>Google을 포함한 제3자 광고 사업자는 쿠키를 사용하여 이용자의 본 사이트 및 다른 웹사이트
-            방문 기록을 기반으로 맞춤 광고를 게재할 수 있습니다.</li>
-        <li>Google의 광고 쿠키 사용에 대한 자세한 내용은
-            <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener noreferrer">Google 광고 정책</a>에서 확인할 수 있습니다.</li>
-        <li>맞춤 광고를 원하지 않는 경우
-            <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>
-            또는 <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>에서
-            비활성화할 수 있습니다.</li>
+        <li><strong>참가자 관리</strong>에 쓰는 그룹 이름과 참여 코드, 표시명, 계정 정보, 기본·라인별 티어와 메모는
+            서버에 저장합니다. 그룹 선택 중에는 팀 빌더에서 같은 이름의 참가자에게 지정한 티어도 그룹에 반영됩니다.</li>
+        <li><strong>전적과 통계</strong>를 보여 주기 위해 경기 시각, 결과, 참가자별 계정 식별자와 라이엇 ID,
+            챔피언, 포지션, 킬·데스·어시스트 등 경기 상세 데이터를 저장합니다.</li>
+        <li><strong>경매와 포인트</strong> 기능은 그룹 경매의 진행 상태와 입찰, 출석, 포인트 변동, 예측 참여 및
+            보유 아이템 내역을 서버에 저장합니다. 참가자 확인용 PIN은 브라우저와 서버 양쪽에 저장하므로
+            다른 서비스에서 쓰는 비밀번호를 사용하지 마세요.</li>
     </ul>
-
-    <h2>3. 로컬 저장소 (localStorage)</h2>
-    <p>
-        본 사이트는 테마(라이트/다크)·기능 설정과 내전 기록 기능의 그룹·참가자·경기 기록 데이터를
-        이용자의 브라우저 로컬 저장소에 저장합니다. 이 정보는 서버로 전송되지 않으며, 브라우저의
-        사이트 데이터 삭제 기능으로 언제든지 삭제할 수 있습니다.
+    <p class="card">
+        참여 코드를 받은 사람은 그룹에 들어와 명단과 기록을 보고 수정할 수 있습니다.
+        공개 게시판에 코드를 올리거나 참가자 메모에 연락처를 적지 마세요.
     </p>
-
-    <h2>4. 제3자 제공</h2>
+    <h2>외부 서비스와 주고받는 정보</h2>
+    <ul>
+        <li><strong>라이엇 게임즈</strong>에 게임명과 태그를 보내 계정을 확인하고, 계정 고유 식별자(PUUID)를
+            저장해 랭크·전적을 조회합니다. 테스트용 토너먼트 코드를 요청하면 그룹 이름과 경기 설정,
+            입력한 메모 또는 그룹 식별자를 라이엇에 보냅니다. 라이엇 비밀번호는 입력할 필요가 없습니다.</li>
+        <li><strong>구글 시트</strong>를 연결하면 시트 주소를 그룹에 저장합니다. 공유 권한에 따라 서버가 시트에서
+            이름과 티어를 읽고 변경 사항을 다시 쓸 수 있습니다. 그룹을 선택한 채 엑셀 파일을 가져와도
+            표에서 읽은 참가자 정보가 서버에 반영됩니다.</li>
+        <li><strong>문의·건의</strong>를 보내면 본문, 선택한 답장 연락처, 브라우저 식별자, 접수 시각과 메일 전송 결과를
+            서버에 저장합니다. 운영자에게 메일을 전달하기 위해 본문과 연락처를 Web3Forms로 보내며,
+            설정이나 전송 결과에 따라 FormSubmit에도 보낼 수 있습니다.</li>
+    </ul>
+    <h2>광고 쿠키와 맞춤 광고 설정</h2>
     <p>
-        본 사이트는 법령에 따른 요구가 있는 경우를 제외하고 이용자의 정보를 제3자에게 제공하지 않습니다.
-        (광고 게재 과정의 쿠키 사용은 2항 참조)
+        Google AdSense 광고가 표시되는 페이지에서는 브라우저가 페이지 주소와 IP 주소 등을 Google에 보낼 수 있습니다.
+        Google과 다른 광고 사업자는 쿠키를 사용해 광고 효과를 측정하거나 팀툴과 다른 사이트의 방문 기록에 따라
+        맞춤 광고를 제공할 수 있습니다.
+        <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 정보 이용 안내</a>에서
+        자세한 내용을 확인하세요.
     </p>
-
-    <h2>5. 문의</h2>
-    <p>개인정보 처리에 관한 문의는 아래 이메일로 연락해 주세요.</p>
-    <p><strong>이메일:</strong> ghks36912@naver.com</p>
-
-    <h2>6. 방침 변경</h2>
-    <p>본 방침이 변경되는 경우 이 페이지를 통해 고지하며, 시행일을 함께 갱신합니다.</p>
+    <p>
+        <a href="https://adssettings.google.com/">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.
+        다른 참여 업체의 맞춤 광고 쿠키는 <a href="https://www.aboutads.info/choices/">AdChoices</a>에서 관리할 수 있습니다.
+    </p>
+    <h2>저장한 정보를 지우는 방법</h2>
+    <ul>
+        <li><strong>이 기기에서 지우려면</strong> 브라우저 설정에서 팀툴의 사이트 데이터를 삭제하세요.
+            로컬 명단, PIN과 브라우저 식별자가 지워집니다. 서버에 있는 정보는 남으며 다시 입장하려면 참여 코드가 필요합니다.</li>
+        <li><strong>그룹 정보를 바꾸려면</strong> 내전 기록의 ‘참가자 관리’에서 참가자나 계정을 삭제하세요.
+            이전 경기 기록은 별도로 남습니다. 해당 경기를 펼치면 ‘기록 삭제’를 선택할 수 있습니다.</li>
+        <li><strong>그룹에서 나가려면</strong> ‘그룹 전환’ 후 ‘내 그룹’에서 해당 그룹 옆의 ×를 누르세요.
+            서버에 등록된 마지막 참여자가 나가면 그룹과 연결된 참가자·계정·경기 기록이 삭제됩니다.
+            포인트 사용 내역과 문의 등은 별도로 남을 수 있습니다.</li>
+        <li><strong>시트 연동을 중단하려면</strong> ‘엑셀·시트’에서 주소를 비우고 ‘해제’를 누르세요.
+            이미 복사한 데이터와 구글 시트의 원본, 공유 권한은 각각 관리해야 합니다.</li>
+    </ul>
+    <h2>개인정보 문의</h2>
+    <p>
+        정보 확인이나 정정·삭제가 필요하면 팀툴 운영자에게
+        <a href="mailto:ghks36912@naver.com">ghks36912@naver.com</a>으로 문의해 주세요.
+        관련 기능과 요청 사항을 알려 주시고 그룹 참여 코드, PIN, 비밀번호는 보내지 마세요.
+        방침이 바뀌면 이 페이지에 변경 내용과 개정일을 표시합니다.
+    </p>
 
     <a class="back" href="/">← 팀 빌더로 돌아가기</a>
-</div>
+</main>
+<footer class="legal">
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+</footer>
 </body>
 </html>

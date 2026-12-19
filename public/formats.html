@@ -3,84 +3,57 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>10인 내전 대진 방식 총정리 — 단판부터 경매전까지 | 팀툴</title>
-    <meta name="description" content="롤 10인 내전에서 쓸 수 있는 대진 방식을 비교합니다. 단판전, 3판 2선승, 팀 고정 리그전, 경매 드래프트, 멸망전 방식의 장단점과 추천 상황을 정리했습니다." />
-    <meta name="keywords" content="롤 내전 방식, 내전 대진, 경매 내전, 멸망전, 스크림 방식, 팀툴" />
+    <title>10인 팀 편성과 12인 교대 일정 짜기 | 팀툴</title>
+    <meta name="description" content="고정 팀 2선승제와 매판 재편성을 비교하고, 팀장 2명의 지명 순서와 12명이 세 판을 돌릴 때의 대기자 명단을 예시로 확인하세요." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/formats" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #F9F8F6; color: #3B352C; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif; font-size: 16px; line-height: 1.75; }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #D9CFC7; }
-        p, li { margin-bottom: 0.5rem; }
-        ol, ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .card { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .related { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 2.5rem; }
-        .related h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
-        .related a { color: #8A7358; font-weight: 600; text-decoration: none; }
-        .related a:hover { text-decoration: underline; }
-        .back { display: inline-block; margin-top: 2.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%); color: #F9F8F6; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        footer.legal { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: 0.72rem; color: #A99F8F; line-height: 1.6; }
-        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 0.9rem; }
-        th, td { border: 1px solid #D9CFC7; padding: 0.45rem 0.6rem; text-align: left; }
-        th { background: #EFE9E3; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/tips.html">운영 가이드</a>
-        <a href="/articles.html">글 모음</a>
-        <a href="/faq.html">FAQ</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
-    <h1>10인 내전 대진 방식 총정리 — 단판부터 경매전까지</h1>
-    <p class="lead">같은 열 명이라도 대진을 어떻게 짜느냐에 따라 전혀 다른 밤이 됩니다. 방식별 소요 시간과 재미 포인트, 추천 상황을 한 번에 비교합니다.</p>
+    <h1>10인 팀 편성과 12인 교대 일정 짜기</h1>
+    <p class="lead">열 명이 전부 세 판을 하고 싶다면 승패와 관계없이 세 판을 진행하세요. 3판 2선승제는 한 팀이 두 번 연속 이기면 거기서 끝납니다. 이 차이가 대기자에게 몇 경기를 약속할 수 있을지도 결정합니다.</p>
 
-
-    <h2>1. 단판 리셔플 — 기본이자 최다 채택</h2>
-    <p>
-        한 판 끝날 때마다 팀을 다시 섞는 방식입니다. 진 사람도 다음 판엔 다른 팀이 되므로 감정이 쌓이지 않고,
-        늦게 온 사람을 끼워 넣기도 쉽습니다. 단점은 매판 팀을 다시 짜는 시간 — 팀툴의 자동 팀 분배를 쓰면
-        점수 기반으로 몇 초 만에 새 팀이 나오므로 이 단점이 거의 사라집니다.
-    </p>
-    <h2>2. 팀 고정 Bo3 — 리벤지의 재미</h2>
-    <p>
-        같은 팀으로 3판 2선승을 겨루는 방식입니다. 1세트에서 진 팀이 밴픽을 바꿔 설욕하는 그림이 나와
-        “대회 느낌”이 가장 강합니다. 대신 실력 차이가 있으면 3판 내내 일방적일 위험이 있으므로,
-        1세트 후 한 명 트레이드 규칙을 섞는 모임도 많습니다.
-    </p>
-    <h2>3. 경매 드래프트 — 이벤트 데이 특화</h2>
-    <p>
-        팀장 두 명이 가상 포인트로 선수를 낙찰받아 팀을 꾸리는 방식입니다. 경매 자체가 하나의 콘텐츠라서
-        게임 전 30분이 제일 시끄럽고 재미있습니다. 몸값이라는 소재가 놀림거리가 되기 쉬우니 서로 웃어넘길 수 있는
-        친한 모임에서 하세요. 팀툴의 경매 탭이 타이머·유찰·입찰을 자동으로 진행해 줍니다.
-    </p>
-    <h2>4. 멸망전 방식 — 순번 지명 드래프트</h2>
-    <p>
-        팀장들이 번갈아 한 명씩 지명하는 스네이크 드래프트입니다. 경매보다 빠르면서 팀장의 안목이 드러나는 방식.
-        지명 순서(1-2-2-1)만 지키면 대체로 밸런스가 맞습니다. 마지막까지 지명받지 못하는 사람이 민망하지 않도록
-        “마지막 픽 우선 라인 선택권” 같은 보상 규칙을 곁들이면 좋습니다.
-    </p>
-    <h2>5. 무엇을 고를까</h2>
+    <h2>인원이 바뀌는지부터 확인하세요</h2>
     <table>
-        <tr><th>방식</th><th>준비 시간</th><th>추천 상황</th></tr>
-        <tr><td>단판 리셔플</td><td>거의 없음</td><td>평일 저녁, 인원 유동적</td></tr>
-        <tr><td>팀 고정 Bo3</td><td>짧음</td><td>주말, 승부욕 있는 멤버</td></tr>
-        <tr><td>경매 드래프트</td><td>30분</td><td>기념일·이벤트 내전</td></tr>
-        <tr><td>지명 드래프트</td><td>10분</td><td>팀장 자원자가 있을 때</td></tr>
+        <thead><tr><th scope="col">참가 조건</th><th scope="col">진행안</th><th scope="col">모집할 때 알릴 내용</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">10명 전원 끝까지 가능</th><td>팀 고정 2선승</td><td>최소 두 판, 최대 세 판. 2대0이면 종료</td></tr>
+            <tr><th scope="row">한 명이 첫 판 후 퇴장</th><td>단판별 재편성</td><td>두 번째 경기부터 교대할 사람과 대략적인 접속 시각</td></tr>
+            <tr><th scope="row">12명 모두 참가 희망</th><td>세 판 교대제</td><td>매판 두 명씩 대기. 각자 두 판 또는 세 판 참가</td></tr>
+        </tbody>
     </table>
 
+    <h2>팀장 두 명이 여덟 명을 나눠 뽑는다면</h2>
+    <p>팀장 A와 B를 각각 한 팀에 미리 넣고, 남은 여덟 명은 두 사람씩 네 번에 걸쳐 지명합니다. 매 차례 먼저 고르는 사람을 바꾸면 아래 순서가 됩니다.</p>
+    <div class="card">
+        <p><strong>지명 순서</strong>　A·B → B·A → A·B → B·A</p>
+        <p>A팀은 1·4·5·8번째, B팀은 2·3·6·7번째 선수를 고릅니다. 두 팀 모두 팀장까지 다섯 명입니다.</p>
+    </div>
+    <p>두 팀장이 모두 탑이고 정글을 맡을 수 있는 사람이 두 명뿐이라면, 각 팀에서 정글을 한 명씩만 뽑기로 합의하세요. 지명 순서를 번갈아도 한 팀에 두 명이 몰릴 수 있습니다. <a href="/#/builder">팀 빌더</a>에서 양쪽 빈자리를 보면서 지명한 이름을 옮기세요.</p>
+    <p>지명 순서 대신 팀별 예산으로 선수를 뽑고 싶으면 <a href="/auction-guide">경매 진행법</a>을 참고하세요. 팀을 정한 뒤에는 같은 방식으로 단판이나 2선승제를 진행할 수 있습니다.</p>
+
+    <h2>12명으로 세 판을 돌리는 교대표</h2>
+    <p>세 판에는 출전 자리가 30개입니다. 전원이 두 판씩 출전하면 24자리를 쓰고 6자리가 남습니다. 따라서 여섯 명은 세 판, 나머지 여섯 명은 두 판씩 뛸 수 있습니다. 아래는 탑·정글·미드가 각 두 명이고, 원딜과 서포터가 각 세 명인 경우입니다.</p>
+    <table>
+        <thead><tr><th scope="col">경기</th><th scope="col">대기</th><th scope="col">출전하는 바텀 조합 예시</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">1경기</th><td>원딜 1, 서폿 1</td><td>원딜 2 + 서폿 2 / 원딜 3 + 서폿 3</td></tr>
+            <tr><th scope="row">2경기</th><td>원딜 2, 서폿 2</td><td>원딜 1 + 서폿 3 / 원딜 3 + 서폿 1</td></tr>
+            <tr><th scope="row">3경기</th><td>원딜 3, 서폿 3</td><td>원딜 1 + 서폿 2 / 원딜 2 + 서폿 1</td></tr>
+        </tbody>
+    </table>
+    <p>이렇게 하면 여섯 명의 바텀 참가자가 모두 한 번씩 쉬고 서로 다른 파트너와 두 판씩 뜁니다. 팀 빌더에는 해당 경기 출전 선수 열 명만 넣고, 자동 분배 후 두 바텀 조합과 맞라인 점수 차이를 확인하세요.</p>
+    <p>세 판을 채우기 어려운 날에는 첫 판에 쉰 두 사람이 두 번째 판에 들어가도록 먼저 정하세요. 다음 모임에서도 같은 사람이 덜 뛰지 않도록 마지막에 각자 출전한 횟수를 남겨 두면 좋습니다.</p>
 
     <div class="ad-slot">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1494698073875494" data-ad-slot="6344413074" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -89,17 +62,22 @@
     <div class="related">
         <h3>함께 읽으면 좋은 글</h3>
         <ul>
-            <li><a href="/auction-guide.html">경매 내전 완전 가이드 — 포인트 설정부터 입찰 전략까지</a></li>
-            <li><a href="/banpick.html">내전 밴픽 방식, 뭘로 정해야 할까</a></li>
-            <li><a href="/balance-theory.html">롤 팀 밸런싱의 이론 — 티어 숫자만 보면 안 되는 이유</a></li>
+            <li><a href="/auction-guide">10인 경매 내전 진행법과 유찰 규칙</a></li>
+            <li><a href="/banpick">내전 밴픽 정하기와 피어리스 금지 목록 관리</a></li>
+            <li><a href="/balance-theory">팀 점수 계산과 맞라인 밸런스</a></li>
         </ul>
     </div>
 
     <a class="back" href="/">팀 빌더로 팀 짜러 가기 →</a>
-</div>
+</main>
 <footer class="legal">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>

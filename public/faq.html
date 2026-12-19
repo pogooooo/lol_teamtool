@@ -4,116 +4,127 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>자주 묻는 질문 | 팀툴</title>
-    <meta name="description" content="팀툴 이용 중 자주 나오는 질문들 — 데이터 저장 위치, 그룹 코드, 롤 계정 등록, 부계정 처리, 광고에 대해 답합니다." />
-    <meta name="keywords" content="팀툴 FAQ, 롤 내전 질문, 그룹 코드, 내전 기록, 팀툴" />
+    <meta name="description" content="팀툴에서 티어가 나오지 않을 때, 자동 분배 결과가 바뀔 때, 그룹 코드나 기록을 찾을 때 확인할 사항과 저장한 정보 삭제 방법입니다." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/faq" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #F9F8F6; color: #3B352C; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif; font-size: 16px; line-height: 1.75; }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #D9CFC7; }
-        h3 { font-size: 1rem; margin: 1.2rem 0 0.35rem; }
-        p, li { margin-bottom: 0.5rem; }
-        ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .back { display: inline-block; margin-top: 2.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%); color: #F9F8F6; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        footer.legal { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: 0.72rem; color: #A99F8F; line-height: 1.6; }
-        a { color: #8A7358; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/tips.html">내전 운영</a>
-        <a href="/positions.html">포지션 밸런싱</a>
-        <a href="/privacy.html">개인정보처리방침</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq" aria-current="page">FAQ</a>
     </nav>
 
     <h1>자주 묻는 질문</h1>
-    <p class="lead">팀툴을 쓰면서 자주 나오는 질문들을 모았습니다. 여기 없는 내용은 개인정보처리방침의 문의 메일로 보내주세요.</p>
-
-    <h2>서비스 일반</h2>
-    <h3>Q. 팀툴은 어떤 서비스인가요?</h3>
-    <p>
-        A. 친구·동아리·직장 모임에서 하는 리그 오브 레전드 내전(사내전, 스크림)을 위한 도구입니다.
-        티어별 드래그 앤 드롭으로 5:5 팀 밸런스를 맞추는 <strong>팀 빌더</strong>와, 그룹 단위로 전적을
-        쌓아보는 <strong>내전 기록</strong> 두 기능으로 이루어져 있습니다.
-    </p>
-    <h3>Q. 무료인가요? 회원가입이 필요한가요?</h3>
-    <p>
-        A. 전부 무료이며 회원가입도 없습니다. 사이트 운영비는 페이지의 광고로 충당합니다.
-        내전 기록 기능은 로그인 대신 <strong>그룹 참여 코드</strong>로 접근을 구분합니다.
-    </p>
-    <h3>Q. 라이엇 공식 서비스인가요?</h3>
-    <p>
-        A. 아닙니다. 팀툴은 라이엇 게임즈와 무관한 팬 제작 도구이며, 라이엇 게임즈의 보증을 받지 않았습니다.
-        게임 데이터는 라이엇이 개발자에게 공개하는 공식 API를 통해서만 가져옵니다.
+    <p class="lead">
+        <a href="#builder">팀 배치와 점수</a> · <a href="#group">그룹과 명단</a> ·
+        <a href="#record">내전 기록</a> · <a href="#help">문의와 광고</a>
     </p>
 
-    <h2>그룹과 데이터</h2>
-    <h3>Q. 입력한 정보는 어디에 저장되나요?</h3>
+    <h2 id="builder">팀 배치와 점수</h2>
+    <h3>라이엇 계정이 없어도 쓸 수 있나요?</h3>
     <p>
-        A. 팀 빌더에 입력한 이름과 배치는 사용자의 브라우저에만 저장됩니다. 내전 기록의 그룹·참가자·경기
-        데이터는 서비스 데이터베이스에 저장되며, 그룹 참여 코드를 아는 사람만 볼 수 있습니다.
-        자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>을 참고하세요.
+        네. <a href="/">팀 빌더</a>에 각자 다른 별명을 띄어쓰기로 구분해 입력하고 Enter를 누르세요.
+        이름을 우클릭하면 기본 티어를 직접 정할 수 있습니다. 팀 빌더는 무료이며 회원가입이 필요 없습니다.
     </p>
-    <h3>Q. 그룹 코드를 잃어버렸어요.</h3>
+    <h3>라이엇 ID를 등록했는데 자동으로 티어가 표시되지 않아요.</h3>
     <p>
-        A. 같은 그룹에 남아 있는 다른 멤버의 대시보드 상단에 코드가 항상 표시됩니다. 멤버 중 한 명에게
-        코드를 다시 받아 입장하면 됩니다.
+        먼저 ‘내전 기록’에서 해당 그룹을 선택하고 ‘참가자 관리’의 표시명과 팀 빌더의 이름이 같은지 확인하세요.
+        이름이 다르면 ‘팀 빌더로 보내기’를 이용하세요. ‘현재 명단’에서 새로고침(↻)을 누르면
+        등록된 계정의 랭크를 다시 조회합니다. 랭크가 없거나 조회가 실패하면 티어를 직접 지정할 수 있습니다.
     </p>
-    <h3>Q. 그룹을 나가면 기록이 사라지나요?</h3>
+    <h3>카드를 라인에 놓았더니 점수가 달라졌어요.</h3>
     <p>
-        A. 내가 나가도 그룹과 기록은 남은 멤버들에게 그대로 유지됩니다. 단, <strong>마지막 멤버가 나가는 순간
-        그 그룹의 모든 데이터(참가자·계정·경기 기록)가 삭제</strong>되니 주의하세요.
+        대기 명단에는 대표 점수가 표시됩니다. 라인에 놓으면 해당 라인에 따로 정한 티어를 우선 적용하고,
+        라인별 가중치와 내전 숙련도, 희망 순위도 반영합니다. 배치한 카드를 우클릭하면 계산 내역을 볼 수 있습니다.
+        <a href="/balance-theory">점수 계산 방법 알아보기</a>
     </p>
-
-    <div class="ad-slot">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1494698073875494" data-ad-slot="6344413074" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-
-    <h2>롤 계정 연동</h2>
-    <h3>Q. 롤 계정은 왜 등록하나요?</h3>
+    <h3>같은 열 명인데 자동 분배 결과가 매번 달라지는 이유는 뭔가요?</h3>
     <p>
-        A. 계정(라이엇 ID)을 등록하면 내전 결과를 자동으로 수집해 참가자별 전적으로 연결할 수 있고,
-        참가자 상세보기에서 랭크·챔피언 숙련도·최근 픽 경향 같은 정보를 볼 수 있습니다.
-        등록 시 계정의 공개 정보만 조회하며, 비밀번호 등 로그인 정보는 일절 다루지 않습니다.
+        팀툴은 여러 배치를 비교한 뒤 총점 차이가 비슷한 후보 중 하나를 무작위로 고를 수 있습니다.
+        마음에 드는 배치를 남기려면 다시 분배하기 전에 ‘팀 화면 복사’를 누르고 채팅창이나 문서에 붙여 넣으세요.
     </p>
-    <h3>Q. 부계정으로 내전에 참여하면 기록이 따로 잡히나요?</h3>
+    <h3>휴대폰에서도 쓸 수 있나요?</h3>
     <p>
-        A. 아닙니다. 참가자 한 명에게 계정을 여러 개 등록할 수 있고, 어떤 계정으로 참여하든
-        같은 사람의 기록으로 합산됩니다. 별표(★)로 대표 계정을 지정할 수 있습니다.
-    </p>
-    <h3>Q. 토너먼트 코드는 뭔가요?</h3>
-    <p>
-        A. 롤 클라이언트 로비에 입력하면 내전 방이 자동으로 만들어지고, 경기가 끝나면 결과가 자동 기록되는
-        라이엇 공식 기능입니다. 팀툴은 현재 이 기능을 테스트 중이며, 정식 오픈 후 사용할 수 있습니다.
+        이름 입력과 자동 분배를 이용할 수 있습니다. 카드를 끌어 옮기거나 우클릭 메뉴를 열기 어려우면
+        마우스가 있는 PC를 이용하세요. 기기를 바꾸면 현재 배치가 자동으로 옮겨지지 않습니다.
     </p>
 
-    <h2>기타</h2>
-    <h3>Q. 모바일에서도 되나요?</h3>
-    <p>A. 됩니다. 다만 팀 빌더는 드래그 앤 드롭 조작 특성상 PC 환경이 편합니다.</p>
-    <h3>Q. 광고는 왜 나오나요?</h3>
+    <h2 id="group">그룹과 명단</h2>
+    <h3>새 기기에서 ‘내 그룹’이 비어 있어요.</h3>
     <p>
-        A. 서버·데이터 조회 비용을 충당하기 위한 최소한의 광고입니다. 광고 쿠키에 대한 안내와 맞춤 광고
-        해제 방법은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.
+        그룹 목록은 브라우저별로 관리합니다. 기존 브라우저나 다른 구성원의 내전 기록 화면에서
+        그룹 이름 옆의 8자리 참여 코드를 확인하세요. 새 기기의 <a href="/#/records">내전 기록</a>에서
+        ‘참여 코드로 입장’에 입력하면 됩니다. 코드는 모임 구성원끼리만 공유하세요.
+    </p>
+    <h3>엑셀을 가져왔는데 팀 빌더에 이름이 없어요.</h3>
+    <p>
+        그룹을 선택한 상태에서 가져온 명단은 서버에 있는 그룹의 ‘참가자 관리’에 먼저 반영됩니다.
+        전원을 추가하려면 팀 빌더의 ‘그룹 명단 +’를 누르세요. 오늘 오는 사람만 고르려면
+        내전 기록에서 ‘팀 빌더로 보내기’를 누르세요.
+    </p>
+    <h3>‘초기화’를 눌렀는데 이름이 남아 있어요.</h3>
+    <p>
+        ‘초기화’는 배치만 비웁니다. 현재 명단도 지우려면 ‘모두 지우기’를 누르고,
+        최근에 쓴 이름도 지우려면 ‘최근 이름’에서 ‘전체 삭제’를 누르세요.
+        그룹에 등록한 참가자는 내전 기록의 ‘참가자 관리’에서 별도로 삭제할 수 있습니다.
+    </p>
+    <h3>그룹을 나가면 모두의 기록이 사라지나요?</h3>
+    <p>
+        ‘그룹 전환’만 하면 그룹은 그대로 남습니다. ‘내 그룹’에서 나가기를 해도 다른 참여자가 남아 있으면
+        기록은 유지됩니다. <strong>마지막 참여자가 나가면 그룹의 참가자·계정·경기 기록이 삭제됩니다.</strong>
+    </p>
+
+    <h2 id="record">내전 기록</h2>
+    <h3>본계정과 부계정이 있는 사람은 어떻게 등록하나요?</h3>
+    <p>
+        ‘참가자 관리’에서 같은 참가자의 ‘롤 계정’ 칸에 두 계정을 차례로 등록하고 대표 계정에 별표를 표시하세요.
+        해당 그룹의 기록에서 두 계정이 같은 참가자에게 연결됩니다. 게임명과 태그만 입력하면 됩니다.
+    </p>
+    <h3>토너먼트 코드로 실제 내전 방을 만들 수 있나요?</h3>
+    <p>
+        현재 테스트용 코드는 실제 게임 로비에서 사용할 수 없습니다.
+        라이엇 ID를 등록해 랭크를 불러와도 모든 커스텀 게임 결과가 자동으로 기록되지는 않습니다.
+    </p>
+    <h3>참여한 적이 없는 경기가 순위에 잡혀요.</h3>
+    <p>
+        경기 목록에서 해당 경기를 펼쳐 ‘모의 데이터’ 표시가 있는지 확인하세요.
+        ‘데모 내전 생성’으로 만든 경기도 그룹에 저장되고 통계에 포함될 수 있습니다.
+        모임에서 쓰는 기록과 구분한 뒤 불필요한 데모 경기만 ‘기록 삭제’로 지우세요.
+    </p>
+    <h3>두 사람이 함께 출전했는데 듀오 순위에 없어요.</h3>
+    <p>
+        그룹에 등록된 두 참가자가 같은 팀으로 최소 두 경기 뛴 경우에 집계합니다.
+        세 경기에 같이 참가해도 두 경기에서 서로 상대였다면 같은 팀으로 뛴 경기는 한 번입니다.
+    </p>
+
+    <h2 id="help">문의와 광고</h2>
+    <h3>오류가 계속되면 어디에 문의하나요?</h3>
+    <p>
+        팀 빌더 하단의 ‘문의·건의’로 오류가 난 화면과 직전에 누른 버튼을 알려 주세요.
+        답장이 필요할 때만 연락처를 적으세요. 문의 창을 열 수 없다면
+        <a href="mailto:pogooo1103@gmail.com">pogooo1103@gmail.com</a>으로 연락해 주세요.
+    </p>
+    <h3>맞춤 광고 설정을 바꿀 수 있나요?</h3>
+    <p>
+        <a href="https://adssettings.google.com/">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.
+        <a href="/privacy">개인정보처리방침</a>에 광고 쿠키 사용과 저장한 정보의 삭제 방법을 안내합니다.
     </p>
 
     <a class="back" href="/">팀 빌더로 팀 짜러 가기 →</a>
-</div>
+</main>
 <footer class="legal">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>
 </html>

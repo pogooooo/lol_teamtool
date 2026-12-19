@@ -3,82 +3,53 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>내전 기록 데이터 활용법 — 승률표 너머 읽기 | 팀툴</title>
-    <meta name="description" content="쌓인 내전 전적 데이터에서 팀 배분 힌트를 뽑아내는 방법. 개인 승률의 함정, 듀오 승률 읽는 법, 챔피언 통계 활용, 기록 문화 만들기까지 다룹니다." />
-    <meta name="keywords" content="내전 전적, 내전 통계, 듀오 승률, 내전 기록, 데이터 분석, 팀툴" />
+    <title>듀오 승률과 상대 전적을 읽는 법 | 팀툴</title>
+    <meta name="description" content="같은 팀으로 뛴 두 사람의 전적과 맞대결 결과를 따로 찾는 방법을 알아봅니다. 표본이 적을 때의 승률 변화와 테스트 기록을 구별할 때의 주의점도 살펴보세요." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/use-data" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #F9F8F6; color: #3B352C; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif; font-size: 16px; line-height: 1.75; }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #D9CFC7; }
-        p, li { margin-bottom: 0.5rem; }
-        ol, ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .card { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .related { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 2.5rem; }
-        .related h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
-        .related a { color: #8A7358; font-weight: 600; text-decoration: none; }
-        .related a:hover { text-decoration: underline; }
-        .back { display: inline-block; margin-top: 2.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%); color: #F9F8F6; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        footer.legal { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: 0.72rem; color: #A99F8F; line-height: 1.6; }
-        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 0.9rem; }
-        th, td { border: 1px solid #D9CFC7; padding: 0.45rem 0.6rem; text-align: left; }
-        th { background: #EFE9E3; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/tips.html">운영 가이드</a>
-        <a href="/articles.html">글 모음</a>
-        <a href="/faq.html">FAQ</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
-    <h1>내전 기록 데이터 활용법 — 승률표 너머 읽기</h1>
-    <p class="lead">기록이 열 판만 쌓여도 감으로는 안 보이던 것이 보이기 시작합니다. 숫자를 오해하지 않으면서 다음 내전의 팀 배분에 써먹는 방법을 정리했습니다.</p>
+    <h1>듀오 승률과 상대 전적을 읽는 법</h1>
+    <p class="lead">두 사람이 같은 팀이었을 때 승률이 100%라면 다음 판엔 갈라놓아야 할까요? 두 판 모두 같은 멤버로 이긴 기록이라면 다른 세 명의 영향도 함께 들어 있습니다. 다음 편성을 결정하기 전에 누구와 몇 번 뛰었는지 살펴보세요.</p>
 
-
-    <h2>1. 개인 승률의 함정부터 알기</h2>
-    <p>
-        내전 개인 승률은 표본이 작습니다. 10판에서 7승은 대단해 보이지만 동전 던지기로도 17% 확률로 나오는 결과입니다.
-        승률 수치는 20판 이상 쌓였을 때부터 신뢰하고, 그 전까지는 “경향” 정도로만 읽으세요.
-        특히 잘하는 사람과 자주 같은 팀이었던 사람의 승률은 부풀려져 있습니다 — 팀 게임의 승률은 절반이 팀운입니다.
-    </p>
-    <h2>2. 진짜 정보는 듀오 승률에 있다</h2>
-    <p>
-        개인 승률보다 유용한 것이 <strong>같은 팀 조합별 승률</strong>입니다.
-        “A와 B가 같은 팀이면 유독 강하다”는 봇 듀오 호흡, 오더 합, 성격 궁합까지 반영된 종합 지표라서
-        티어 숫자가 못 잡는 시너지를 보여 줍니다. 승률 80%짜리 듀오를 발견했다면 다음 내전에선 갈라 놓는 것이
-        밸런스에 좋고, 반대로 이벤트전에서는 일부러 붙여 주면 재미가 됩니다.
-    </p>
-    <h2>3. 챔피언 통계로 밴픽 힌트 얻기</h2>
-    <p>
-        내전에서 같은 상대를 반복해 만나므로, 챔피언별 전적은 곧 상대 분석 자료가 됩니다.
-        “쟤 그 챔피언만 잡으면 못 이긴다”가 데이터로 확인되면 다음 토너먼트 드래프트의 1밴이 정해집니다.
-        피어리스 밴 방식과 조합하면 챔피언 폭 데이터가 더 중요해집니다.
-    </p>
-    <h2>4. 기록 문화가 반이다</h2>
-    <p>
-        데이터 활용의 진짜 병목은 분석이 아니라 <strong>꾸준한 기록</strong>입니다.
-        경기 직후 결과를 적는 담당을 정하거나, 라이엇 계정을 등록해 자동 수집되게 해 두세요.
-        팀툴은 그룹에 등록된 계정의 사용자 지정 게임을 자동으로 긁어와 승률·듀오·챔피언 통계를 만들어 주므로,
-        “기록하는 사람” 없이도 데이터가 쌓입니다. 달력 잔디가 채워지는 재미는 덤입니다.
-    </p>
+    <h2>이 숫자에 어떤 경기가 들어갔을까</h2>
+    <p><a href="/#/records">내전 기록</a>의 ‘내전 목록’에서 날짜, 팀 구성과 승패를 먼저 확인하세요. 라이엇 ID를 등록해도 모든 사용자 설정 게임이 자동으로 저장된다고 볼 수는 없습니다. 현재 ‘테스트’로 표시된 토너먼트 코드는 실제 게임에 사용할 수 없습니다.</p>
     <div class="card">
-        읽는 순서 제안 — ① 듀오 승률에서 시너지/카운터 조합 찾기 → ② 20판 이상 쌓인 개인 승률로 티어 점수 보정
-        → ③ 챔피언 전적으로 밴픽 준비. 이 순서면 작은 표본으로도 실수 없이 써먹을 수 있습니다.
+        <p><strong>데모 내전은 가상 경기입니다.</strong> ‘데모 내전 생성’을 누르면 선택한 그룹에 예시 경기가 저장되어 통계에 포함될 수 있습니다. 사용법을 익힐 때는 연습용 그룹을 따로 만들고, 실제 경기의 명단과 승패는 모임 채팅에도 남겨 두세요.</p>
     </div>
 
+    <h2>한 번 더 지면 승률이 얼마나 바뀔까</h2>
+    <p>같은 팀으로 뛴 두 조합의 가상 기록입니다. 팀툴처럼 승률을 정수로 반올림해 비교해 보겠습니다.</p>
+    <table>
+        <thead><tr><th scope="col">조합</th><th scope="col">현재 기록</th><th scope="col">다음 한 판을 지면</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">구름·바다</th><td>2승 0패 · 100%</td><td>2승 1패 · 67%</td></tr>
+            <tr><th scope="row">봄·여름</th><td>8승 2패 · 80%</td><td>8승 3패 · 73%</td></tr>
+        </tbody>
+    </table>
+    <p>둘 다 한 판씩 졌는데 순위가 바뀝니다. 구름·바다는 2승을 3판으로 나누고 봄·여름은 8승을 11판으로 나누기 때문입니다. ‘같은 팀 2판 이상’은 듀오 순위에 표시되는 조건입니다. 두 경기만으로 조합의 강점을 판정하기는 어렵습니다.</p>
+
+    <h2>같은 두 사람을 세 가지 조건으로 검색하기</h2>
+    <ol>
+        <li>‘필터 초기화’를 누르고 첫 참가자로 구름을 선택합니다. ‘승패 전체’를 유지하세요. ‘승리한 판’만 고르면 패배가 빠져 이긴 경기가 한 판만 있어도 100%가 됩니다.</li>
+        <li>‘함께한 참가자’에 바다를 지정하고 <strong>같은 팀으로</strong>를 선택합니다. 듀오 승률은 두 사람이 같은 편이었던 경기만 셉니다. 경기 행을 펼쳐 나머지 팀원과 두 사람의 포지션도 확인하세요.</li>
+        <li><strong>상대 팀으로</strong>를 고르면 구름이 바다를 상대한 경기에서 구름이 이긴 비율이 나옵니다. 이때 챔피언까지 지정하면 구름이 그 챔피언을 플레이한 경기로 범위가 좁아집니다.</li>
+    </ol>
+    <p>날짜를 좁히면 목록 위의 승률은 해당 검색 결과에 맞춰 바뀝니다. 대시보드의 듀오 순위는 그룹 전체 기록을 기준으로 하므로 두 숫자가 다를 수 있습니다. 미등록 참가자는 듀오 순위 집계에서 빠집니다.</p>
+
+    <h2>다음 경기에서 확인할 질문 하나 고르기</h2>
+    <p>구름과 바다가 두 번 모두 같은 정글러와 이겼다면 다음에는 바텀 조합을 유지하고 정글러만 바꿔 보세요. 두 사람이 맡은 라인과 상대 바텀이 달라졌는지도 기록하세요. 경기 뒤에는 ‘둘이 호흡을 맞춘 장면이 있었나’처럼 당사자가 답할 수 있는 질문으로 돌아보면 다음 배치에 쓸 정보가 생깁니다.</p>
 
     <div class="ad-slot">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1494698073875494" data-ad-slot="6344413074" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -87,17 +58,22 @@
     <div class="related">
         <h3>함께 읽으면 좋은 글</h3>
         <ul>
-            <li><a href="/balance-theory.html">롤 팀 밸런싱의 이론 — 티어 숫자만 보면 안 되는 이유</a></li>
-            <li><a href="/formats.html">10인 내전 대진 방식 총정리 — 단판부터 경매전까지</a></li>
-            <li><a href="/mistakes.html">내전 운영자가 자주 하는 실수 10가지</a></li>
+            <li><a href="/balance-theory">팀 점수 계산과 맞라인 밸런스</a></li>
+            <li><a href="/formats">10인 팀 편성과 12인 교대 일정 짜기</a></li>
+            <li><a href="/mistakes">운영자가 자주 하는 실수와 예방법</a></li>
         </ul>
     </div>
 
     <a class="back" href="/">팀 빌더로 팀 짜러 가기 →</a>
-</div>
+</main>
 <footer class="legal">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>

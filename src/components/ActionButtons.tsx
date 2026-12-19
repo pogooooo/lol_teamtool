@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import html2canvas from 'html2canvas';
 import { ActionButtonsContainer, ActionButtonStyled } from '../App.styles';
 import { useTeamBuilderContext } from '../hooks/useTeamBuilderLogic';
 
@@ -38,7 +37,7 @@ const ActionButtons = () => {
         const targetWidth = Math.ceil(rect.width - lastColWidth - gap);
         const targetHeight = Math.ceil(rect.height);
 
-        html2canvas(board, {
+        import('html2canvas').then(({ default: html2canvas }) => html2canvas(board, {
             /*
              * 배경을 투명하게 두면 붙여넣는 곳(카톡 흰 배경 등)에 따라 화면과 전혀 다르게 보인다.
              * 앱 배경색을 그대로 깔아 화면과 같은 그림이 나오게 한다.
@@ -91,13 +90,12 @@ const ActionButtons = () => {
                     card.appendChild(crown);
                 });
             },
-        }).then(canvas => {
-            canvas.toBlob(async blob => {
-                if (!blob) throw new Error('이미지를 만들지 못했습니다.');
-                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-                setCopyStatus('완료!');
-                setTimeout(() => setCopyStatus('복사'), 2000);
-            });
+        })).then(async canvas => {
+            const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve));
+            if (!blob) throw new Error('이미지를 만들지 못했습니다.');
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            setCopyStatus('완료!');
+            setTimeout(() => setCopyStatus('복사'), 2000);
         }).catch(() => {
             // 캡처·클립보드 실패를 조용히 삼키면 사용자가 원인을 알 수 없다
             setCopyStatus('실패');

@@ -10,7 +10,6 @@ import * as api from '../services/api';
 import { useActiveGroupId } from './useActiveGroupBadge';
 import type { RiotRankRow } from '../services/api';
 import type { SheetRow } from '../services/tierSheet';
-import { parseSheetCsv } from '../services/tierSheet';
 import { balanceTeams, laneGapLimit } from '../services/balance';
 
 /** 포인트 상점 장식 (칭호·테두리·배경) */
@@ -24,8 +23,6 @@ const makeLanes = (teamCount: number): LanesState =>
         acc[pos] = { slots: Array<string | null>(teamCount).fill(null), operator: '=' };
         return acc;
     }, {} as LanesState);
-
-const initialLanes: LanesState = makeLanes(MIN_TEAMS);
 
 /** 디비전 약→강 (정렬용) */
 const DIV_ORDER = ['IV', 'III', 'II', 'I'];
@@ -120,7 +117,26 @@ const loadSavedState = (): SavedBuilderState => {
     }
 };
 
-const saved = loadSavedState();
+// 같은 라인 안에서만 교환해도 총점 차이를 줄일 수 있는 가상 명단.
+const demoState = (): SavedBuilderState => {
+    const lanes = makeLanes(2);
+    const allPlayers: Player[] = [];
+    const pairs: [Position, string, string, string, string][] = [
+        ['탑', '단풍', '산들', 'platinum:II', 'gold:II'],
+        ['정글', '구름', '새벽', 'emerald:IV', 'platinum:IV'],
+        ['미드', '노을', '여울', 'emerald:II', 'platinum:II'],
+        ['원딜', '바다', '여름', 'platinum:I', 'gold:I'],
+        ['서포터', '별빛', '달빛', 'gold:II', 'gold:II'],
+    ];
+    for (const [position, left, right, leftRank, rightRank] of pairs) {
+        lanes[position].slots = [left, right];
+        allPlayers.push(
+            { name: left, baseRank: leftRank, wishes: [position] },
+            { name: right, baseRank: rightRank, wishes: [position] },
+        );
+    }
+    return { allPlayers, lanes };
+};
 
 // 구버전 상/중/하 티어를 롤 티어로 마이그레이션 (상→다이아, 중→골드, 하→실버)
 const OLD_TIER_MAP: Record<string, Tier> = { '상': 'diamond', '중': 'gold', '하': 'silver' };
@@ -140,7 +156,8 @@ const migratePlayers = (list: Player[]): Player[] =>
         return out;
     });
 
-export const useTeamBuilderLogic = () => {
+export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: boolean; paused?: boolean } = {}) => {
+    const [saved] = useState(demo ? demoState : loadSavedState);
     const [theme, setTheme] = useState<'light' | 'dark'>(saved.theme === 'light' ? 'light' : 'dark');
     const [allPlayers, setAllPlayers] = useState<Player[]>(Array.isArray(saved.allPlayers) ? migratePlayers(saved.allPlayers) : []);
     const [inputValue, setInputValue] = useState('');
@@ -280,7 +297,8 @@ export const useTeamBuilderLogic = () => {
      * 예전에는 팀 빌더 화면(TierPool)이 불러왔는데, 그러면 내전 기록 탭에서 시트 창을 열었을 때
      * 참가자·티어가 비어 있어 빈 표가 나갔다. 화면과 무관하게 훅이 직접 챙긴다.
      */
-    const activeGroupId = useActiveGroupId();
+    const selectedGroupId = useActiveGroupId();
+    const activeGroupId = demo ? null : selectedGroupId;
     const [syncState, setSyncState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
     /** 마지막으로 롤 티어를 불러온 시각 — "언제 데이터인지"를 화면에 보여 준다 */
     const [lastSyncAt, setLastSyncAt] = useState<number | null>(null);
@@ -289,6 +307,7 @@ export const useTeamBuilderLogic = () => {
     const refreshTiers = () => setReloadTick(t => t + 1);
 
     useEffect(() => {
+        if (paused) return;
         if (!activeGroupId) {
             setSyncState('idle');
             setGroupRoster([]);
@@ -332,7 +351,7 @@ export const useTeamBuilderLogic = () => {
 
         return () => { stopped = true; };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [activeGroupId, reloadTick]);
+    }, [paused, activeGroupId, reloadTick]);
 
     /*
      * 시트 상시 동기화 — 연결된 시트를 주기적으로 확인해, 바뀐 내용을 참가자 데이터(그룹)에 반영한다.
@@ -343,6 +362,7 @@ export const useTeamBuilderLogic = () => {
     const lastSheetCsv = useRef<string | null>(null);
 
     useEffect(() => {
+        if (paused) return;
         if (!activeGroupId) { setSheetLive('off'); lastSheetCsv.current = null; return; }
         let stopped = false;
 
@@ -353,6 +373,8 @@ export const useTeamBuilderLogic = () => {
                 if (!r.csv) { setSheetLive(r.url ? 'error' : 'off'); return; }
                 setSheetLive('live');
                 if (r.csv === lastSheetCsv.current) return;
+                const { parseSheetCsv } = await import('../services/tierSheet');
+                if (stopped) return;
                 lastSheetCsv.current = r.csv;
 
                 const { rows } = parseSheetCsv(r.csv);
@@ -371,7 +393,7 @@ export const useTeamBuilderLogic = () => {
         void pull();
         const timer = setInterval(() => void pull(), 30000);
         return () => { stopped = true; clearInterval(timer); };
-    }, [activeGroupId]);
+    }, [paused, activeGroupId]);
 
     /** 이 사람의 라인별 전적 (없으면 undefined) */
     const lanesOf = (name: string) => {
@@ -602,17 +624,17 @@ export const useTeamBuilderLogic = () => {
     };
 
     useEffect(() => {
-        localStorage.setItem(BUILDER_STORAGE, JSON.stringify({ theme, allPlayers, lanes, captains, teamCount }));
-    }, [theme, allPlayers, lanes, captains, teamCount]);
+        if (!demo && !paused) localStorage.setItem(BUILDER_STORAGE, JSON.stringify({ theme, allPlayers, lanes, captains, teamCount }));
+    }, [demo, paused, theme, allPlayers, lanes, captains, teamCount]);
 
     const toggleCaptain = (name: string) =>
         setCaptains(prev => prev.includes(name) ? prev.filter(n => n !== name) : [...prev, name]);
     const isCaptain = (name: string) => captains.includes(name);
-    const [recentNames, setRecentNames] = useState<string[]>(loadRecentNames);
+    const [recentNames, setRecentNames] = useState<string[]>(() => demo ? [] : loadRecentNames());
 
     useEffect(() => {
-        localStorage.setItem(RECENT_KEY, JSON.stringify(recentNames));
-    }, [recentNames]);
+        if (!demo && !paused) localStorage.setItem(RECENT_KEY, JSON.stringify(recentNames));
+    }, [demo, paused, recentNames]);
 
     /** 이름 사용 기록 — 최신 사용을 앞으로 올린다 */
     const recordRecent = (names: string[]) => {
@@ -641,17 +663,8 @@ export const useTeamBuilderLogic = () => {
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => setInputValue(e.target.value);
 
     const handleInputSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Enter' && e.currentTarget.value.trim() !== '') {
-            const newNames = e.currentTarget.value.trim().split(/\s+/);
-            setAllPlayers(prevPlayers => {
-                const existingNames = prevPlayers.map(p => p.name);
-                // 기본 티어는 그룹에 등록된 롤 계정에서 자동으로 붙으므로 여기서 지정하지 않는다
-                const newPlayers: Player[] = newNames
-                    .filter(name => !existingNames.includes(name))
-                    .map(name => ({ name }));
-                return [...prevPlayers, ...newPlayers];
-            });
-            recordRecent(newNames);
+        if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.currentTarget.value.trim() !== '') {
+            importPlayers(e.currentTarget.value.trim().split(/\s+/));
             setInputValue('');
         }
     };
@@ -665,14 +678,15 @@ export const useTeamBuilderLogic = () => {
 
     /** 내전 기록 탭의 참가자 명단이나 최근 기록에서 팀 빌더 풀로 불러온다 */
     const importPlayers = (names: string[]) => {
+        const unique = [...new Set(names.map(n => n.trim()).filter(Boolean))];
         setAllPlayers(prev => {
             const existing = prev.map(p => p.name);
-            const added: Player[] = names
-                .filter(name => name.trim() !== '' && !existing.includes(name))
+            const added: Player[] = unique
+                .filter(name => !existing.includes(name))
                 .map(name => ({ name }));
             return [...prev, ...added];
         });
-        recordRecent(names);
+        recordRecent(unique);
     };
 
     const closeContextMenu = () =>
@@ -700,6 +714,7 @@ export const useTeamBuilderLogic = () => {
         setAllPlayers([]);
         setCaptains([]);
         setLanes(makeLanes(teamCount));
+        setBalanceNote(null);
     };
 
     /** 기본 티어 직접 지정 — value는 'platinum:II' 형식, null이면 자동(롤 랭크)으로 되돌린다 */
@@ -750,7 +765,8 @@ export const useTeamBuilderLogic = () => {
     };
 
     const handleReset = () => {
-        setLanes(initialLanes);
+        setLanes(makeLanes(teamCount));
+        setBalanceNote(null);
     };
 
     const handleRandomAssign = () => {
@@ -909,7 +925,7 @@ export const useTeamBuilderLogic = () => {
         if (result.overLanes.length) hard.push(`${result.overLanes.join('·')} 라인 격차가 큽니다`);
 
         if (hard.length) {
-            setBalanceNote({ kind: 'warn', text: `현재 인원으로는 여기까지가 최선입니다 — ${hard.join(' · ')}` });
+            setBalanceNote({ kind: 'warn', text: `자동 분배 시점에 목표를 넘은 항목 · ${hard.join(' · ')}` });
         } else if (result.wishTotal > 0 && result.wishMet < result.wishTotal) {
             setBalanceNote({
                 kind: 'info',
@@ -930,6 +946,8 @@ export const useTeamBuilderLogic = () => {
     };
 
     return {
+        demo,
+        activeGroupId,
         theme,
         toggleTheme,
         lanes,

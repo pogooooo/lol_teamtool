@@ -3,79 +3,52 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>오프 포지션 연습법 — 서브 라인이 내전을 살린다 | 팀툴</title>
-    <meta name="description" content="주 포지션이 겹칠 때를 대비한 오프 포지션(서브 라인) 연습 방법을 정리했습니다. 라인별 입문 난이도, 추천 연습 순서, 내전에서 바로 써먹는 요령까지." />
-    <meta name="keywords" content="오프 포지션, 서브 라인, 포지션 연습, 롤 라인 연습, 팀툴" />
+    <title>희망 라인이 겹칠 때 부라인 배정하기 | 팀툴</title>
+    <meta name="description" content="미드 지원자 네 명으로 5대5 내전의 빈자리를 채우는 예시입니다. 희망 순서와 포지션별 티어를 따로 설정하고 두 판에 걸쳐 역할을 교대해 보세요." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/off-position" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #F9F8F6; color: #3B352C; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif; font-size: 16px; line-height: 1.75; }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #D9CFC7; }
-        p, li { margin-bottom: 0.5rem; }
-        ol, ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .card { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .related { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 2.5rem; }
-        .related h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
-        .related a { color: #8A7358; font-weight: 600; text-decoration: none; }
-        .related a:hover { text-decoration: underline; }
-        .back { display: inline-block; margin-top: 2.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%); color: #F9F8F6; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        footer.legal { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: 0.72rem; color: #A99F8F; line-height: 1.6; }
-        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 0.9rem; }
-        th, td { border: 1px solid #D9CFC7; padding: 0.45rem 0.6rem; text-align: left; }
-        th { background: #EFE9E3; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/tips.html">운영 가이드</a>
-        <a href="/articles.html">글 모음</a>
-        <a href="/faq.html">FAQ</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
-    <h1>오프 포지션 연습법 — 서브 라인이 내전을 살린다</h1>
-    <p class="lead">열 명이 모이면 미드 지원자가 넷, 서포터는 없습니다. 내전이 잦은 사람일수록 서브 라인 하나가 모임 전체의 부담을 줄여 줍니다. 효율적인 오프 포지션 훈련법을 정리했습니다.</p>
+    <h1>희망 라인이 겹칠 때 부라인 배정하기</h1>
+    <p class="lead">신청자 열 명 가운데 미드가 네 명, 탑이 한 명, 서포터가 한 명입니다. 정글과 원딜은 두 명씩 모였습니다. 미드 두 명이 자리를 옮겨야 하니, 누가 어느 라인까지 할 수 있는지 먼저 물어보세요.</p>
 
+    <h2>빈자리 두 개를 두 판에 나눠 맡기</h2>
+    <p>미드를 원하는 네 명에게 ‘오늘 한 판 정도 기꺼이 맡을 수 있는 라인은 어디인가요?’라고 물었습니다. 두 명은 탑, 두 명은 서포터라고 답했다면 다음 교대표를 쓸 수 있습니다.</p>
+    <table>
+        <thead><tr><th scope="col">참가자</th><th scope="col">희망 순서</th><th scope="col">첫 판</th><th scope="col">둘째 판</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">구름</th><td>미드 → 탑</td><td>탑</td><td>미드</td></tr>
+            <tr><th scope="row">바다</th><td>미드 → 탑</td><td>미드</td><td>탑</td></tr>
+            <tr><th scope="row">봄</th><td>미드 → 서포터</td><td>서포터</td><td>미드</td></tr>
+            <tr><th scope="row">여름</th><td>미드 → 서포터</td><td>미드</td><td>서포터</td></tr>
+        </tbody>
+    </table>
+    <p>첫 판은 구름과 봄을 서로 다른 팀에 배치해 보세요. 두 팀이 한 명씩 부라인을 맡습니다. 둘째 판엔 바다와 여름을 다른 팀에 두고 팀 총점과 맞라인 점수 차이를 다시 확인합니다. 한 판만 할 수 있다면 오늘 양보한 두 사람에게 다음 모임의 미드 우선권을 제안해 보세요.</p>
 
-    <h2>1. 어느 라인을 서브로 잡을까</h2>
-    <p>
-        내전에서 항상 부족한 라인은 <strong>서포터</strong>, 그다음이 <strong>탑</strong>입니다.
-        입문 난이도로 보면 서포터가 가장 진입이 빠릅니다 — CS 부담이 없어 게임 이해에 집중할 수 있고,
-        라인전 손해가 팀 전체에 미치는 영향도 상대적으로 작습니다.
-        반대로 정글은 서브로 잡기 가장 어려운 라인입니다. 동선이라는 별도의 기술 스택이 필요하기 때문입니다.
-    </p>
-    <h2>2. 챔피언은 셋이면 충분하다</h2>
-    <p>
-        서브 라인의 목표는 “그 라인 장인”이 아니라 “팀에 구멍을 내지 않는 것”입니다.
-        메커닉이 단순하고 어느 조합에나 들어가는 챔피언 셋만 고르세요.
-        예를 들어 서브 서포터라면 탱커형 하나, 유틸형 하나, 딜서폿 하나 — 이 셋이면 어떤 밴픽에도 대응됩니다.
-        열 챔피언을 얕게 하는 것보다 셋을 깊게 하는 편이 내전 실전에서 압도적으로 유리합니다.
-    </p>
-    <h2>3. 연습 동선 — 일반 게임 3판이면 감이 온다</h2>
-    <ol>
-        <li><strong>1판째:</strong> 아무것도 하려 하지 말고 죽지 않기만. 그 라인의 시야로 게임을 한 판 구경한다는 마음으로.</li>
-        <li><strong>2판째:</strong> 그 라인의 “해야 할 일 한 가지”에만 집중 — 서포터라면 시야, 탑이라면 텔포 타이밍.</li>
-        <li><strong>3판째:</strong> 주 포지션에서 하던 판단력을 얹기 시작. 여기서부터 실력이 이식됩니다.</li>
-    </ol>
-    <h2>4. 내전에서 서브 라인으로 설 때</h2>
-    <p>
-        시작 전에 “저 오늘 서브 라인입니다”를 밝히는 것이 좋습니다. 팀의 기대치가 조정되고,
-        갱킹·로밍 지원도 더 받게 됩니다. 팀을 짤 때도 서브 라인 여부가 점수에 반영되어야 공정합니다 —
-        팀툴에서는 오프 포지션인 사람의 점수를 ± 버튼으로 낮춰 반영하면 됩니다.
-        희망 라인 기능에 1지망·2지망을 등록해 두면 자동 분배가 가능한 한 주 포지션부터 배정해 줍니다.
-    </p>
+    <h2>희망 순서를 입력해도 자리가 달라지는 이유</h2>
+    <p><a href="/#/builder">팀 빌더</a>에서 구름의 이름을 오른쪽 ‘희망’ 열의 미드 칸에 끌어 놓고, 같은 이름을 탑 칸에도 끌어 놓습니다. 놓은 순서대로 미드 1지망, 탑 2지망이 됩니다. 순서가 잘못됐다면 희망 칸의 이름을 눌러 해제하고 다시 넣으세요.</p>
+    <p>자동 분배는 지망과 함께 팀 총점, 맞라인 격차도 고려합니다. 두 판의 교대 약속까지 기억하지는 않으므로, 결과에서 약속한 자리를 확인하고 필요한 카드는 직접 옮기세요. 첫 판이 시작되기 전에 둘째 판의 교대 순서를 채팅에 남겨 두세요.</p>
 
+    <h2>미드와 탑 실력이 다르면 어디를 고칠까</h2>
+    <p>구름이 미드에서는 익숙한 챔피언이 여럿인데 탑에서는 한 챔피언만 연습했다고 해 볼게요. ‘부라인이니까 일단 감점’하기 전에, 탑에 배치된 이름을 우클릭해 <strong>내전 라인 숙련도</strong>와 <strong>희망 라인</strong>이 어떻게 반영됐는지 확인하세요.</p>
+    <ul>
+        <li>탑에서만 쓸 티어를 정했다면 <strong>기본 티어 지정</strong>에서 ‘탑’을 선택하고 합의한 티어를 고릅니다. 나중에 탑 지정을 지우려면 같은 탭에서 ‘기본값’을 누르세요.</li>
+        <li>점수 옆의 ± 조절은 그 사람이 다른 라인으로 이동해도 남습니다. 우클릭 메뉴의 ‘직접 조절’에 지난 경기의 조정이 남았는지 보고, 필요하면 메뉴 안의 ‘초기화’로 지우세요.</li>
+    </ul>
+
+    <h2>부라인에서 한 가지 연습해 보기</h2>
+    <p>구름은 탑에서 귀환하기 전에 상대가 라인에 보이는지 알리고, 봄은 서포터로 시야를 잡으러 가기 전에 원딜에게 자리를 비울 시간을 알려 보세요. 경기 후 정글러와 원딜에게 그 신호가 도움이 됐는지 물어보면 둘째 판에 역할을 넘겨줄 때 구체적인 조언을 할 수 있습니다.</p>
 
     <div class="ad-slot">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1494698073875494" data-ad-slot="6344413074" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -84,17 +57,22 @@
     <div class="related">
         <h3>함께 읽으면 좋은 글</h3>
         <ul>
-            <li><a href="/balance-theory.html">롤 팀 밸런싱의 이론 — 티어 숫자만 보면 안 되는 이유</a></li>
-            <li><a href="/tier-gap.html">티어 차이가 큰 모임에서 팀 짜는 법</a></li>
-            <li><a href="/use-data.html">내전 기록 데이터 활용법 — 승률표 너머 읽기</a></li>
+            <li><a href="/balance-theory">팀 점수 계산과 맞라인 밸런스</a></li>
+            <li><a href="/tier-gap">티어 차이가 큰 모임에서 팀 짜는 법</a></li>
+            <li><a href="/use-data">듀오 승률과 상대 전적을 읽는 법</a></li>
         </ul>
     </div>
 
     <a class="back" href="/">팀 빌더로 팀 짜러 가기 →</a>
-</div>
+</main>
 <footer class="legal">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>

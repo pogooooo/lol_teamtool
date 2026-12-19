@@ -11,7 +11,7 @@ import { matchesQuery } from '../services/hangul';
  * 그룹에 없는 사람은 예전처럼 이름을 그대로 쳐서 추가한다.
  */
 export const PlayerInput = () => {
-    const { inputValue, handlers, groupRoster, allPlayers } = useTeamBuilderContext();
+    const { inputValue, handlers, groupRoster, allPlayers, recentNames } = useTeamBuilderContext();
     const [cursor, setCursor] = useState(0);
     const [focused, setFocused] = useState(false);
 
@@ -31,6 +31,7 @@ export const PlayerInput = () => {
     };
 
     const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.nativeEvent.isComposing) return;
         if (suggestions.length > 0) {
             if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(c => (c + 1) % suggestions.length); return; }
             if (e.key === 'ArrowUp') { e.preventDefault(); setCursor(c => (c - 1 + suggestions.length) % suggestions.length); return; }
@@ -45,10 +46,11 @@ export const PlayerInput = () => {
             <Row>
                 <Box>
                     <NameInput
+                        aria-label="참가자 이름"
                         type="text"
                         placeholder={groupRoster.length
                             ? '이름 검색 (초성도 가능) 후 Enter · 그룹에 없으면 그대로 추가'
-                            : '이름을 스페이스바로 구분하여 입력 후 Enter'}
+                            : '참가자 이름 입력 후 Enter'}
                         value={inputValue}
                         onChange={(e) => { handlers.handleInputChange(e); setCursor(0); }}
                         onKeyDown={onKeyDown}
@@ -82,9 +84,12 @@ export const PlayerInput = () => {
             </Row>
 
             {/* 좁은 화면 전용 — 넓은 화면에서는 오른쪽 사이드 패널에 표시된다 */}
-            <InlineRecent>
-                <RecentNamesList />
-            </InlineRecent>
+            {!!allPlayers.length && !!recentNames.length && <InlineRecent>
+                <details>
+                    <summary>최근 이름에서 추가하기 ({recentNames.length}명)</summary>
+                    <RecentNamesList />
+                </details>
+            </InlineRecent>}
         </InputContainer>
     );
 };
@@ -102,17 +107,12 @@ const Box = styled.div`
     min-width: 0;
 `;
 
-/*
- * 검색 결과 — 입력칸 "위"로 펼친다.
- * 입력칸이 화면 맨 아래에 있고 페이지 자체는 스크롤되지 않아서,
- * 아래로 열면 화면 밖으로 잘려 보이지 않는다.
- */
 const Suggest = styled.div`
     position: absolute;
     z-index: 30;
     left: 0;
     right: 0;
-    bottom: calc(100% + 4px);
+    top: calc(100% + 4px);
     display: flex;
     flex-direction: column;
     max-height: 220px;

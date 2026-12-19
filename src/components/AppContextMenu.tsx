@@ -43,7 +43,7 @@ export const AppContextMenu = () => {
     /** 지금 그 자리에 지정돼 있는 값 (자동 추정값은 제외) */
     const assigned = parseRank(handlers.assignedRank(targetName, laneScope ? position : null));
     const pick = (tier: Tier, division: string | null) => {
-        const value = RANK_OPTIONS.find(o => o.tier === tier && o.division === division)?.value;
+        const value = RANK_OPTIONS.find(o => o.tier === tier && o.division === (division ?? 'IV'))?.value;
         if (value) handlers.setLaneRank(targetName, slot, value);
     };
 

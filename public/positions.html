@@ -3,122 +3,106 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>포지션 이해와 팀 밸런싱 | 팀툴</title>
-    <meta name="description" content="롤 5개 포지션의 역할을 이해하고 내전 팀 밸런스에 반영하는 방법을 설명합니다. 오프 포지션 보정, 듀오 시너지, 티어 평가 요령까지." />
-    <meta name="keywords" content="롤 포지션, 팀 밸런싱, 탑 정글 미드 원딜 서포터, 내전 팀짜기, 팀툴" />
+    <title>희망 라인이 겹칠 때 포지션 정하는 법 | 팀툴</title>
+    <meta name="description" content="미드 희망자가 넷인 5대5 내전에서 두 번째 지망을 받는 방법과 라인별 티어, 그룹 내전 숙련도, 듀오 조합을 확인하는 순서를 정리했습니다." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/positions" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #F9F8F6; color: #3B352C; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif; font-size: 16px; line-height: 1.75; }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #D9CFC7; }
-        h3 { font-size: 1.02rem; margin: 1.1rem 0 0.35rem; }
-        p, li { margin-bottom: 0.5rem; }
-        ol, ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .card { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .back { display: inline-block; margin-top: 2.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%); color: #F9F8F6; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        footer.legal { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: 0.72rem; color: #A99F8F; line-height: 1.6; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/tips.html">내전 운영</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/privacy.html">개인정보처리방침</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
-    <h1>포지션 이해와 팀 밸런싱</h1>
+    <h1>미드 희망자가 넷일 때 포지션 정하기</h1>
     <p class="lead">
-        "쟤 다이아니까 어느 팀 가도 이기겠지"는 내전 밸런스가 무너지는 가장 흔한 이유입니다.
-        티어보다 중요한 건 포지션입니다. 다섯 포지션이 승패에 기여하는 방식과, 그것을
-        팀 배치에 반영하는 방법을 정리했습니다.
+        5대5에서 미드를 맡을 사람은 두 명입니다. 네 명이 미드에 손을 들었다면 다른 라인도 가능한 사람이 누군지 먼저 확인하세요.
+        두 번째 지망을 받으면 누가 어느 자리를 맡아야 열 명이 모두 원하는 라인 중 하나에 갈 수 있는지 보입니다.
     </p>
 
-    <h2>1. 다섯 포지션이 하는 일</h2>
-    <h3>탑 — 고립된 1:1의 섬</h3>
+    <h2>두 번째 지망 하나로 빈자리 찾기</h2>
     <p>
-        지원을 가장 적게 받는 라인입니다. 라인전 자체 능력과 텔레포트 판단이 핵심이라
-        개인 실력 차이가 그대로 드러나지만, 반대로 탑이 져도 게임 전체가 무너지는 속도는 느린 편입니다.
-        실력차가 나는 두 사람을 붙여도 비교적 안전한 라인입니다.
+        예를 들어 나머지 여섯 명의 지망이 탑 둘, 정글 하나, 원딜 둘, 서포터 하나라고 합시다.
+        네 사람에게 남은 자리는 미드 둘, 정글 하나, 서포터 하나입니다.
     </p>
-    <h3>정글 — 게임의 템포를 쥔 자리</h3>
+    <ul>
+        <li><strong>단풍과 노을</strong>은 오늘 미드만 하고 싶습니다.</li>
+        <li><strong>구름</strong>은 미드가 1지망이고 정글도 가능합니다.</li>
+        <li><strong>여울</strong>은 미드가 1지망이고 서포터도 가능합니다.</li>
+    </ul>
     <p>
-        동선 설계, 오브젝트 타이밍, 갱킹 판단까지 게임 이해도가 가장 많이 요구됩니다.
-        <strong>양 팀 정글러의 실력 차이는 다른 어떤 라인보다 크게 스노우볼로 이어집니다.</strong>
-        내전 밸런싱에서 최우선으로 맞춰야 할 자리입니다.
+        이 경우 단풍과 노을이 미드, 구름이 정글, 여울이 서포터를 맡으면 네 명 모두 지망 안에 들어갑니다.
+        한 명이 계속 양보하지 않도록 다음 판에는 구름과 여울에게 먼저 선택권을 주기로 합의할 수 있습니다.
     </p>
-    <h3>미드 — 영향력의 중심</h3>
+    <div class="card">
+        <p><strong>빌더에서 구름의 2지망을 등록하려면</strong></p>
+        <p>
+            구름의 카드를 미드의 희망 칸에 놓고 같은 카드를 다시 정글의 희망 칸에 놓으세요.
+            미드에 1, 정글에 2가 붙습니다. 순서를 바꾸려면 희망 칸에서 미드의 이름을 눌러 지우고 다시 미드에 추가하세요.
+        </p>
+    </div>
     <p>
-        맵 중앙에서 상하로 개입하며, 잘 큰 미드는 게임 전역에 영향을 줍니다. 캐리력이 높은 자리라
-        그룹에서 가장 잘하는 사람이 미드를 가면 판이 일방적으로 기울기 쉽습니다. 에이스를 미드에 둘 거라면
-        상대 팀에도 그에 준하는 미드나 정글을 배치하세요.
+        희망은 배치할 때 참고하는 정보입니다. 자동 분배 결과가 합의와 다르면 배치된 카드를 다른 자리 위로 끌어 맞교환하세요.
+        다시 자동 분배를 누르면 직접 바꾼 자리도 재배치됩니다.
     </p>
-    <h3>원딜 — 후반의 보험</h3>
+
+    <h2>지망과 숙련도를 따로 확인하는 법</h2>
     <p>
-        초중반엔 약하지만 후반 대미지의 절반 이상을 책임집니다. 포지셔닝(한타에서 살아남는 능력)이
-        실력의 대부분이라, 챔피언 폭이 좁아도 숙련도가 높은 원딜이 값어치를 합니다.
+        ‘가고 싶은 라인’과 ‘그룹에서 자주 맡은 라인’은 다를 수 있습니다.
+        카드에는 지망 순위가 먼저 보이므로 PC에서 배치된 이름을 우클릭해 <strong>희망 라인</strong>과 <strong>내전 라인 숙련도</strong>를 각각 확인하세요.
     </p>
-    <h3>서포터 — 티어가 가장 왜곡되는 자리</h3>
+    <ul>
+        <li>희망 배수는 1지망 1.06, 2지망 1.03, 3지망부터 1.015입니다. 지망을 제출했지만 목록에 없는 자리라면 0.95, 지망 자체가 없으면 1입니다.</li>
+        <li>그룹의 라인별 기록이 총 3판 미만이면 숙련도 배수는 1입니다. 3판부터는 한 번도 맡지 않은 라인을 ‘오프’, 전체의 30% 이상 맡은 라인을 ‘주라인’, 그 사이를 ‘부라인’으로 표시합니다.</li>
+        <li>예를 들어 내전 10판 중 정글 4판을 맡았다면 정글이 주라인입니다. 전체 5승, 정글 2승이면 두 승률이 모두 50%이므로 숙련도 배수는 1.06입니다. 같은 사람도 10판 동안 한 번도 가지 않은 원딜은 0.88입니다.</li>
+    </ul>
+
+    <h2>한 라인에서만 평가가 다르다면</h2>
     <p>
-        시야 장악, 이니시에이팅, 로밍 타이밍 등 눈에 안 보이는 기여가 많습니다. 솔로랭크 티어가 낮아도
-        서포터 숙련도가 높은 사람이 있는가 하면, 티어는 높은데 서포터를 처음 잡는 사람도 있습니다.
-        <strong>서포터만큼은 티어 대신 "그 포지션을 얼마나 해봤는지"로 평가하세요.</strong>
+        평소 플래티넘 2인 구름이 정글을 골드 2 수준으로 평가해 달라고 했다고 가정해 보세요.
+        우선 전체 기본 티어가 플래티넘 2로 잡혀 있는지 확인합니다.
+        정글에 배치한 구름을 우클릭한 뒤 <strong>기본 티어 지정 → 정글 → 골드 → 2</strong>를 선택하세요.
+        정글 탭의 ‘기본값’을 누르면 그 라인에 따로 지정한 값이 사라집니다.
     </p>
+    <p>
+        ‘직접 조절’은 구름이 미드로 돌아가도 남습니다. 한 라인에만 적용하려는 조정이라면 라인 탭을 쓰세요.
+        그룹에 등록된 사람의 티어 변경은 서버에도 저장되므로 일회성 조정은 경기 후 합의한 값으로 되돌려 두세요.
+    </p>
+
+    <h2>배치 후 두 팀에 물어볼 다섯 가지</h2>
+    <ul>
+        <li><strong>탑</strong>에서 서로 익숙한 챔피언을 한 개 이상 고를 수 있나요?</li>
+        <li><strong>정글</strong>을 처음 맡은 사람이 있다면 오브젝트 타이밍을 함께 알려 줄 사람이 있나요?</li>
+        <li><strong>미드</strong>와 정글이 함께 움직일 때 누가 먼저 신호를 보낼지 정했나요?</li>
+        <li><strong>원딜</strong>은 바텀에서 먼저 싸울지 성장에 집중할지 서포터와 이야기했나요?</li>
+        <li><strong>서포터</strong>가 자리를 비울 때 원딜에게 어떤 신호를 줄지 정했나요?</li>
+    </ul>
+    <p>
+        한쪽에만 늘 함께하는 바텀 듀오가 있다면 <a href="/#/records">내전 기록</a>에서 둘이 같은 팀이었던 경기 수를 확인하세요.
+        자동 분배는 두 사람의 호흡을 별도 점수로 계산하지 않습니다. 조합을 바꾸고 싶다면 두 팀의 동의를 구한 뒤 한 자리씩 교체해 보세요.
+    </p>
+    <p><a href="/off-position">부포지션 연습 방법</a> · <a href="/balance-theory">라인 점수 계산 예시</a></p>
 
     <div class="ad-slot">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1494698073875494" data-ad-slot="6344413074" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
 
-    <h2>2. 오프 포지션 보정 — 티어에서 한 단계 빼기</h2>
-    <p>
-        주 포지션이 아닌 자리에 배치되면 체감 실력은 보통 한 티어에서 한 티어 반쯤 떨어집니다.
-        팀툴의 상/중/하 평가로 환산하면 이렇게 적용하면 됩니다.
-    </p>
-    <ul>
-        <li>"상" 평가 참가자가 오프 포지션으로 가면 그 판에서는 "중"으로 계산</li>
-        <li>정글·서포터로의 오프 포지션은 특히 낙폭이 큽니다 — 두 자리는 가능하면 주 포지션 유저에게</li>
-        <li>반대로 모든 포지션을 두루 하는 "올라운더"는 평가 등급을 반 단계 올려줄 가치가 있습니다</li>
-    </ul>
-
-    <h2>3. 듀오 시너지 — 합이 실력을 만든다</h2>
-    <ul>
-        <li><strong>원딜-서포터:</strong> 평소 듀오로 다니는 두 사람을 같은 팀 바텀에 두면 체감 전력이 확 오릅니다.
-            밸런스를 맞추려면 이 듀오를 한 묶음의 "상"으로 계산하세요.</li>
-        <li><strong>미드-정글:</strong> 콜이 잘 통하는 미드-정글 조합도 마찬가지입니다. 두 조합을 같은 팀에 몰아주는 건
-            사실상 한 명을 더 얹어주는 것과 같습니다.</li>
-        <li><strong>불화 조합 주의:</strong> 지난 내전에서 다퉜던 조합은 라인을 떨어뜨려 배치하는 것도 운영의 기술입니다.</li>
-    </ul>
-
-    <h2>4. 실전 배치 순서</h2>
-    <ol>
-        <li>정글러 두 명을 먼저 확정하고 실력을 맞춘다</li>
-        <li>에이스(최상위 실력자)와 최하위 실력자를 같은 팀에 묶는다</li>
-        <li>남은 인원을 주 포지션 위주로 채우고, 오프 포지션은 한 단계 낮게 평가한다</li>
-        <li>듀오 시너지를 확인하고 필요하면 반대 팀에 보정 인원을 준다</li>
-        <li>게임 후 결과를 기록하고, 승률 70% 이상 참가자는 다음 판 평가를 올린다</li>
-    </ol>
-
-    <div class="card">
-        팀툴의 팀 빌더는 이 과정을 그대로 지원합니다 — 상/중/하 드래그 배치, 라인별 부등호 표시,
-        내전 기록의 참가자별 승률 순위까지. <a href="/guide.html">사용법 보기 →</a>
-    </div>
-
-    <a class="back" href="/">팀 빌더로 팀 짜러 가기 →</a>
-</div>
+    <a class="back" href="/#/builder">팀 빌더로 팀 짜러 가기 →</a>
+</main>
 <footer class="legal">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>

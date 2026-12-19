@@ -3,99 +3,91 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>사용법 가이드 | 팀툴</title>
-    <meta name="description" content="팀툴 사용법 가이드입니다. 팀 빌더로 롤 내전 5:5 팀을 짜는 방법, 내전 기록 기능 사용법, 균형 잡힌 내전 팀을 만드는 팁을 소개합니다." />
-    <meta name="keywords" content="롤 내전, 팀짜기, 내전 팀 밸런스, 롤 5:5, 내전 기록, LoL 팀 빌더 사용법" />
+    <title>팀 빌더 사용법과 내전 기록 연결 | 팀툴</title>
+    <meta name="description" content="10명 명단 입력부터 티어 지정, 희망 라인 등록, 자동 분배, 결과 공유까지 따라 해 보세요. 그룹 참여와 전적 검색, 엑셀 활용 방법도 안내합니다." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/guide" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        /* DESIGN.md 라이트 팔레트 기준 */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background-color: #F9F8F6;
-            color: #3B352C;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            font-size: 16px;
-            line-height: 1.75;
-        }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; gap: 1rem; margin-bottom: 2rem; font-size: 0.9rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 {
-            font-size: 1.25rem;
-            margin: 2.25rem 0 0.75rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid #D9CFC7;
-        }
-        h3 { font-size: 1.05rem; margin: 1.25rem 0 0.4rem; }
-        p, li { margin-bottom: 0.5rem; }
-        ol, ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .card {
-            background: #EFE9E3;
-            border: 1px solid #D9CFC7;
-            border-radius: 12px;
-            padding: 1rem 1.25rem;
-            margin: 1rem 0;
-        }
-        .kbd {
-            background: #EFE9E3;
-            border: 1px solid #D9CFC7;
-            border-radius: 6px;
-            padding: 0.05rem 0.4rem;
-            font-size: 0.85em;
-            font-weight: 600;
-        }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .back {
-            display: inline-block;
-            margin-top: 2.5rem;
-            padding: 0.6rem 1.2rem;
-            background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%);
-            color: #F9F8F6;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/tips.html">내전 운영</a>
-        <a href="/positions.html">포지션 밸런싱</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/privacy.html">개인정보처리방침</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide" aria-current="page">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
-    <h1>사용법 가이드</h1>
+    <h1>팀 빌더로 5대5 내전 준비하기</h1>
     <p class="lead">
-        팀툴은 친구·동아리·직장 동료와 하는 리그 오브 레전드 내전(사내전, 스크림)에서
-        5:5 팀을 빠르고 공평하게 짜고, 그룹별로 전적을 기록하도록 도와주는 무료 도구입니다.
-        설치나 회원가입 없이 브라우저에서 바로 사용할 수 있습니다.
+        명단이 준비되지 않았다면 <a href="/#/demo">10명 예시로 연습</a>해 보세요. 오늘 한 판만 한다면 <a href="/#/builder">팀 빌더</a>에 열 명의 별명만 입력해도 됩니다.
+        매주 같은 멤버가 모인다면 <a href="#records">그룹에 참가자를 등록</a>해 두면 다음부터는 출전할 사람만 골라 보낼 수 있습니다.
     </p>
 
-    <h2>1. 팀 빌더 — 점수로 공정하게 팀 짜기</h2>
+    <h2>첫 경기 명단 만들기</h2>
     <ol>
-        <li><strong>참가자 입력:</strong> 하단 입력창에 참가자 이름을 띄어쓰기로 구분해 입력하고
-            <span class="kbd">Enter</span>를 누르면 카드가 만들어집니다. (예: <em>철수 영희 민수</em>)</li>
-        <li><strong>티어 자동 조회:</strong> 내전 기록 그룹에 라이엇 계정이 등록된 참가자는
-            <strong>랭크 티어(아이언~챌린저)·최근 활동량·승률을 자동으로 불러와 점수를 계산</strong>합니다.
-            계정이 없는 사람은 카드를 <strong>우클릭</strong>해 티어를 직접 지정하세요.</li>
-        <li><strong>점수 조절:</strong> 계산 점수가 체감과 다르면 점수에 마우스를 올려
-            <span class="kbd">±</span> 버튼으로 조절하거나, 우클릭 메뉴에서 <em>점수 고정</em>을 누르세요.
-            고정된 점수는 주황색으로 표시됩니다. <em>점수 기준</em> 버튼에서 계산 근거를 볼 수 있습니다.</li>
-        <li><strong>자동 팀 분배:</strong> 팀 수(2~6팀)를 정하고 <strong>자동 분배</strong>를 누르면
-            팀 간 총점 차이가 최소가 되도록 스네이크 드래프트 방식으로 배치합니다.
-            물론 카드를 직접 드래그해 미세 조정할 수 있고, 팀별 총점이 실시간으로 표시됩니다.</li>
-        <li><strong>보조 기능:</strong> <em>1명 랜덤 배치</em>, <em>초기화</em>,
-            <em>팀 화면 복사</em>(현재 배치를 이미지로 복사 — 단톡방 공유용),
-            <em>팀 위치 지정</em>(진영 무작위 결정), 팀장 지정(이름 더블클릭 — 왕관 표시)을 지원합니다.</li>
+        <li>현재 명단의 팀 수가 <strong>2팀</strong>인지 확인하세요. −와 +로 2~6팀을 고를 수 있고, 한 팀에 다섯 자리씩 생깁니다.</li>
+        <li>명단 아래 입력칸에 서로 다른 별명을 공백으로 구분해 넣고 <kbd class="kbd">Enter</kbd>를 누르세요. 이름에 공백이 들어가면 두 사람으로 나뉩니다.</li>
+        <li>PC에서 이름을 우클릭해 <strong>기본 티어 지정</strong>을 열고 티어와 단계(4~1)를 고르세요. 그룹에서 랭크를 불러온 경우에는 먼저 자동으로 표시된 티어를 확인하세요.</li>
+        <li>각자 가고 싶은 라인의 <strong>희망</strong> 칸에 카드를 놓으세요. 한 사람이 여러 라인을 지망할 수 있고, 먼저 놓은 순서가 우선입니다. 희망 칸의 이름을 누르면 해당 지망이 빠집니다.</li>
     </ol>
+
+    <div class="card">
+        <p><strong>명단 입력 연습용 별명 10개</strong></p>
+        <p>구름 바람 단풍 달빛 노을 숲길 아침 하늘 여울 별빛</p>
+        <p>그룹에 등록되지 않은 새 이름으로 티어를 비워 두면 모두 기본 12점에서 시작합니다. 실력 차이를 반영하려면 분배 전에 티어를 입력하세요.</p>
+    </div>
+
+    <h2>자동 분배 결과 읽기</h2>
+    <p>
+        <strong>자동 분배</strong>를 누르면 이미 배치한 사람까지 다시 나눕니다. 먼저 두 팀 위에 표시된 총점을 보고,
+        그다음 라인 이름 옆에 경고가 있는지 확인하세요. 총점이 비슷해도 한쪽 미드가 크게 앞서고 반대쪽 원딜이 크게 앞설 수 있습니다.
+        <a href="/balance-theory">점수 예시와 경고 기준</a>을 보면 어떤 차이가 큰지 판단할 수 있습니다.
+    </p>
+    <ul>
+        <li><strong>두 사람의 자리를 바꾸려면</strong> 배치된 카드 하나를 다른 카드 위에 놓으세요. 2팀일 때 같은 라인끼리는 가운데 ⇆ 버튼도 됩니다.</li>
+        <li><strong>대기자와 교체하려면</strong> 현재 명단에서 대기자 카드를 출전자의 자리로 끌어 놓으세요. 원래 있던 사람은 대기로 돌아갑니다.</li>
+        <li><strong>명단을 유지하고 다시 짜려면</strong> 하단의 초기화를 누르세요. 우클릭 메뉴 안의 초기화는 개인 점수 조절값만 지웁니다.</li>
+    </ul>
+    <p>
+        최종 배치에서 팀장 이름을 더블클릭하면 왕관이 표시됩니다. <strong>팀 화면 복사</strong>로 희망 칸을 제외한 이미지를 복사해 채팅창에 붙여 넣으세요.
+        <strong>팀 위치 지정</strong>은 각 라인 안에서 팀을 무작위로 다시 섞습니다. 조합을 유지한 채 블루·레드 진영만 추첨하려면
+        <a href="/#/ladder">사다리타기</a>에 참가자 “1팀 2팀”, 결과 “블루 레드”를 넣으세요.
+    </p>
+
+    <h2 id="records">그룹에서 오늘 출전할 사람만 불러오기</h2>
+    <ol>
+        <li><a href="/#/records">내전 기록</a>에서 그룹을 만들거나 모임의 8자리 참여 코드로 들어가세요. 코드는 그룹 기록을 함께 볼 사람에게만 알려 주세요.</li>
+        <li><strong>참가자 관리</strong>에서 별명을 추가하고 라이엇 ID를 게임명#태그 형식으로 등록합니다. 한 사람의 본계정과 부계정은 같은 참가자 아래에 추가하세요.</li>
+        <li>대시보드에서 <strong>팀 빌더로 보내기</strong>를 누르고 출전할 사람만 선택하세요. 이미 빌더에 있던 다른 이름은 남으니 분배 전에 명단을 확인하세요.</li>
+        <li>경기 기록이 쌓이면 참가자 한 명과 <strong>함께한 참가자</strong>를 골라 ‘같은 팀으로’와 ‘상대 팀으로’를 번갈아 확인하세요. 승률 옆에 몇 경기를 함께했는지도 적어 두면 다음 배치에 참고하기 쉽습니다.</li>
+    </ol>
+
+    <h2>자주 막히는 지점</h2>
+    <h3>그룹에 등록했는데 티어가 다르게 나옵니다</h3>
+    <p>
+        카드 우클릭 메뉴에서 기본 티어 옆의 출처를 확인하세요. 직접 지정한 티어가 우선합니다.
+        라인별 지정을 해제할 때는 해당 라인 탭에서 <strong>기본값</strong>을, 전체 지정을 해제할 때는 <strong>자동</strong>을 누르세요.
+        필요하면 현재 명단의 ↻ 버튼으로 조회를 다시 시도하세요.
+    </p>
+    <h3>명단과 티어를 표로 관리하고 싶습니다</h3>
+    <p>
+        <strong>엑셀·시트</strong>에서 예시 양식이나 현재 명단을 내려받아 열 이름을 유지한 채 수정하고 <strong>파일 불러오기</strong>로 엑셀(.xlsx)이나 CSV를 선택하세요.
+        그룹을 선택해 두었다면 가져온 표는 그룹의 참가자와 티어에 반영됩니다. 새 참가자를 빌더에 추가하려면 별도로 <strong>팀 빌더로 보내기</strong>를 누르세요. 내보낸 표에는 출전하지 않는 그룹원도 포함될 수 있으니 공유 전에 확인하세요.
+        <a href="/privacy">데이터 저장 안내</a>
+    </p>
+
+    <h2>모임에서 함께 쓸 수 있는 기능</h2>
+    <p>
+        <a href="/#/auction">경매</a>에서 사회자가 모두의 입찰을 입력할 때는 ‘중앙 제어’를 고르세요.
+        ‘팀장 각자 제어’를 쓰려면 같은 그룹에 들어간 뒤 각자 ‘실시간 관전·참여’에서 자기 팀을 고릅니다.
+        <a href="/auction-guide">경매 진행 방법</a>도 미리 확인해 두세요.
+    </p>
+    <p>
+        <a href="/#/points">포인트</a>는 그룹별로 관리합니다. 그룹에서 본인을 선택하고 PIN을 설정한 뒤 출석으로 모은 포인트를 상점의 칭호나 테두리에 쓸 수 있습니다.
+    </p>
 
     <div class="ad-slot">
         <ins class="adsbygoogle"
@@ -106,106 +98,16 @@
              data-full-width-responsive="true"></ins>
     </div>
 
-    <h2>2. 내전 기록 — 그룹 전적 관리</h2>
-    <p>
-        상단의 <strong>내전 기록</strong> 탭에서 내전 결과를 그룹 단위로 관리할 수 있습니다.
-        내전을 함께하는 모임마다 그룹을 따로 만들면 기록이 섞이지 않습니다.
-    </p>
-    <ol>
-        <li><strong>그룹 만들기:</strong> 그룹 이름을 입력해 생성하면 8자리 참여 코드가 발급됩니다.
-            코드를 아는 사람만 그 그룹의 기록을 볼 수 있으니, 같이 내전하는 사람에게만 공유하세요.</li>
-        <li><strong>참가자 &amp; 롤 계정 등록:</strong> 그룹에 참가자를 추가하고, 각자의 라이엇 계정
-            (게임명#태그)을 등록합니다. <strong>계정은 여러 개(본계정/부계정) 등록</strong>할 수 있고
-            별표(★)로 대표 계정을 지정합니다. 부계정으로 내전에 참여해도 같은 사람으로 집계됩니다.</li>
-        <li><strong>기록 검색:</strong> 쌓인 내전 기록을 기간, 참가자, 승패 조건으로 검색할 수 있습니다.
-            내전을 선택하면 양 팀 참가자의 챔피언, KDA, CS, 골드, 시야 점수를 확인할 수 있습니다.</li>
-        <li><strong>팀 빌더 연동:</strong> "팀 빌더로 보내기" 버튼으로 그룹 참가자 명단을 팀 빌더 탭에
-            한 번에 불러올 수 있습니다.</li>
-    </ol>
-    <div class="card">
-        라이엇 계정이 등록되어 있으면 <strong>커스텀 게임(내전) 전적이 자동으로 수집</strong>되고,
-        승리 팀에게는 포인트가 자동 지급됩니다. 같은 팀/상대 팀/챔피언 조건 검색과 듀오 승률 순위도 제공합니다.
-    </div>
-
-    <h2>3. 경매 — 옥션 드래프트로 팀 뽑기</h2>
-    <p>
-        <strong>경매</strong> 탭에서는 팀장들이 포인트로 선수를 낙찰받아 팀을 구성합니다.
-        사회자가 진행하는 <em>중앙 제어</em> 방식과, 팀장들이 각자 기기로 접속해 실시간 입찰하는
-        <em>팀장 각자 제어</em> 방식을 모두 지원합니다. 타이머 방식, 유찰 라운드 수, 라인 중복 금지,
-        경매 순서 공개 여부를 규칙으로 설정할 수 있습니다.
-    </p>
-
-    <h2>4. 포인트 — 출석·미니게임·상점</h2>
-    <ol>
-        <li><strong>나 선택:</strong> 오른쪽 위 그룹 메뉴에서 <em>"이 그룹에서 나는"</em> 항목으로 본인을 고르고,
-            포인트 탭에서 <strong>PIN(4자리 이상)</strong>을 정하면 준비 끝. PIN만 있으면 다른 기기에서도 이어서 쓸 수 있습니다.</li>
-        <li><strong>모으기:</strong> 하루 한 번 출석(연속 출석 보너스), 내전 승리 자동 지급,
-            화면 어딘가 숨은 <em>1픽셀 보물</em> 찾기로 포인트를 모읍니다.</li>
-        <li><strong>불리기(혹은 잃기):</strong> 동전 던지기·주사위·룰렛·강타 싸움·펜타킬 도전·슬롯머신 —
-            여섯 가지 미니게임이 기다립니다. 결과는 전부 서버가 정직하게 굴립니다.</li>
-        <li><strong>꾸미기:</strong> 모은 포인트로 칭호("미드차이", "0데스 장인" 등)와
-            이름표 테두리(불꽃·은하수·펜타킬 등)를 사서 순위표를 꾸미세요.</li>
-    </ol>
-    <div class="card">
-        포인트는 재미를 위한 <strong>무료 게임 점수</strong>입니다. 현금 구매·환전·이체는 일절 불가능합니다.
-    </div>
-
-    <h2>5. 운세·사다리 — 소소한 놀이터</h2>
-    <p>
-        <strong>오늘의 운세</strong>는 이름을 넣으면 소환사의 협곡 기준 운세(행운의 라인·챔피언 포함)를 알려 줍니다.
-        이름과 날짜로 결과가 정해지므로 하루 동안 몇 번을 봐도 같습니다.
-        <strong>사다리타기</strong>는 참가자와 결과를 넣으면 애니메이션과 함께 경로를 하나씩 공개합니다 —
-        벌칙자 정하기, 남는 한 명 팀 배정에 제격입니다.
-    </p>
-
-    <h2>6. 균형 잡힌 내전 팀을 짜는 팁</h2>
-    <h3>티어보다 "주 포지션"을 먼저 맞추세요</h3>
-    <p>
-        솔로랭크 티어가 같아도 주 포지션에서 벗어나면 체감 실력이 한두 티어씩 떨어집니다.
-        다이아 정글러를 서포터로 보내는 것보다, 에메랄드 서포터를 그대로 서포터에 두는 편이
-        경기가 더 팽팽해지는 경우가 많습니다. 먼저 각자 주 포지션에 배치한 뒤 남는 자리를 조정하세요.
-    </p>
-    <h3>상·하 티어를 묶어서 분배하세요</h3>
-    <p>
-        가장 잘하는 사람과 가장 서툰 사람을 같은 팀에 묶고, 중간 실력으로 나머지를 채우는 방식이
-        평균을 맞추기 쉽습니다. 팀툴의 <strong>자동 분배</strong>가 쓰는 스네이크 드래프트가 바로 이 원리입니다.
-        양 팀에 최상위 실력자가 한 명씩이라면 서로 다른 라인에 배치해 맞대결로 인한 스노우볼을 줄이는 것도 방법입니다.
-    </p>
-    <h3>연속으로 한 팀이 이기면 한 명만 바꾸세요</h3>
-    <p>
-        내전에서 한 팀이 2~3연승하면 팀 전체를 다시 섞고 싶어지지만, 그러면 밸런스 감각이 초기화됩니다.
-        승리 팀의 캐리 라인과 패배 팀의 같은 라인 한 명만 교체하는 편이 밸런스를 미세 조정하기 좋습니다.
-        부등호 표시(&gt;, =, &lt;)로 라인별 상대 전력을 기록해 두면 다음 판 조정이 쉬워집니다.
-    </p>
-
-    <h2>자주 묻는 질문</h2>
-    <h3>Q. 입력한 이름이나 팀 구성이 서버에 저장되나요?</h3>
-    <p>
-        팀 빌더에 입력한 이름과 배치는 브라우저 안에서만 처리됩니다. 내전 기록의 그룹·참가자·전적과
-        포인트 데이터는 그룹 참여 코드를 아는 사람만 접근할 수 있도록 서버에 저장됩니다.
-        자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>을 참고하세요.
-    </p>
-    <h3>Q. 모바일에서도 사용할 수 있나요?</h3>
-    <p>
-        네, 되지만 드래그 앤 드롭 조작 특성상 PC 환경을 권장합니다.
-    </p>
-    <h3>Q. 10명이 안 모였을 때도 쓸 수 있나요?</h3>
-    <p>
-        네. 슬롯을 비워 두고 인원이 확정될 때마다 채우면 됩니다. "1명 랜덤 배치"는 빈 슬롯에만 동작합니다.
-    </p>
-
-    <h2>더 읽을거리</h2>
-    <ul>
-        <li><a href="/tips.html">내전 운영 가이드</a> — 모집·규칙·진행·밸런스 조정 노하우</li>
-        <li><a href="/positions.html">포지션 이해와 팀 밸런싱</a> — 오프 포지션 보정과 듀오 시너지</li>
-        <li><a href="/faq.html">자주 묻는 질문</a> — 데이터 저장, 그룹 코드, 계정 연동</li>
-    </ul>
-
-    <a class="back" href="/">팀 빌더 시작하기 →</a>
-</div>
-<footer class="legal" style="max-width:720px;margin:0 auto;padding:0 1.5rem 2rem;font-size:0.72rem;color:#A99F8F;line-height:1.6;">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <a class="back" href="/#/builder">팀 빌더 시작하기 →</a>
+</main>
+<footer class="legal">
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>

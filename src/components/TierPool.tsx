@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useTeamBuilderContext, MIN_TEAMS, MAX_TEAMS } from '../hooks/useTeamBuilderLogic';
 import type { Cosmetic } from '../hooks/useTeamBuilderLogic';
 import * as pts from '../services/points';
-import { useActiveGroupId, useActiveGroupBadge } from '../hooks/useActiveGroupBadge';
+import { useActiveGroupBadge } from '../hooks/useActiveGroupBadge';
 import { PlayerCard } from './PlayerCard';
 import { AlgorithmModal } from './AlgorithmModal';
-import { TierSheetModal } from './TierSheetModal';
 import { Spinner } from './ui/Spinner';
+
+const TierSheetModal = lazy(() => import('./TierSheetModal').then(m => ({ default: m.TierSheetModal })));
 
 /*
  * 현재 명단 — 참가자를 카드로 보여준다.
@@ -17,9 +18,8 @@ export const TierPool = () => {
     const {
         poolPlayers, dragOverTarget, handlers, teamCount,
         balanceNote, clearBalanceNote, groupRoster, allPlayers,
-        syncState, lastSyncAt, rankedCount, sheetLive,
+        syncState, lastSyncAt, rankedCount, sheetLive, demo, activeGroupId: groupId,
     } = useTeamBuilderContext();
-    const groupId = useActiveGroupId();
     const groupName = useActiveGroupBadge();
     const [showAlgo, setShowAlgo] = useState(false);
     const [showSheet, setShowSheet] = useState(false);
@@ -59,8 +59,8 @@ export const TierPool = () => {
                 $isDragOver={dragOverTarget?.type === 'pool'}
             >
                 <Head>
-                    <span className="title">현재 명단</span>
-                    <span className="count tabular">{poolPlayers.length}</span>
+                    <span className="title">{demo ? '5대5 연습' : '현재 명단'}</span>
+                    <span className="count tabular">{allPlayers.length}명</span>
                     {groupId && (
                         <span className="sync">
                             {syncState === 'loading' ? (
@@ -77,13 +77,14 @@ export const TierPool = () => {
                             >{syncState === 'loading' ? <Spinner $size={9} /> : '↻'}</button>
                         </span>
                     )}
-                    {!groupId && <span className="sync">내전 기록에서 그룹을 선택하면 참가자의 롤 티어를 자동으로 불러옵니다</span>}
+                    {demo ? <span className="sync">가상 명단입니다. 변경 내용은 저장되지 않아요.</span>
+                        : !groupId && <span className="sync">이름만으로 시작하거나 그룹을 연결해 티어를 불러오세요.</span>}
 
-                    <TeamCountBox title="팀 수">
-                        <button onClick={() => handlers.setTeamCount(teamCount - 1)} disabled={teamCount <= MIN_TEAMS}>−</button>
+                    {!demo && <TeamCountBox title="팀 수">
+                        <button aria-label="팀 수 줄이기" onClick={() => handlers.setTeamCount(teamCount - 1)} disabled={teamCount <= MIN_TEAMS}>−</button>
                         <span className="v tabular">{teamCount}팀</span>
-                        <button onClick={() => handlers.setTeamCount(teamCount + 1)} disabled={teamCount >= MAX_TEAMS}>+</button>
-                    </TeamCountBox>
+                        <button aria-label="팀 수 늘리기" onClick={() => handlers.setTeamCount(teamCount + 1)} disabled={teamCount >= MAX_TEAMS}>+</button>
+                    </TeamCountBox>}
                     {notAdded > 0 && (
                         <button
                             className="algo pull"
@@ -93,9 +94,9 @@ export const TierPool = () => {
                             그룹 명단 +{notAdded}
                         </button>
                     )}
-                    <button className="algo hi" onClick={handlers.autoBalance} title="점수가 비슷하도록 팀을 자동으로 나눕니다">자동 분배</button>
+                    <button className="algo hi" disabled={!allPlayers.length} onClick={handlers.autoBalance} title="점수가 비슷하도록 팀을 자동으로 나눕니다">자동 분배</button>
                     <button className="algo" onClick={() => setShowAlgo(true)}>점수 기준</button>
-                    <button className="algo" onClick={() => setShowSheet(true)} title="구글 시트·엑셀로 참가자와 기본 티어를 관리합니다">엑셀·시트</button>
+                    {!demo && <button className="algo" onClick={() => setShowSheet(true)} title="구글 시트·엑셀로 참가자와 기본 티어를 관리합니다">엑셀·시트</button>}
                     {sheetLive !== 'off' && (
                         <span
                             className={sheetLive === 'live' ? 'sheet' : 'sheet err'}
@@ -106,11 +107,10 @@ export const TierPool = () => {
                             {sheetLive === 'live' ? '● 시트 연동 중' : '시트 연동 오류'}
                         </span>
                     )}
-                    <button
+                    {demo ? <a className="algo" href="#/builder">내 명단으로 돌아가기</a> : allPlayers.length > 0 && <button
                         className="algo danger"
-                        disabled={poolPlayers.length === 0}
                         onClick={() => { if (window.confirm('현재 명단을 모두 지울까요?')) handlers.clearPlayers(); }}
-                    >모두 지우기</button>
+                    >모두 지우기</button>}
                 </Head>
 
                 {balanceNote && (
@@ -119,9 +119,14 @@ export const TierPool = () => {
                     </Note>
                 )}
 
-                {poolPlayers.length === 0 ? (
-                    <Empty>아래에 이름을 입력하면 명단에 추가됩니다. 기본 티어는 롤 최고 솔랭(없으면 자랭)이 자동으로 붙고, 이름을 우클릭해 직접 지정할 수 있어요.</Empty>
-                ) : (
+                {demo && <Empty>처음에는 1팀에 높은 티어가 몰려 있어요. <b>자동 분배</b>를 누른 뒤 총점 차이와 지망 결과를 비교해 보세요.</Empty>}
+                {!allPlayers.length && !demo && (
+                    <Empty>
+                        <a href="#/demo">10명 예시로 연습하기 →</a>
+                        <span>직접 짜려면 이름을 띄어쓰기로 구분해 입력하고 Enter를 누르세요.</span>
+                    </Empty>
+                )}
+                {poolPlayers.length > 0 && (
                     <Grid>
                         {poolPlayers.map(player => (
                             <PlayerCard
@@ -143,7 +148,11 @@ export const TierPool = () => {
             </PoolCard>
 
             {showAlgo && <AlgorithmModal onClose={() => setShowAlgo(false)} />}
-            {showSheet && <TierSheetModal onClose={() => setShowSheet(false)} />}
+            {showSheet && (
+                <Suspense fallback={<span role="status">시트 도구를 불러오는 중입니다…</span>}>
+                    <TierSheetModal onClose={() => setShowSheet(false)} />
+                </Suspense>
+            )}
         </>
     );
 };
@@ -157,7 +166,8 @@ const PoolCard = styled.div<{ $isDragOver?: boolean }>`
     background: ${({ theme, $isDragOver }) => ($isDragOver ? theme.dragOver : theme.card)};
     border: 1px solid ${({ theme }) => theme.cardBorder};
     transition: background-color 0.2s ease;
-    max-height: 32vh;
+    max-height: max(15rem, 32vh);
+    flex-shrink: 0;
     overflow-y: auto;
 `;
 
@@ -199,6 +209,8 @@ const Head = styled.div`
         &:disabled { opacity: 0.4; cursor: default; }
     }
     .algo {
+        text-decoration: none;
+        &:disabled { opacity: 0.55; cursor: default; }
         border: 1px solid ${({ theme }) => theme.cardBorder};
         background: transparent;
         color: ${({ theme }) => theme.text};
@@ -277,7 +289,8 @@ const Grid = styled.div`
 `;
 
 const Empty = styled.span`
-    font-size: 0.8rem;
+    a { display: inline-block; color: ${({ theme }) => theme.accent}; font-weight: 700; margin-right: 1rem; }
+    font-size: 0.875rem;
     color: ${({ theme }) => theme.placeholder};
     line-height: 1.5;
 `;

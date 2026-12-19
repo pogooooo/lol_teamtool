@@ -109,9 +109,8 @@ export const AppContainer = styled.div`
     /* 세 탭(팀 빌더·내전 기록·경매) 가로 폭 통일 */
     max-width: 1200px;
 
-    @media (min-width: 1100px) {
-        &[data-view='builder'] { overflow: hidden; }
-    }
+    @media (max-width: 600px) { padding: 0.75rem; gap: 0.75rem; }
+    @media (max-height: 830px) { padding-block: 0.6rem; gap: 0.6rem; }
 `;
 
 /* 팀 빌더 본문 + 오른쪽 최근 이름 패널 (좁은 화면에서는 패널 숨김 → 입력창 아래 인라인) */
@@ -119,7 +118,7 @@ export const BuilderLayout = styled.div`
     flex-grow: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 
     .main {
@@ -131,8 +130,9 @@ export const BuilderLayout = styled.div`
     }
 
     @media (min-width: 1100px) {
-        grid-template-columns: 1fr 220px;
+        &[data-empty="false"] { grid-template-columns: minmax(0, 1fr) 220px; }
     }
+    summary { font-size: 0.875rem; color: ${({ theme }) => theme.accent}; cursor: pointer; }
 `;
 
 export const RecentSidePanel = styled.aside`
@@ -157,6 +157,7 @@ export const RecentSidePanel = styled.aside`
 
     @media (min-width: 1100px) {
         display: flex;
+        contain: size;
     }
 `;
 
@@ -277,6 +278,10 @@ export const ModalContent = styled.div`
 `;
 
 export const TabBar = styled.nav`
+    @media (max-width: 600px) {
+        gap: 0.2rem;
+        > button { flex: 1 0 auto; padding: 0.5rem 0.25rem; font-size: 0.85rem; }
+    }
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -387,6 +392,9 @@ export const DraggableName = styled.div<{ $inSlot?: boolean; tier?: Tier | null;
 `;
 
 export const LanesContainer = styled.main`
+    overflow-x: auto;
+    min-width: 0;
+    flex-shrink: 0;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
@@ -560,13 +568,10 @@ export const ColorDot = styled.span<{ color?: string }>`
 `;
 
 export const ActionButtonsContainer = styled.div`
-    position: fixed;
-    bottom: 2rem;
-    left: 2rem;
-    z-index: 10;
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    @media (max-width: 600px) { grid-template-columns: repeat(2, 1fr); }
 `;
 
 export const ActionButtonStyled = styled.button`
@@ -584,26 +589,6 @@ export const ActionButtonStyled = styled.button`
     &:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-    }
-`;
-
-export const FooterBar = styled.div`
-    position: fixed;
-    bottom: 0.75rem;
-    right: 1rem;
-    z-index: 10;
-    display: flex;
-    gap: 0.75rem;
-    font-size: 0.75rem;
-
-    a {
-        color: ${({ theme }) => theme.placeholder};
-        text-decoration: none;
-
-        &:hover {
-            color: ${({ theme }) => theme.text};
-            text-decoration: underline;
-        }
     }
 `;
 

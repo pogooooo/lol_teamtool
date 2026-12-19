@@ -3,106 +3,65 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>내전 운영 가이드 | 팀툴</title>
-    <meta name="description" content="롤 내전을 모집부터 진행, 분쟁 예방까지 매끄럽게 운영하는 방법을 정리했습니다. 밴픽 방식 선택, 닷지 규정, 밸런스 조정 노하우를 소개합니다." />
-    <meta name="keywords" content="롤 내전 운영, 내전 규칙, 내전 밴픽, 내전 모집, 사내전, 팀툴" />
+    <title>처음 내전을 여는 진행자의 시간표 | 팀툴</title>
+    <meta name="description" content="21시 10분 밴픽을 기준으로 명단 확정, 지각자 교대, 맞라인 점검, 다음 판 준비까지 진행하는 예시입니다." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/tips" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #F9F8F6; color: #3B352C; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif; font-size: 16px; line-height: 1.75; }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #D9CFC7; }
-        p, li { margin-bottom: 0.5rem; }
-        ol, ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .card { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .back { display: inline-block; margin-top: 2.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%); color: #F9F8F6; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        footer.legal { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: 0.72rem; color: #A99F8F; line-height: 1.6; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/positions.html">포지션 밸런싱</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/privacy.html">개인정보처리방침</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
-    <h1>내전 운영 가이드</h1>
-    <p class="lead">
-        열 명을 모아 게임 한 판 돌리는 게 생각보다 쉽지 않습니다. 모집 단계부터 경기 후 정산까지,
-        수십 번의 내전을 굴려본 사람들이 공통적으로 쓰는 운영 노하우를 정리했습니다.
-    </p>
-
-    <h2>1. 모집 — 열 명을 채우는 기술</h2>
-    <ul>
-        <li><strong>예비 인원을 1~2명 더 받아두세요.</strong> 내전 최대의 적은 노쇼입니다. 10명 정각이 아니라
-            11~12명을 모아두면 한 명이 빠져도 판이 깨지지 않습니다. 예비 인원에게는 다음 판 우선권을 주는 식으로 보상하면 불만이 없습니다.</li>
-        <li><strong>시작 시간은 "픽스"로 공지하세요.</strong> "저녁쯤"이 아니라 "21:00 로비 오픈, 21:10 밴픽 시작"처럼
-            분 단위로 공지해야 지각이 줄어듭니다.</li>
-        <li><strong>포지션을 미리 조사하세요.</strong> 모집 단계에서 주/부 포지션을 받아두면 서포터가 0명인 사태를 막을 수 있습니다.
-            팀툴의 참가자 명단에 기록해두면 매번 다시 묻지 않아도 됩니다.</li>
-    </ul>
-
-    <h2>2. 규칙 — 시작 전에 합의할 것들</h2>
-    <p>내전에서 다툼이 나는 지점은 거의 정해져 있습니다. 게임 시작 전에 아래 네 가지만 합의해도 분쟁의 8할이 사라집니다.</p>
+    <h1>처음 내전을 여는 진행자의 시간표</h1>
+    <p class="lead">열 명이 두 판을 하기로 했고, 열한 번째 참가자는 한 판만 뛸 수 있다고 가정해 봅시다. 가장 먼저 정할 일은 두 번째 판에 누가 쉴지입니다.</p>
+    <h2>전날에 출전 횟수부터 정하기</h2>
+    <p>두 판의 출전 자리는 모두 20개입니다. 열한 명에게 한 판씩 배정하면 아홉 자리가 남습니다. 아홉 명이 두 판, 두 명이 한 판씩 뛰어야 모두 참여할 수 있습니다. 한 판만 할 두 사람의 가능 시간과 라인이 맞는지 먼저 확인하세요.</p>
+    <div class="card">
+        <strong>모임 채팅에 올릴 예시</strong>
+        <p>1경기는 구름, 2경기는 새벽이 정글에 들어갑니다. 두 분 모두 한 판씩이고 나머지 아홉 분은 두 판입니다. 21시까지 출석 표시 부탁드려요. 교대가 어려워지면 여기 알려 주세요.</p>
+    </div>
+    <p>두 사람이 서로 다른 라인을 원하면 중간에 옮겨 줄 사람이 필요합니다. 구름은 정글, 새벽은 미드만 가능하다면 1경기 미드가 2경기 정글로 이동해도 되는지 확인하세요. 더 많은 사람이 교대할 때는 <a href="/formats">12인 교대표</a>를 참고하세요.</p>
+    <h2>당일에는 역할을 둘로 나누기</h2>
+    <table>
+        <caption>21시 10분 밴픽을 목표로 한 예시</caption>
+        <thead><tr><th scope="col">시각</th><th scope="col">로비 담당</th><th scope="col">명단 담당</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">20시 50분</th><td>접속 가능 여부와 음성 채널 확인</td><td>첫 경기 참가자 열 명과 각자 지망 확인</td></tr>
+            <tr><th scope="row">21시</th><td>로비를 만들고 초대</td><td>팀 빌더의 인원과 로비 명단 대조</td></tr>
+            <tr><th scope="row">21시 5분</th><td>지각자가 있으면 합의한 대체 순서 확인</td><td>자동 분배 후 맞라인 격차와 부라인 담당 확인</td></tr>
+            <tr><th scope="row">21시 10분</th><td>팀 배치와 밴픽 규칙을 읽고 시작</td><td>확정된 팀 화면을 복사해 공유</td></tr>
+        </tbody>
+    </table>
+    <h2>지각자가 생기면 두 번째 판까지 다시 계산하기</h2>
+    <p>구름이 늦고 새벽이 지금만 가능하다면 첫 판을 맞바꿀 수 있습니다. 다른 아홉 명 중 한 명이 늦은 경우에는 새벽이 그 자리를 맡을 수 있는지, 두 번째 판에 누가 돌아올지 따로 확인합니다. 한 판만 가능한 사람에게 두 판을 맡기는 실수를 막을 수 있습니다.</p>
+    <h2>첫 판이 끝나면</h2>
     <ol>
-        <li><strong>밴픽 방식:</strong> 실력차가 큰 그룹이면 <em>토너먼트 드래프트</em>(밴 있음)를, 가볍게 즐기는 자리면
-            <em>일반 드래프트</em>를 권장합니다. 장난 밴(아군 주챔 밴)은 금지 규칙을 명시하세요.</li>
-        <li><strong>닷지/재경기 규정:</strong> 픽 실수로 인한 닷지는 몇 회까지 허용할지, 게임 초반(예: 3분 이내) 렉/튕김은
-            재경기인지 미리 정하세요. "그때 가서 정하자"가 제일 위험합니다.</li>
-        <li><strong>항복 규정:</strong> 15분 항복을 허용할지, 만장일치만 인정할지 정합니다. 연습 목적 내전이라면
-            항복 금지(끝까지 진행)도 좋은 선택입니다.</li>
-        <li><strong>포지션 중복:</strong> 같은 포지션 지원자가 몰렸을 때의 우선순위(선착순, 로테이션, 가위바위보)를 정해두세요.</li>
+        <li>진영과 결과를 확인한 뒤 교대할 두 사람에게 연락합니다. 이때 화면의 ‘1팀’과 실제 게임의 블루 진영이 일치했는지 확인하세요.</li>
+        <li>첫 판의 배치와 지망을 남겨 두세요. 첫 경기의 팀을 유지하려면 교대하는 한 자리만 바꿉니다. 자동 분배를 다시 누르면 기존 자리도 바뀔 수 있습니다.</li>
+        <li>모임이 끝나면 한 판만 뛴 두 사람과 다음 모임 우선권 여부를 정합니다. 이 약속은 팀툴에서 자동으로 지정되지 않습니다.</li>
     </ol>
-
+    <p><a href="/recruit-template">모집 공지 만들기</a> · <a href="/mistakes">당일 점검표 열기</a> · <a href="/dispute">재경기 기준 정하기</a></p>
     <div class="ad-slot">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1494698073875494" data-ad-slot="6344413074" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
-
-    <h2>3. 진행 — 매끄러운 한 판을 위해</h2>
-    <ul>
-        <li><strong>방장은 한 명으로 고정하세요.</strong> 로비 생성, 팀 배정 입력, 결과 기록을 같은 사람이 하면 실수가 줄어듭니다.</li>
-        <li><strong>팀 확정 화면을 공유하세요.</strong> 팀툴 팀 빌더의 "팀 화면 복사" 버튼으로 배치 이미지를 단톡방에 올리면
-            "내가 어느 팀이었지?"라는 질문이 사라집니다.</li>
-        <li><strong>관전자는 지연 관전으로.</strong> 탈락자나 대기 인원이 관전할 때는 훈수 논란을 막기 위해
-            지연 관전을 기본으로 하세요.</li>
-        <li><strong>결과는 그날 기록하세요.</strong> 하루만 지나도 스코어 기억은 흐려집니다. 팀툴의 기록 기능을 쓰면
-            누가 몇 번 나왔고 승률이 어떤지 자동으로 쌓입니다.</li>
-    </ul>
-
-    <h2>4. 밸런스 조정 — 재미의 핵심</h2>
-    <p>
-        내전의 재미는 5:5 밸런스에서 나옵니다. 한쪽이 3연승하면 아무리 친한 사이여도 분위기가 식습니다.
-    </p>
-    <ul>
-        <li><strong>연승 팀 전체를 섞지 마세요.</strong> 팀 전체를 다시 뽑으면 밸런스 감각이 초기화됩니다.
-            연승 팀의 에이스 한 명과 상대 팀 같은 라인 한 명만 교체하는 "핀 포인트 교체"가 미세 조정에 유리합니다.</li>
-        <li><strong>티어 평가는 주기적으로 갱신하세요.</strong> 실력은 변합니다. 최근 내전 승률이 70%를 넘는 참가자는
-            상/중/하 평가를 한 단계 올려서 배치해 보세요.</li>
-        <li><strong>라인별 상대 전력을 기록하세요.</strong> 팀 빌더의 부등호(&gt;, =, &lt;) 표시로 라인별 우열을 남겨두면
-            다음 판 조정의 근거가 됩니다.</li>
-    </ul>
-
-    <div class="card">
-        <strong>요약:</strong> 예비 인원 확보 → 규칙 4가지 사전 합의 → 방장 고정 & 결과 즉시 기록 → 핀 포인트 교체로
-        밸런스 유지. 이 사이클만 지켜도 내전 모임의 수명이 몇 배로 늘어납니다.
-    </div>
-
     <a class="back" href="/">팀 빌더로 팀 짜러 가기 →</a>
-</div>
+</main>
 <footer class="legal">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>

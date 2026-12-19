@@ -26,6 +26,13 @@ export const LaneDisplay = () => {
         POSITIONS.reduce((sum, pos) => sum + scoreOf(lanes[pos].slots[t], pos), 0));
     const maxTotal = Math.max(...teamTotals);
     const minTotal = Math.min(...teamTotals);
+    const spread = maxTotal - minTotal;
+    const assigned = POSITIONS.flatMap(pos => lanes[pos].slots.filter(Boolean));
+    const full = assigned.length === POSITIONS.length * teamCount;
+    const wishCount = allPlayers.filter(p => p.wishes?.length).length;
+    const met = allPlayers.filter(p => p.wishes?.some(pos => lanes[pos].slots.includes(p.name))).length;
+    const largestGap = POSITIONS.map(pos => ({ pos, ...handlers.laneGapOf(pos) }))
+        .sort((a, b) => b.gap - a.gap)[0];
 
     const isOver = (pos: Position, slot: number) =>
         dragOverTarget?.type === 'slot' && dragOverTarget.position === pos && dragOverTarget.slot === slot;
@@ -108,12 +115,22 @@ export const LaneDisplay = () => {
     /* 2팀일 때만 라인별 전력 비교 기호가 의미가 있어 가운데 열을 하나 더 둔다 */
     const withCompare = teamCount === 2;
     const gridCols = withCompare
-        ? '46px minmax(0, 1fr) 42px minmax(0, 1fr) minmax(104px, 0.8fr)'
-        : `46px repeat(${teamCount}, minmax(0, 1fr)) minmax(104px, 0.8fr)`;
+        ? '60px minmax(0, 1fr) 42px minmax(0, 1fr) minmax(104px, 0.8fr)'
+        : `60px repeat(${teamCount}, minmax(0, 1fr)) minmax(104px, 0.8fr)`;
 
     return (
         <LanesContainer ref={lanesRef} data-capture-root>
-            <Board data-capture-board style={{ gridTemplateColumns: gridCols }}>
+            {allPlayers.length > 0 && (
+                <Summary role="status">
+                    <span>배치 <b>{assigned.length}/{allPlayers.length}명</b></span>
+                    {full ? <>
+                        <span>팀 총점 차 <b>{spread > 0 && spread < 0.1 ? '0.1점 미만' : fmtScore(spread) + '점'}</b></span>
+                        <span>최대 격차 <b>{largestGap.gap > 0 ? largestGap.pos + ' ' : ''}{fmtScore(largestGap.gap)}점</b></span>
+                    </> : <span>빈자리 {POSITIONS.length * teamCount - assigned.length}개</span>}
+                    {wishCount > 0 && <span>지망 반영 <b>{met}/{wishCount}명</b></span>}
+                </Summary>
+            )}
+            <Board data-capture-board style={{ gridTemplateColumns: gridCols, minWidth: withCompare ? 0 : 170 + teamCount * 100 }}>
                 {/* 헤더 — 팀이 열이 된다 */}
                 <CornerCell />
                 {Array.from({ length: teamCount }, (_, t) => (
@@ -152,7 +169,7 @@ export const LaneDisplay = () => {
                                         >
                                             {lanes[pos].operator}
                                         </button>
-                                        <button className="swap" onClick={() => handlers.handleSwap(pos)} title="이 라인 팀 교체">⇆</button>
+                                        <button className="swap" aria-label={pos + ' 팀 교체'} onClick={() => handlers.handleSwap(pos)} title="이 라인 팀 교체">⇆</button>
                                     </CompareCell>
                                 )]
                                 : [node]))}
@@ -186,10 +203,25 @@ export const LaneDisplay = () => {
     );
 };
 
+const Summary = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1.25rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    b { color: ${({ theme }) => theme.accent}; }
+`;
+
 const Board = styled.div`
     display: grid;
     gap: 0.35rem;
     align-content: center;
+    @media (max-width: 600px) {
+        gap: 0.25rem;
+        &:has(.swap) { grid-template-columns: 38px minmax(0, 1fr) 28px minmax(0, 1fr) 58px !important; }
+    }
 `;
 
 /* 헤더 좌상단·빈 칸 */
@@ -219,7 +251,7 @@ const ColHead = styled.div<{ $color?: string }>`
         font-weight: 800;
         padding: 0 0.3rem;
         border-radius: 999px;
-        background: currentColor;
+        background: ${({ $color, theme }) => $color ?? theme.placeholder};
         color: ${({ theme }) => theme.body};
     }
     &.muted { font-size: 0.68rem; font-weight: 600; opacity: 0.7; justify-content: flex-end; }
@@ -228,6 +260,8 @@ const ColHead = styled.div<{ $color?: string }>`
 /* 라인 이름 — 각 행의 머리 */
 const LaneCell = styled.div`
     display: flex;
+    flex-wrap: wrap;
+    @media (max-width: 600px) { flex-direction: column; justify-content: center; }
     align-items: center;
     gap: 0.25rem;
     font-size: 0.74rem;
@@ -247,6 +281,7 @@ const LaneCell = styled.div`
 `;
 
 const SlotBox = styled.div<{ $team: string; $over: boolean; $filled: boolean; $color: string | null }>`
+    min-width: 0;
     min-height: 58px;
     border-radius: var(--radius-md);
     display: flex;
@@ -262,6 +297,7 @@ const SlotBox = styled.div<{ $team: string; $over: boolean; $filled: boolean; $c
 `;
 
 const Card = styled.div<{ $captain: boolean; $frame?: string | null; $bg?: string | null }>`
+    min-width: 0;
     position: relative;
     width: 100%;
     height: 100%;
@@ -369,6 +405,10 @@ const ScoreLine = styled.span<{ $fixed: boolean }>`
 `;
 
 const CompareCell = styled.div`
+    @media (max-width: 600px) {
+        flex-direction: column;
+        button { min-height: 26px; width: 100%; }
+    }
     display: flex;
     align-items: center;
     justify-content: center;

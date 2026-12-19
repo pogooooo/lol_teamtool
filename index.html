@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>롤 내전 팀 짜기 · 전적 기록 | 팀툴</title>
-    <meta name="description" content="롤 내전 팀 짜기의 모든 것. 라이엇 계정 연동으로 티어를 자동으로 불러와 점수를 계산하고, 자동 팀 분배로 5:5 밸런스를 맞추세요. 내전 전적·승률·듀오 순위 기록, 경매 드래프트, 포인트·출석·오늘의 운세·사다리타기까지. 설치·회원가입 없이 무료."/>
-    <meta name="keywords" content="팀툴, 롤 내전, 롤 팀 짜기, 롤 팀 밸런스, 롤 내전 사이트, 롤 내전 팀 짜기, 팀 빌더, 5대5 팀짜기, 롤 스크림, 사내전, 내전 전적, 내전 기록, 듀오 승률, 롤 경매, 롤 옥션, 경매 내전, 롤 팀 랜덤, 자동 팀 분배, 티어 자동, 롤 운세, 오늘의 운세 롤, 사다리타기, 내전 포인트, 리그오브레전드 내전, LoL 내전, 롤 밸런스 팀, 디스코드 내전"/>
+    <meta name="description" content="참가자 이름을 넣고 티어와 희망 라인으로 롤 내전 팀을 나누세요. 10명 예시로 팀 총점과 맞라인 격차를 비교하고, 모집 공지와 교대 순서도 준비할 수 있습니다." />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/" />
 
     <meta property="og:type" content="website" />
@@ -42,118 +41,70 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" href="/team_icon.png" />
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-
     <meta name="google-adsense-account" content="ca-pub-1494698073875494" />
     <meta name="google-site-verification" content="L-PWqIBgj6ZXYd5y2_ZDTblifVCOpHwfzHmEFEQOX6g" />
 
     <!-- Pretendard: 한글 UI 표준 폰트. 로드 실패 시 시스템 폰트로 폴백 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-    <style>
-      body {
-        margin: 0;
-        background: #222831;
-        color: #fff;
-        font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
-      }
-      .tool-shell { display: flex; flex-direction: column; }
-      .tool-shell:has([data-view="builder"]) { min-height: 100svh; }
-      @media (min-width: 1100px) {
-        .tool-shell:has([data-view="builder"]) { height: 100svh; }
-      }
-      #root { display: flex; flex: 1; min-height: 0; flex-direction: column; align-items: center; }
-      #root:empty { display: none; }
-      .site-header {
-        box-sizing: border-box;
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0.75rem 2rem 0;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.375rem 1rem;
-      }
-      .site-header h1 { margin: 0; font-size: 1.15rem; }
-      .site-header nav { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.875rem; }
-      .site-header a, #teamtool-info a { color: #dfd0b8; }
-      #teamtool-info {
-        max-width: 680px;
-        margin: 0 auto;
-        padding: 2rem 1.25rem 3rem;
-        line-height: 1.7;
-        font-size: 0.95rem;
-      }
-      #teamtool-info h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
-      #teamtool-info h2:first-child { margin-top: 0; }
-      #teamtool-info p, #teamtool-info li { margin: 0.5rem 0; }
-      #teamtool-info ul, #teamtool-info ol { padding-left: 1.25rem; }
-      #teamtool-info footer { margin-top: 1.5rem; font-size: 0.8rem; }
-      #teamtool-info .adsbygoogle { display: block; }
-    </style>
+    <link rel="stylesheet" href="/home.css" />
   </head>
   <body>
     <div class="tool-shell">
       <header class="site-header">
-        <h1>팀툴 · 롤 내전 팀 짜기</h1>
+        <h1><a href="/#/builder">팀툴 <span>롤 내전 팀 짜기</span></a></h1>
         <nav aria-label="팀툴 안내">
-          <a href="#teamtool-info">팀 짜는 방법</a>
-          <a href="/guide.html">사용법</a>
-          <a href="/articles.html">내전 가이드</a>
+          <a href="#/demo">5대5 연습</a>
+          <a href="/guide">사용법</a>
+          <a href="/articles">내전 가이드</a>
+          <a href="/faq">자주 묻는 질문</a>
         </nav>
       </header>
+      <noscript>자동 분배와 연습은 자바스크립트를 켜야 동작합니다. 아래의 교체 예시와 운영 가이드는 그대로 읽을 수 있습니다.</noscript>
       <div id="root"></div>
     </div>
 
     <section id="teamtool-info" aria-labelledby="teamtool-info-title">
-      <h2 id="teamtool-info-title">롤 내전 팀을 짜는 방법</h2>
-      <p>
-        팀툴은 리그 오브 레전드 내전에서 참가자를 팀으로 나누고 경기 결과를 기록하는 무료 도구입니다.
-        친구끼리 5대5로 한 판 할 때는 이름만 넣으면 됩니다. 정기적으로 내전을 연다면
-        그룹을 만들어 라이엇 ID(게임명#태그)와 경기 기록을 관리할 수 있습니다.
-      </p>
-      <ol>
-        <li>하단 입력칸에 참가자 이름을 띄어쓰기로 구분해 넣고 Enter를 누릅니다. 희망 포지션이 있다면 이름 카드를 해당 라인의 희망 칸에 끌어 놓으세요. 라이엇 ID가 없는 참가자의 티어와 점수는 이름을 우클릭해 조정할 수 있습니다.</li>
-        <li><strong>자동 분배</strong>를 누르면 팀 점수와 맞라인 격차, 희망 포지션을 고려해 배치를 제안합니다. 점수는 랭크 티어·LP를 기준으로 하고, 조회할 수 있는 경우 최근 게임 수와 승률도 반영합니다.</li>
-        <li>팀 총점이 비슷해도 같은 라인의 실력 차이가 크면 경기에서 체감 격차가 생길 수 있습니다. 분배 후에는 총점과 맞라인을 함께 확인하고 필요하면 카드를 옮기세요. 최종 배치는 이미지로 복사해 공유할 수 있습니다.</li>
-      </ol>
-
-      <h2>다음 내전을 준비할 때</h2>
-      <p>
-        10명보다 많이 모였다면 대기 인원의 교대 순서를 미리 정하세요. 밴픽 방식과 재경기 조건도 첫 경기 전에 합의해 두면
-        진행이 쉬워집니다. 참가자가 많아 여러 팀을 꾸릴 때는 <a href="/auction-guide.html">경매 드래프트</a>에서
-        팀장별 예산과 입찰 시간을 정하고 선수를 나눌 수 있습니다.
-      </p>
-      <p>
-        정기 내전이라면 <strong>내전 기록</strong>에서 경기별 전적과 참가자·듀오 승률을 모아 보세요.
-        두 사람이 몇 경기 함께 뛰었는지도 같이 보면, 몇 판의 결과만으로 팀 조합을 판단하는 일을 줄일 수 있습니다.
-      </p>
-
-      <h2>가이드와 자주 묻는 질문</h2>
-      <p>팀 빌더는 회원가입 없이 쓸 수 있습니다. 랭크 조회에는 라이엇 ID만 쓰며 롤 계정 비밀번호를 입력할 필요가 없습니다.</p>
-      <ul>
-        <li><a href="/guide.html">팀 빌더·내전 기록 사용법</a></li>
-        <li><a href="/balance-theory.html">팀 점수 계산과 맞라인 밸런스</a></li>
-        <li><a href="/recruit-template.html">디스코드 내전 모집 공지 템플릿</a></li>
-        <li><a href="/articles.html">밴픽·대진·운영 가이드 모음</a> · <a href="/faq.html">자주 묻는 질문</a></li>
-      </ul>
-
-      <ins class="adsbygoogle"
-           data-ad-client="ca-pub-1494698073875494"
-           data-ad-slot="6344413074"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
-
-      <footer>
-        <p><a href="/about.html">팀툴 소개</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="mailto:pogooo1103@gmail.com">문의·건의</a></p>
-        <p>
-          팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-          리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
-        </p>
-      </footer>
+      <div class="example">
+        <h2 id="teamtool-info-title">어느 라인을 바꾸면 두 팀이 비슷해질까?</h2>
+        <p>가상의 10명이 모두 1지망에 배치됐지만 1팀에 높은 티어가 몰렸습니다.
+          같은 라인의 두 사람을 맞바꾸면 포지션을 지키면서 팀 총점 차이를 줄일 수 있습니다.</p>
+        <table>
+          <caption>10명 예시에서 ⇆ 버튼으로 교체한 결과</caption>
+          <thead><tr><th scope="col">배치</th><th scope="col">1팀</th><th scope="col">2팀</th><th scope="col">총점 차</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">처음</th><td>125.4</td><td>102.3</td><td>23.1점</td></tr>
+            <tr><th scope="row">탑 교체</th><td>120.1</td><td>107.6</td><td>12.5점</td></tr>
+            <tr><th scope="row">원딜도 교체</th><td>113.8</td><td>113.9</td><td>0.1점 미만</td></tr>
+          </tbody>
+        </table>
+        <p class="note">총점 차는 반올림 전 점수로 계산합니다. 이 점수는 팀툴의 추정치이며 승률을 뜻하지 않습니다.</p>
+        <p>그런데 원딜 두 사람의 격차는 여전히 <strong>6.3점</strong>입니다. 둘의 상대가 바뀌지 않았기 때문입니다.
+          맞라인까지 조정하려면 부라인을 맡을 수 있는 사람을 확인하고 다른 조합을 비교해 보세요.</p>
+        <a class="try" href="#/demo">10명 예시로 직접 바꿔 보기 →</a>
+      </div>
+      <aside aria-label="내전 준비 도움말">
+        <h2>우리 모임으로 시작하기</h2>
+        <ol>
+          <li>서로 다른 별명 10개를 공백으로 구분해 넣으세요. 한 판만 할 때는 그룹 가입이나 라이엇 ID가 필요 없습니다.</li>
+          <li>이름을 우클릭해 티어를 지정하고, 카드를 희망 칸으로 끌어 지망을 정하세요. 티어 정보가 없으면 기본 12점으로 계산합니다.</li>
+          <li><strong>자동 분배</strong> 후 총점 차와 지망 반영 인원을 확인하세요. 팀 화면을 복사해 공유할 수 있습니다.</li>
+        </ol>
+        <nav aria-label="상황별 가이드">
+          <a href="/balance-theory">티어와 희망 라인이 점수에 미치는 영향</a>
+          <a href="/positions">미드 희망자가 네 명일 때</a>
+          <a href="/formats">열두 명이 세 판을 할 때 교대 순서</a>
+          <a href="/recruit-template">모집 공지 작성하고 복사하기</a>
+          <a href="/articles">내전 운영 가이드 전체 보기 →</a>
+        </nav>
+      </aside>
     </section>
+
+    <footer class="site-footer">
+      <p><a href="/about">팀툴 소개</a> · <a href="/privacy">개인정보처리방침</a> · <a id="feedback" href="mailto:pogooo1103@gmail.com">문의·건의</a></p>
+      <p>팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+        리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.</p>
+    </footer>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

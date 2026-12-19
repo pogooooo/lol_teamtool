@@ -3,84 +3,58 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>경매 내전 완전 가이드 — 포인트 설정부터 입찰 전략까지 | 팀툴</title>
-    <meta name="description" content="롤 경매 내전(옥션 드래프트)을 처음 여는 사람을 위한 가이드. 시작 포인트와 인원 설정, 유찰 처리, 타이머 규칙, 팀장의 입찰 전략까지 정리했습니다." />
-    <meta name="keywords" content="롤 경매 내전, 옥션 드래프트, 경매 규칙, 내전 이벤트, 팀툴" />
+    <title>10인 경매 내전 진행법과 유찰 규칙 | 팀툴</title>
+    <meta name="description" content="팀장 2명과 선수 8명으로 경매를 열어 보세요. 팀툴에서 1,000pt 예산을 배분하고 타이머와 라인 중복을 설정하는 법, 유찰 시 배정 순서를 예시로 설명합니다." />
     <link rel="icon" href="/team_icon.png" />
     <link rel="canonical" href="https://lol-teamtool.pages.dev/auction-guide" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1494698073875494" crossorigin="anonymous"></script>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #F9F8F6; color: #3B352C; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif; font-size: 16px; line-height: 1.75; }
-        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-        nav.top { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        nav.top a { color: #8A7358; text-decoration: none; font-weight: 600; }
-        nav.top a:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-        .lead { color: #8A7D6B; margin-bottom: 2rem; }
-        h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #D9CFC7; }
-        p, li { margin-bottom: 0.5rem; }
-        ol, ul { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .card { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
-        .ad-slot { margin: 2rem 0; text-align: center; }
-        .related { background: #EFE9E3; border: 1px solid #D9CFC7; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 2.5rem; }
-        .related h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
-        .related a { color: #8A7358; font-weight: 600; text-decoration: none; }
-        .related a:hover { text-decoration: underline; }
-        .back { display: inline-block; margin-top: 2.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #8A7D6B 0%, #8A7358 100%); color: #F9F8F6; border-radius: 8px; text-decoration: none; font-weight: 600; }
-        footer.legal { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: 0.72rem; color: #A99F8F; line-height: 1.6; }
-        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 0.9rem; }
-        th, td { border: 1px solid #D9CFC7; padding: 0.45rem 0.6rem; text-align: left; }
-        th { background: #EFE9E3; }
-    </style>
+    <link rel="stylesheet" href="/guides.css" />
 </head>
 <body>
-<div class="container">
-    <nav class="top">
-        <a href="/">← 팀 빌더</a>
-        <a href="/guide.html">사용법</a>
-        <a href="/tips.html">운영 가이드</a>
-        <a href="/articles.html">글 모음</a>
-        <a href="/faq.html">FAQ</a>
+<main class="container">
+    <nav class="top" aria-label="팀툴 안내">
+        <a href="/">팀 빌더</a>
+        <a href="/#/demo">5대5 연습</a>
+        <a href="/guide">사용법</a>
+        <a href="/articles">내전 가이드</a>
+        <a href="/faq">FAQ</a>
     </nav>
 
-    <h1>경매 내전 완전 가이드 — 포인트 설정부터 입찰 전략까지</h1>
-    <p class="lead">경매 내전은 준비가 반입니다. 포인트를 잘못 잡으면 마지막 선수가 0원에 팔리고, 유찰 규칙이 없으면 진행이 멈춥니다. 수십 번의 시행착오에서 나온 표준 규칙을 정리했습니다.</p>
+    <h1>10인 경매 내전 진행법과 유찰 규칙</h1>
+    <p class="lead">팀장 두 명이 각각 네 명을 뽑는 5대5 내전을 예로 들어 볼게요. 시작 전에는 경매 대상 수와 남은 자리가 일치하는지, 입찰이 한 번도 없을 때 누가 종료할지 확인하세요.</p>
 
-
-    <h2>1. 시작 포인트 — 1인당 200P가 표준</h2>
-    <p>
-        팀장 1명이 4명을 낙찰받는 10인 기준, 시작 포인트는 <strong>800~1000P</strong>가 적당합니다.
-        너무 적으면 첫 두 명에게 다 쓰고 나머지는 최소가 입찰만 반복되고, 너무 많으면 금액 감각이 무뎌집니다.
-        최소 입찰 단위는 5 또는 10P로 — 1P 단위는 진행만 늘어집니다.
-    </p>
-    <h2>2. 경매 순서 — 공개할까, 감출까</h2>
-    <p>
-        경매 대상이 나오는 순서를 미리 공개하면 팀장이 “뒤에 나올 선수”를 계산하며 포인트를 아끼는
-        전략전이 됩니다. 반대로 무작위 비공개면 매 선수마다 진검승부가 됩니다.
-        처음 하는 모임이라면 <strong>비공개 무작위</strong>가 진행이 쉽고, 두 번째부터 공개 방식으로
-        전략 레이어를 얹는 걸 추천합니다.
-    </p>
-    <h2>3. 유찰 — 반드시 미리 정할 것</h2>
-    <p>
-        아무도 입찰하지 않은 선수는 일단 뒤로 미루고(유찰), 전원이 한 바퀴 돈 뒤 유찰 라운드에서 다시 경매합니다.
-        두 번째 유찰까지 나오면 <strong>0P 강제 배정</strong>(포인트가 가장 많이 남은 팀장 우선)으로 처리하는 것이
-        표준입니다. 이 규칙이 없으면 경매가 무한히 늘어집니다. 유찰된 당사자가 민망하지 않도록,
-        유찰은 “저평가 매물”이라며 분위기를 풀어주는 사회자의 멘트도 중요합니다.
-    </p>
-    <h2>4. 타이머 — 늘어짐 방지 장치</h2>
-    <p>
-        입찰 제한 시간은 15~20초, 새 입찰이 나올 때마다 리셋되는 방식이 긴장감이 좋습니다.
-        팀툴 경매 탭은 고정 타이머와 입찰 후 연장 방식을 모두 지원하고, 팀장들이 각자 폰으로 접속해
-        실시간 입찰하는 것도 가능합니다.
-    </p>
-    <h2>5. 팀장을 위한 입찰 전략 세 가지</h2>
+    <h2>10명을 등록했는데 경매 대상은 8명인 이유</h2>
     <ol>
-        <li><strong>포지션 희소성부터 계산하세요.</strong> 서포터 자원이 두 명뿐이라면 그 두 명의 실질 가치는 티어보다 높습니다.</li>
-        <li><strong>상대 팀장의 잔고를 세세요.</strong> 잔고가 내 밑이면, 올려치기로 상대 포인트를 소진시킬 수 있습니다. 단, 물리면 내 팀이 됩니다.</li>
-        <li><strong>에이스 몰빵보다 허리 보강.</strong> 최상위 한 명에 절반을 쓰는 것보다 중상위 두 명이 안정적이라는 게 중론입니다.</li>
+        <li><a href="/#/auction">경매</a>에서 <strong>팀 수 2, 팀 인원 5</strong>로 설정합니다. 팀 인원에 팀장이 포함됩니다.</li>
+        <li>이름 10개를 띄어쓰기나 쉼표로 구분해 추가하고 두 사람의 이름표에서 <strong>팀장</strong>을 누르세요. 화면 아래에 ‘경매 대상 8명 · 팀 슬롯 8자리’가 보이면 두 팀을 채울 수 있습니다.</li>
+        <li>이름표와 라인 칸을 차례로 눌러 포지션을 지정합니다. <strong>라인 중복 금지</strong>를 켜면 팀장이 미드인 팀은 미드로 지정된 선수에게 입찰할 수 없습니다. 미드가 세 명이라면 시작 전에 한 명과 부라인을 정하세요. 라인을 비워 둔 선수는 이 제한을 받지 않습니다.</li>
     </ol>
 
+    <h2>누가 입찰하고 언제 끝낼까</h2>
+    <p><strong>중앙 제어</strong>에서는 사회자가 모든 팀의 금액을 한 화면에서 입력합니다. <strong>팀장 각자 제어</strong>를 쓰려면 같은 <a href="/#/records">내전 기록</a> 그룹에 들어가세요. 한 명이 경매를 시작한 뒤 다른 팀장은 ‘실시간 관전·참여’에서 자기 팀을 선택합니다. 참여자 누구나 다음 대상을 공개하거나 즉시 종료할 수 있으므로 진행 버튼을 누를 사람은 한 명으로 정하세요.</p>
+    <table>
+        <thead><tr><th scope="col">타이머 예시</th><th scope="col">공개 25초 뒤 첫 입찰이 들어오면</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">정해진 시간 30초</th><td>5초 후 끝납니다. 그 사이 입찰해도 시간이 늘지 않습니다.</td></tr>
+            <tr><th scope="row">입찰 후 카운트다운 10초</th><td>그때부터 10초를 셉니다. 새 입찰이 들어올 때마다 10초로 돌아갑니다.</td></tr>
+        </tbody>
+    </table>
+    <p>두 번째 방식은 첫 입찰 전까지 시간이 흐르지 않습니다. 양 팀 모두 패스하면 진행 담당자가 <strong>즉시 종료</strong>를 눌러 유찰을 확정하세요. 한 명의 결과가 정해진 뒤에는 ‘다음 대상 공개’로 넘어갑니다.</p>
+
+    <h2>1,000pt로 네 자리를 채우는 계산</h2>
+    <p>처음에는 자리당 평균 250pt입니다. 첫 선수를 460pt에 뽑으면 540pt로 세 자리를 채워야 하니 남은 평균은 180pt입니다. 뒤에 나올 두 선수에게 각각 150pt씩 쓰고 싶다면 이번 한도는 <strong>540 − 150 × 2 = 240pt</strong>입니다.</p>
+    <div class="card">
+        <p>상대 최고가가 235pt라면 <strong>+10</strong> 버튼으로는 245pt를 제시하게 됩니다. 정한 한도를 지키려면 직접 입력 칸에 236~240을 넣으세요. 일반 라운드 첫 입찰은 최소 1pt이고 이후에는 최고가보다 1pt 이상 높아야 합니다.</p>
+    </div>
+
+    <h2>유찰된 정글러는 어느 팀으로 갈까</h2>
+    <p>‘유찰 전 바퀴 수’를 2로 정하면 첫 바퀴에 입찰이 없던 선수끼리 다시 순서를 섞어 한 번 더 경매합니다. 두 번째에도 입찰이 없으면 일반 경매가 끝난 뒤 별도의 유찰 라운드로 넘어갑니다.</p>
+    <ul>
+        <li>두 팀 모두 자리가 있고 A팀에만 정글이 있다면 정글이 빈 B팀에 0pt로 자동 배정됩니다.</li>
+        <li>두 팀 모두 정글이 비었다면 0pt부터 입찰할 수 있습니다. 입찰 없이 종료하면 두 팀 중 무작위로 배정됩니다.</li>
+        <li>라인을 지정하지 않았거나 그 라인이 빈 팀이 없다면 정원이 남은 팀 전체가 배정 후보입니다. 라인 중복 금지가 켜져 있으면 같은 라인에 대한 직접 입찰은 여전히 막힙니다.</li>
+    </ul>
+    <p>모든 팀이 차면 남은 선수는 미배정으로 표시됩니다. 중앙 제어에서 ‘설정으로’를 누르면 결과가 사라지니 먼저 팀별 명단을 공유하세요.</p>
 
     <div class="ad-slot">
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1494698073875494" data-ad-slot="6344413074" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -89,17 +63,22 @@
     <div class="related">
         <h3>함께 읽으면 좋은 글</h3>
         <ul>
-            <li><a href="/formats.html">10인 내전 대진 방식 총정리 — 단판부터 경매전까지</a></li>
-            <li><a href="/recruit-template.html">디스코드 내전 모집 공지 템플릿 — 복붙해서 쓰세요</a></li>
-            <li><a href="/balance-theory.html">롤 팀 밸런싱의 이론 — 티어 숫자만 보면 안 되는 이유</a></li>
+            <li><a href="/formats">10인 팀 편성과 12인 교대 일정 짜기</a></li>
+            <li><a href="/recruit-template">디스코드와 카카오톡 내전 모집 공지 만들기</a></li>
+            <li><a href="/balance-theory">팀 점수 계산과 맞라인 밸런스</a></li>
         </ul>
     </div>
 
     <a class="back" href="/">팀 빌더로 팀 짜러 가기 →</a>
-</div>
+</main>
 <footer class="legal">
-    팀툴은 라이엇 게임즈(Riot Games)의 공식 제품이 아니며, 라이엇 게임즈의 보증을 받지 않았습니다.
-    리그 오브 레전드(League of Legends)와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
+    <nav aria-label="운영 정보">
+        <a href="/about">팀툴 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/about#contact">문의·건의</a>
+    </nav>
+    팀툴은 라이엇 게임즈의 공식 제품이 아니며 라이엇 게임즈의 보증을 받지 않았습니다.
+    리그 오브 레전드와 관련 자산은 라이엇 게임즈의 상표 또는 등록 상표입니다.
 </footer>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </body>
