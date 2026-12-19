@@ -1,19 +1,54 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import styled from 'styled-components';
 import { ActionButtonsContainer, ActionButtonStyled } from '../App.styles';
 import { useTeamBuilderContext } from '../hooks/useTeamBuilderLogic';
+import { POSITIONS } from '../constants';
+
+const Actions = styled(ActionButtonsContainer)`
+    button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+    p {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: 0.84rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+    p:empty { display: none; }
+    a { color: ${({ theme }) => theme.accent}; }
+`;
 
 const ActionButtons = () => {
-    const { handlers, lanesRef } = useTeamBuilderContext();
+    const { handlers, lanesRef, allPlayers, poolPlayers, teamCount, canDrawSides } = useTeamBuilderContext();
     const { handleRandomizeSides, handleReset, handleRandomAssign } = handlers;
 
-    const [copyStatus, setCopyStatus] = useState('복사');
-    const [randomizeStatus, setRandomizeStatus] = useState('지정');
-    const [, setResetStatus] = useState('초기화');
-    const [assignStatus, setAssignStatus] = useState('배치');
+    const capacity = teamCount * POSITIONS.length;
+    const assigned = allPlayers.length - poolPlayers.length;
+    const canAssign = poolPlayers.length > 0 && assigned < capacity;
+    const missing = capacity - allPlayers.length;
+    const [copying, setCopying] = useState(false);
+    const [notice, setNotice] = useState('');
+    const [download, setDownload] = useState('');
+
+    useEffect(() => {
+        if (!notice) return;
+        const timer = setTimeout(() => setNotice(''), 4000);
+        return () => clearTimeout(timer);
+    }, [notice]);
+    useEffect(() => () => {
+        if (download) URL.revokeObjectURL(download);
+    }, [download]);
 
     const captureAndCopy = () => {
-        if (!lanesRef.current) return;
+        if (!lanesRef.current || copying || !assigned) return;
         const el = lanesRef.current;
+        setDownload('');
+        setNotice('');
+        setCopying(true);
 
         /*
          * 캡처 대상은 팀 구성판 자체다.
@@ -58,7 +93,8 @@ const ActionButtons = () => {
                 // 희망 열을 그리드에서 통째로 걷어낸다 (빈 열이 남지 않도록)
                 const clonedBoard = doc.querySelector('[data-capture-board]') as HTMLElement | null;
                 if (clonedBoard) {
-                    if (trimmedCols) clonedBoard.style.gridTemplateColumns = trimmedCols;
+                    if (trimmedCols) clonedBoard.style.setProperty('grid-template-columns', trimmedCols, 'important');
+                    clonedBoard.style.minWidth = '0';
                     clonedBoard.style.width = `${targetWidth}px`;
                 }
                 doc.querySelectorAll('[data-capture-exclude]').forEach(node => node.remove());
@@ -93,49 +129,63 @@ const ActionButtons = () => {
         })).then(async canvas => {
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve));
             if (!blob) throw new Error('이미지를 만들지 못했습니다.');
-            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-            setCopyStatus('완료!');
-            setTimeout(() => setCopyStatus('복사'), 2000);
+            try {
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                setNotice('팀 이미지를 복사했습니다. 채팅창에 붙여 넣으세요.');
+            } catch {
+                setDownload(URL.createObjectURL(blob));
+            }
         }).catch(() => {
-            // 캡처·클립보드 실패를 조용히 삼키면 사용자가 원인을 알 수 없다
-            setCopyStatus('실패');
-            setTimeout(() => setCopyStatus('복사'), 2000);
-        });
+            setNotice('이미지를 만들 수 없습니다. 화면을 직접 캡처해 주세요.');
+        }).finally(() => setCopying(false));
     };
 
     const handleRandomizeClick = () => {
-        handleRandomizeSides();
-        setRandomizeStatus('완료!');
-        setTimeout(() => setRandomizeStatus('지정'), 1500);
+        const order = handleRandomizeSides();
+        if (!order) return;
+        setNotice(order.every((t, i) => t === i)
+            ? '추첨 결과, 기존 팀 순서가 유지됐습니다.'
+            : `추첨 결과 왼쪽부터 기존 ${order.map(t => `${t + 1}팀`).join(' · ')} 순서입니다.`);
     };
 
     const handleResetClick = () => {
         handleReset();
-        setResetStatus('완료!');
-        setTimeout(() => setResetStatus('초기화'), 1500);
+        setDownload('');
+        setNotice('배치를 비웠습니다. 명단과 희망 라인은 유지됩니다.');
     };
 
     const handleRandomAssignClick = () => {
-        handleRandomAssign();
-        setAssignStatus('완료!');
-        setTimeout(() => setAssignStatus('배치'), 1500);
+        const pick = handleRandomAssign();
+        if (pick) setNotice(`${pick.name} 님을 ${pick.slot + 1}팀 ${pick.position}에 배치했습니다.`);
     };
 
     return (
-        <ActionButtonsContainer>
-            <ActionButtonStyled onClick={handleRandomAssignClick}>
-                1명 랜덤 {assignStatus}
+        <Actions>
+            {missing > 0 && <p>{teamCount}팀을 채우려면 {missing}명이 더 필요합니다. 지금도 빈자리를 남기고 나눌 수 있어요.</p>}
+            {missing < 0 && <p>
+                {assigned === capacity
+                    ? `대기 ${poolPlayers.length}명 · ${poolPlayers.map(p => p.name).join(', ')}`
+                    : `${teamCount}팀 정원은 ${capacity}명입니다. 자동 분배하면 ${-missing}명이 대기합니다.`}
+            </p>}
+            <ActionButtonStyled onClick={handleRandomAssignClick} disabled={!canAssign}
+                title="대기 중인 한 명을 빈자리에 무작위로 배치합니다">
+                1명 랜덤 배치
             </ActionButtonStyled>
-            <ActionButtonStyled onClick={handleResetClick}>
+            <ActionButtonStyled onClick={handleResetClick} disabled={!assigned} title="명단을 유지하고 배치만 비웁니다">
                 초기화
             </ActionButtonStyled>
-            <ActionButtonStyled onClick={captureAndCopy}>
-                팀 화면 {copyStatus}
+            <ActionButtonStyled onClick={captureAndCopy} disabled={!assigned || copying}>
+                {copying ? '이미지 만드는 중…' : '팀 화면 복사'}
             </ActionButtonStyled>
-            <ActionButtonStyled onClick={handleRandomizeClick}>
-                팀 위치 {randomizeStatus}
+            <ActionButtonStyled onClick={handleRandomizeClick} disabled={!canDrawSides}
+                title="모든 팀에 한 명 이상 배치하면 팀원과 라인을 유지한 채 팀 순서를 추첨합니다">
+                팀 위치 추첨
             </ActionButtonStyled>
-        </ActionButtonsContainer>
+            <p role="status">{notice}</p>
+            {download && <p role="status">
+                클립보드에 복사할 수 없습니다. <a href={download} download="팀툴-배치.png">방금 만든 팀 이미지 저장</a>
+            </p>}
+        </Actions>
     );
 };
 

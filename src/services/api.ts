@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import type { Group, GroupPlayer, MatchRecord, RiotAccount } from '../types';
+import type { Group, GroupPlayer, MatchRecord, RiotAccount, TeamSide } from '../types';
 
 /*
  * 로컬 API 서버(/api → :5175, vite proxy) 클라이언트.
@@ -303,8 +303,12 @@ export const getPlayerProfile = (playerId: string) =>
 /** 참가자 코멘트 저장 */
 export const savePlayerComment = (playerId: string, comment: string) =>
     client.put<{ ok: boolean }>(`/players/${playerId}/comment`, { comment });
-export const postMatch = (groupId: string, match: MatchRecord) =>
-    client.post(`/groups/${groupId}/matches`, match);
+export const postManualMatch = (groupId: string, result: {
+    blue: string[];
+    red: string[];
+    winningSide: TeamSide;
+    gameStart: number;
+}) => client.post<{ ok: true; id: string }>(`/groups/${groupId}/manual-matches`, result);
 export const deleteMatch = (matchId: string) => client.delete(`/matches/${matchId}`);
 
 /* --- 토너먼트 코드 (Tournament-Stub) --- */

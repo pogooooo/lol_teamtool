@@ -10,6 +10,7 @@ import {
 } from './riot.js';
 import { getAssetMeta, getChampionImage, getItemImage, getRuneImage, getSpellImage } from './assets.js';
 import { applyAuctionAction } from '../functions/_lib/auctionEngine.js';
+import { saveManualMatch } from '../functions/_lib/manualMatch.js';
 import {
     sheetsConfigured, serviceAccountEmail, spreadsheetIdOf,
     firstSheet, firstSheetTitle, readValues, writeValues, valuesToCsv, setTierDropdown, setTierColors, beautifySheet,
@@ -797,15 +798,12 @@ app.get('/api/groups/:groupId/rankings', (req, res) => {
     res.json(store.playerRankings(req.params.groupId));
 });
 
-// 데모 매치 저장 (프론트에서 생성한 레코드)
-app.post('/api/groups/:groupId/matches', (req, res) => {
-    const m = req.body;
-    if (!m?.riotMatchId || !Array.isArray(m.participants)) {
-        return res.status(400).json({ error: '잘못된 매치 데이터입니다.' });
-    }
-    const record = { ...m, groupId: req.params.groupId };
-    if (store.insertMatch(record)) grantMatchPoints(req.params.groupId, record);
-    res.json({ ok: true });
+app.post('/api/groups/:groupId/matches', (_req, res) =>
+    res.status(410).json({ error: '데모 경기 저장이 종료되었습니다. 새로고침 후 직접 기록을 이용해 주세요.' }));
+
+app.post('/api/groups/:groupId/manual-matches', async (req, res) => {
+    const { data, status } = await saveManualMatch(store, clientIdOf(req), req.params.groupId, req.body);
+    res.status(status).json(data);
 });
 
 app.delete('/api/matches/:matchId', (req, res) => {

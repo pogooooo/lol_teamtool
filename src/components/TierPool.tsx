@@ -123,7 +123,7 @@ export const TierPool = () => {
                 {!allPlayers.length && !demo && (
                     <Empty>
                         <a href="#/demo">10명 예시로 연습하기 →</a>
-                        <span>직접 짜려면 이름을 띄어쓰기로 구분해 입력하고 Enter를 누르세요.</span>
+                        <span>직접 짜려면 이름을 띄어쓰기로 구분해 입력하고 추가를 누르세요.</span>
                     </Empty>
                 )}
                 {poolPlayers.length > 0 && (

@@ -150,7 +150,8 @@ export const useArchive = () => {
         players,
         accounts,
         laneTiers,
-        matches,
+        matches: matches.filter(m => m.source !== 'demo'),
+        legacyDemos: matches.filter(m => m.source === 'demo'),
         stats,
         createGroup,
         joinGroup,
@@ -166,11 +167,6 @@ export const useArchive = () => {
         setPrimaryAccount: (accountId: string) => run(() => api.setPrimaryAccount(accountId)),
         setLaneTier: (playerId: string, position: string, tier: string | null) =>
             run(() => api.setLaneTier(playerId, position, tier)),
-        importMatches: (records: MatchRecord[]) =>
-            run(async () => {
-                if (!activeGroupId) return;
-                for (const record of records) await api.postMatch(activeGroupId, record);
-            }),
         deleteMatch: (matchId: string) => run(() => api.deleteMatch(matchId)),
         /** 외부(토너먼트 패널 등)에서 수집 후 목록/통계를 다시 불러올 때 사용 */
         refresh: () =>

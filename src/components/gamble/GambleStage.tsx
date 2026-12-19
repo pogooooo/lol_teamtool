@@ -17,11 +17,6 @@ export interface SpinState {
 
 export type StageGame = 'coin' | 'dice' | 'roulette' | 'smite' | 'penta' | 'slot';
 
-/** 게임별 착지 연출 시간(ms) — PointsTab이 메시지 표시 타이밍에 쓴다 */
-export const LAND_MS: Record<StageGame, number> = {
-    coin: 1000, dice: 1000, roulette: 1600, smite: 1300, penta: 1700, slot: 1900,
-};
-
 const SLOT_SYMBOLS = ['검', '룬', '별', '왕관', '포로'];
 const SYM_H = 46;
 const REEL_CYCLES = 8;

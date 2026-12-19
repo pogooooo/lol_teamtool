@@ -1,11 +1,67 @@
+import { useEffect, useRef } from 'react';
 import styled, { css, keyframes } from 'styled-components';
 import type { Player } from '../types';
 import { TIER_META } from '../constants';
 import { TierEmblem } from './ui/TierEmblem';
 import { fmtScore } from '../services/ratings';
 import type { Cosmetic } from '../hooks/useTeamBuilderLogic';
-import { decorate, FrameLayer, hasBgStyle } from './ui/NameFrame';
+import { FrameLayer } from './ui/NameFrame';
+import { decorate, hasBgStyle } from './ui/frameStyles';
 import { mixHex } from '../services/color';
+
+// 마우스만 더블클릭을 기다린다. 터치와 키보드는 한 번에 편집창을 연다.
+export const PlayerNameButton = ({ name, className, onOpen }: {
+    name: string;
+    className: string;
+    onOpen: (event: React.MouseEvent<HTMLButtonElement>) => void;
+}) => {
+    const timer = useRef<number | undefined>(undefined);
+    useEffect(() => () => window.clearTimeout(timer.current), []);
+
+    return (
+        <NameButton
+            type="button"
+            className={className + ' fx-text'}
+            data-text={name}
+            aria-haspopup="dialog"
+            aria-label={name + ' 티어와 희망 라인 설정'}
+            title="이름을 눌러 티어와 희망 라인을 설정하세요"
+            onBlur={() => window.clearTimeout(timer.current)}
+            onClick={event => {
+                event.stopPropagation();
+                window.clearTimeout(timer.current);
+                if (event.detail > 1) return;
+                const button = event.currentTarget;
+                const open = () => {
+                    button.focus({ preventScroll: true });
+                    onOpen(event);
+                };
+                if (!event.detail || (event.nativeEvent as PointerEvent).pointerType === 'touch'
+                    || window.matchMedia('(pointer: coarse)').matches) open();
+                else timer.current = window.setTimeout(open, 280);
+            }}
+        >{name}</NameButton>
+    );
+};
+
+const NameButton = styled.button`
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0 2px;
+    min-width: 0;
+    min-height: 24px;
+    cursor: pointer;
+    touch-action: manipulation;
+    &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid currentColor; border-radius: 3px; }
+    @media (pointer: coarse) {
+        min-height: 32px;
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+    }
+`;
 
 /*
  * 대기 명단 칩 — 티어 휘장 · 이름 · 점수만 담은 한 줄짜리.
@@ -46,11 +102,11 @@ export const PlayerCard = ({ player, score, tier, captain, onDragStart, onContex
         >
             <FrameLayer frame={cosmetic?.frame} />
             {tier ? <TierEmblem tier={tier} size={16} /> : <span className="noemblem">—</span>}
-            <span className="name fx-text" data-text={player.name}>{player.name}</span>
-            <span className={tuned ? 'score fixed' : 'score'}>
-                <button className="step" onClick={(e) => { e.stopPropagation(); onScoreStep(-1); }} title="점수 −1">−</button>
+            <PlayerNameButton className="name" name={player.name} onOpen={onContextMenu} />
+            <span className={tuned ? 'score fixed' : 'score'} onDoubleClick={event => event.stopPropagation()}>
+                <button className="step" aria-label={player.name + ' 점수 1점 빼기'} onClick={(e) => { e.stopPropagation(); onScoreStep(-1); }} title="점수 −1">−</button>
                 <b className="tabular">{fmtScore(score)}</b>
-                <button className="step" onClick={(e) => { e.stopPropagation(); onScoreStep(1); }} title="점수 +1">+</button>
+                <button className="step" aria-label={player.name + ' 점수 1점 더하기'} onClick={(e) => { e.stopPropagation(); onScoreStep(1); }} title="점수 +1">+</button>
             </span>
         </Chip>
     );

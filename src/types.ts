@@ -102,7 +102,7 @@ export interface MatchRecord {
     id: string;
     groupId: string;
     riotMatchId: string;
-    source: 'riot' | 'demo';
+    source: 'riot' | 'demo' | 'manual';
     gameStart: number;
     durationSec: number;
     winningSide: TeamSide;

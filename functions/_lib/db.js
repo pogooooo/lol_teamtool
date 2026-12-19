@@ -1,3 +1,5 @@
+import { manualMatchStatements } from './manualMatch.js';
+
 /*
  * Cloudflare D1 저장소 (server/db.js의 로컬 SQLite 모듈을 D1로 이식).
  * D1도 SQLite 엔진이라 SQL은 동일하지만 API가 비동기라 전 메서드가 async다.
@@ -135,6 +137,12 @@ export const makeStore = (db) => {
             `).bind(groupId, puuid).first()),
 
         /* --- 매치 --- */
+
+        insertManualMatch: async (match) => {
+            const [insert] = await db.batch(manualMatchStatements(match).map(({ sql, args }) =>
+                db.prepare(sql).bind(...args)));
+            return insert.meta.changes === 1;
+        },
 
         hasMatch: async (groupId, riotMatchId) =>
             !!(await db.prepare('SELECT 1 AS x FROM matches WHERE group_id = ? AND riot_match_id = ?')
@@ -359,7 +367,7 @@ export const makeStore = (db) => {
                        SUM(CASE WHEN mp.side = m.winning_side THEN 1 ELSE 0 END) AS wins
                 FROM match_participants mp
                 JOIN matches m ON m.id = mp.match_id
-                WHERE m.group_id = ? AND mp.player_id IS NOT NULL
+                WHERE m.group_id = ? AND m.source != 'demo' AND mp.player_id IS NOT NULL
                 GROUP BY mp.player_id, mp.position
             `).bind(groupId).all();
             return results;
@@ -532,18 +540,18 @@ export const makeStore = (db) => {
 
         /** 요약 통계 — 출전 횟수 등 고정 집계는 SQL로 계산 */
         groupStats: async (groupId) => {
-            const total = await db.prepare('SELECT COUNT(*) AS c FROM matches WHERE group_id = ?').bind(groupId).first();
+            const total = await db.prepare("SELECT COUNT(*) AS c FROM matches WHERE group_id = ? AND source != 'demo'").bind(groupId).first();
             const top = await db.prepare(`
                 SELECT p.display_name AS name, COUNT(*) AS c
                 FROM match_participants mp
                 JOIN matches m ON m.id = mp.match_id
                 JOIN players p ON p.id = mp.player_id
-                WHERE m.group_id = ? AND mp.player_id IS NOT NULL
+                WHERE m.group_id = ? AND m.source != 'demo' AND mp.player_id IS NOT NULL
                 GROUP BY mp.player_id
                 ORDER BY c DESC, p.display_name
                 LIMIT 1
             `).bind(groupId).first();
-            const latest = await db.prepare('SELECT game_start FROM matches WHERE group_id = ? ORDER BY game_start DESC LIMIT 1')
+            const latest = await db.prepare("SELECT game_start FROM matches WHERE group_id = ? AND source != 'demo' ORDER BY game_start DESC LIMIT 1")
                 .bind(groupId).first();
             return {
                 totalMatches: total?.c ?? 0,
@@ -561,7 +569,7 @@ export const makeStore = (db) => {
                     COALESCE(SUM(CASE WHEN mp.side = m.winning_side THEN 1 ELSE 0 END), 0) AS wins
                 FROM players p
                 LEFT JOIN match_participants mp ON mp.player_id = p.id
-                LEFT JOIN matches m ON m.id = mp.match_id
+                LEFT JOIN matches m ON m.id = mp.match_id AND m.source != 'demo'
                 WHERE p.group_id = ?
                 GROUP BY p.id
                 ORDER BY games DESC, p.display_name

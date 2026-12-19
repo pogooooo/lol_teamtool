@@ -7,9 +7,10 @@ import * as pts from '../services/points';
 import type { BetRound, MyPoints, RankRow, ShopItem } from '../services/points';
 import { flavor } from '../services/flavor';
 import { TreasureHunt } from './TreasureHunt';
-import { NameFrame, BG_STYLES, decorate, FrameLayer, hasBgStyle } from './ui/NameFrame';
+import { FrameLayer } from './ui/NameFrame';
+import { NameFrame, BG_STYLES, decorate, hasBgStyle } from './ui/frameStyles';
 import { Toast } from './ui/Toast';
-import { GambleStage, LAND_MS } from './gamble/GambleStage';
+import { GambleStage } from './gamble/GambleStage';
 import type { SpinState } from './gamble/GambleStage';
 import { SmiteDuel } from './gamble/SmiteDuel';
 import type { SmiteResult } from './gamble/SmiteDuel';
@@ -22,6 +23,11 @@ import { MINIGAMES_ENABLED, BETTING_ENABLED } from '../featureFlags';
  */
 
 type GameKey = 'coin' | 'dice' | 'roulette' | 'smite' | 'penta' | 'slot';
+
+/** 게임별 착지 연출 시간(ms) — PointsTab이 메시지 표시 타이밍에 쓴다 */
+const LAND_MS: Record<GameKey, number> = {
+    coin: 1000, dice: 1000, roulette: 1600, smite: 1300, penta: 1700, slot: 1900,
+};
 
 const GAME_TABS: { key: GameKey; label: string; hint: string }[] = [
     { key: 'coin', label: '동전', hint: '앞이냐 뒤냐, 반반의 정석 · ×1.95' },
@@ -249,12 +255,13 @@ export const PointsTab = () => {
             <Columns>
                 {/* 왼쪽: 미니게임 — featureFlags.MINIGAMES_ENABLED 로 켜고 끈다 */}
                 <Section>
-                    <h3>포인트 미니게임</h3>
+                    <h3>{MINIGAMES_ENABLED ? '포인트 미니게임' : '내 포인트 사용 안내'}</h3>
                     {!MINIGAMES_ENABLED ? (
-                        <ComingSoon>
-                            <b>준비 중입니다</b>
-                            <span>모은 포인트로 즐길 미니게임을 다듬고 있습니다. 그동안 출석·내전 승리·보물찾기로 포인트를 모아 두세요.</span>
-                        </ComingSoon>
+                        <PointGuide>
+                            <b>{mine?.checkedToday ? '오늘 출석을 마쳤어요.' : '상단에서 오늘 출석 여부를 확인하세요.'}</b>
+                            <span>보유 아이템 {owned.size}개 · 상점에서 칭호, 테두리, 배경을 고르고 장착하면 팀 빌더에 표시됩니다.</span>
+                            <span>포인트와 아이템은 선택한 그룹에만 적용됩니다. 직접 입력한 경기 결과에는 포인트가 지급되지 않습니다.</span>
+                        </PointGuide>
                     ) : (
                     <>
                     <GameTabs>
@@ -583,8 +590,7 @@ const SideCol = styled.div`
     }
 `;
 
-/* 미니게임 준비 중 안내 */
-const ComingSoon = styled.div`
+const PointGuide = styled.div`
     display: flex;
     flex-direction: column;
     gap: 0.35rem;

@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useTeamBuilderContext, BASE_POS } from '../hooks/useTeamBuilderLogic';
-import { ContextMenuContainer } from '../App.styles';
-import { TIERS, TIER_META, APEX_TIERS, RANK_OPTIONS, parseRank } from '../constants';
+import { POSITIONS, TIERS, TIER_META, APEX_TIERS, RANK_OPTIONS, parseRank } from '../constants';
 import type { Position, Tier } from '../types';
 import { TierEmblem } from './ui/TierEmblem';
 import { fmtScore, fmtSigned } from '../services/ratings';
@@ -13,17 +12,28 @@ const DIV_NUM: Record<string, string> = { IV: '4', III: '3', II: '2', I: '1' };
 const STEPS = [-1, -0.5, 0.5, 1];
 
 /*
- * 이름 우클릭 메뉴.
+ * 이름 클릭·우클릭 메뉴.
  *  · 최종 점수와 "얼마나 직접 조절했는지"를 위에 먼저 보여준다.
  *  · 기본 티어는 전체/이 라인 두 가지로 지정할 수 있다 (라인에 배치된 카드에서만 라인 선택 가능).
  */
 export const AppContextMenu = () => {
+    const { contextMenu } = useTeamBuilderContext();
+    if (!contextMenu.visible || !contextMenu.targetName) return null;
+    return <PlayerDialog key={contextMenu.targetName} targetName={contextMenu.targetName} />;
+};
+
+const PlayerDialog = ({ targetName }: { targetName: string }) => {
     const { contextMenu, handlers } = useTeamBuilderContext();
     const position = contextMenu.position;
-    const [picked, setPicked] = useState<{ key: string; scope: 'base' | 'lane' } | null>(null);
+    const dialog = useRef<HTMLDialogElement>(null);
+    const wishes = handlers.findPlayer(targetName)?.wishes ?? [];
 
-    const targetName = contextMenu.targetName;
-    if (!contextMenu.visible || targetName === null) return null;
+    // 네이티브 모달은 열린 동안 탭 이동을 창 안으로 제한하고 닫을 때 이전 포커스를 복원한다.
+    useLayoutEffect(() => {
+        const menu = dialog.current!;
+        menu.showModal();
+        return () => menu.close();
+    }, []);
 
     // 라인에서 우클릭했으면 그 라인 점수를, 아니면 대표 점수를 보여준다
     const parts = handlers.scorePartsOf(targetName, position);
@@ -32,11 +42,9 @@ export const AppContextMenu = () => {
      * 지금 이 카드의 티어를 실제로 정하고 있는 쪽을 기본 선택으로 둔다.
      * 그 라인에 따로 지정해 둔 값이 있으면 그걸, 없으면 전체 기본 티어를 고치게 된다.
      */
-    const menuKey = `${targetName}|${position ?? ''}`;
-    const defaultScope: 'base' | 'lane' =
-        position && handlers.assignedRank(targetName, position) ? 'lane' : 'base';
-    const scope = picked?.key === menuKey ? picked.scope : defaultScope;
-    const setScope = (s: 'base' | 'lane') => setPicked({ key: menuKey, scope: s });
+    const [scope, setScope] = useState<'base' | 'lane'>(
+        position && handlers.assignedRank(targetName, position) ? 'lane' : 'base'
+    );
     const laneScope = scope === 'lane' && position !== null;
     const slot: Position | typeof BASE_POS = laneScope && position ? position : BASE_POS;
 
@@ -47,14 +55,46 @@ export const AppContextMenu = () => {
         if (value) handlers.setLaneRank(targetName, slot, value);
     };
 
-    const mul = (v: number) => `×${v.toFixed(2)}`;
+    const mul = (v: number) => `×${Number(v.toFixed(3))}`;
 
     return (
-        <Menu x={contextMenu.x} y={contextMenu.y} onClick={e => e.stopPropagation()}>
+        <Menu
+            ref={dialog}
+            aria-label={targetName + ' 참가자 설정'}
+            onCancel={handlers.closeContextMenu}
+            onClick={event => {
+                event.stopPropagation();
+                if (event.target !== event.currentTarget) return;
+                const { left, top, right, bottom } = event.currentTarget.getBoundingClientRect();
+                if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+                    handlers.closeContextMenu();
+                }
+            }}
+        >
             <Head>
                 <b className="nm">{targetName}</b>
-                <span className="total tabular">{fmtScore(parts.total)}</span>
+                <span className="total tabular" aria-live="polite">{fmtScore(parts.total)}점</span>
+                <button onClick={handlers.closeContextMenu}>닫기</button>
             </Head>
+
+            <Section role="group" aria-label="희망 라인">
+                <div className="cap"><span>희망 라인</span><span>선택한 순서대로 · 다시 누르면 해제</span></div>
+                <Wishes>
+                    {POSITIONS.map(pos => {
+                        const rank = wishes.indexOf(pos) + 1;
+                        return (
+                            <button
+                                key={pos}
+                                aria-pressed={rank > 0}
+                                onClick={() => handlers.toggleWish(targetName, pos)}
+                            >
+                                {pos}
+                                <small>{rank ? rank + '지망' : '＋'}</small>
+                            </button>
+                        );
+                    })}
+                </Wishes>
+            </Section>
 
             {/* 점수 내역 — 어떤 근거로 이 점수가 나왔는지 그대로 펼친다 */}
             <Detail>
@@ -68,8 +108,9 @@ export const AppContextMenu = () => {
                 </div>
                 <div className="row"><span>티어 점수</span><b className="tabular">{fmtScore(parts.base)}</b></div>
                 <div className="row"><span>최근 30일 활동</span><b className="tabular">{fmtSigned(parts.activity)}</b></div>
-                <div className="row"><span>최근 승률</span><b className="tabular">{fmtSigned(parts.form)}</b></div>
+                <div className="row"><span>랭크 승률</span><b className="tabular">{fmtSigned(parts.form)}</b></div>
                 <div className="row"><span>표본 보정</span><b className="tabular">{fmtSigned(parts.sample)}</b></div>
+                {parts.flex !== 0 && <div className="row"><span>자유랭크 보정</span><b className="tabular">{fmtSigned(parts.flex)}</b></div>}
                 {position && (
                     <>
                         <div className="row"><span>{position} 가중치</span><b className="tabular">{mul(parts.laneMul)}</b></div>
@@ -103,8 +144,8 @@ export const AppContextMenu = () => {
                     <span>기본 티어 지정</span>
                     {position && (
                         <ScopeTabs>
-                            <button className={scope === 'base' ? 'on' : ''} onClick={() => setScope('base')}>전체</button>
-                            <button className={scope === 'lane' ? 'on' : ''} onClick={() => setScope('lane')}>{position}</button>
+                            <button aria-pressed={!laneScope} className={scope === 'base' ? 'on' : ''} onClick={() => setScope('base')}>전체</button>
+                            <button aria-pressed={laneScope} className={scope === 'lane' ? 'on' : ''} onClick={() => setScope('lane')}>{position}</button>
                         </ScopeTabs>
                     )}
                 </div>
@@ -113,6 +154,7 @@ export const AppContextMenu = () => {
                     {TIERS.map(tier => (
                         <button
                             key={tier}
+                            aria-pressed={assigned?.tier === tier}
                             className={assigned?.tier === tier ? 'on' : ''}
                             style={{ borderColor: assigned?.tier === tier ? TIER_META[tier].color : undefined }}
                             onClick={() => pick(tier, APEX_TIERS.includes(tier) ? null : (assigned?.division ?? 'II'))}
@@ -127,7 +169,8 @@ export const AppContextMenu = () => {
                     {DIVISIONS.map(d => (
                         <button
                             key={d}
-                            className={assigned?.division === d ? 'on' : ''}
+                            aria-pressed={assigned?.division === d && !APEX_TIERS.includes(assigned.tier)}
+                            className={assigned?.division === d && !APEX_TIERS.includes(assigned.tier) ? 'on' : ''}
                             disabled={!assigned || APEX_TIERS.includes(assigned.tier)}
                             onClick={() => assigned && pick(assigned.tier, d)}
                         >{DIV_NUM[d]}</button>
@@ -145,26 +188,69 @@ export const AppContextMenu = () => {
                 <button onClick={() => { handlers.toggleCaptain(targetName); handlers.closeContextMenu(); }}>
                     ♛ {handlers.isCaptain(targetName) ? '팀장 해제' : '팀장 지정'}
                 </button>
-                <button className="delete" onClick={() => { handlers.handleDeletePlayer(targetName); handlers.closeContextMenu(); }}>✕ 삭제</button>
+                <button className="delete" onClick={() => {
+                    handlers.handleDeletePlayer(targetName);
+                    handlers.closeContextMenu();
+                    requestAnimationFrame(() => {
+                        const next = document.querySelector<HTMLElement>('input[aria-label="참가자 이름"]')
+                            ?? document.querySelector<HTMLElement>('[data-demo="true"] button[aria-haspopup="dialog"]');
+                        next?.focus();
+                    });
+                }}>✕ 삭제</button>
             </Foot>
         </Menu>
     );
 };
 
-const Menu = styled(ContextMenuContainer)`
-    width: 232px;
-    max-height: 86vh;
+const Menu = styled.dialog`
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(340px, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
     overflow-y: auto;
-    padding: 0.5rem;
-    display: flex;
+    overscroll-behavior: contain;
+    padding: 0 0.75rem 0.75rem;
+    border: 1px solid ${({ theme }) => theme.contextMenuBorder};
+    border-radius: var(--radius-lg);
+    background: ${({ theme }) => theme.contextMenu};
+    color: ${({ theme }) => theme.text};
+    box-shadow: 0 10px 40px #0005;
+    &[open] { display: flex; }
     flex-direction: column;
     gap: 0.45rem;
+    &::backdrop { background: rgba(12, 18, 30, 0.52); }
+    > * { flex-shrink: 0; }
+    button {
+        min-height: 30px;
+        scroll-margin-top: 56px;
+        &:focus-visible { outline: 2px solid ${({ theme }) => theme.text}; outline-offset: -2px; }
+        @media (pointer: coarse) { min-height: 38px; }
+    }
 `;
 
 const Head = styled.div`
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.4rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: ${({ theme }) => theme.contextMenu};
+    padding: 0.5rem 0;
+
+    button {
+        border: 1px solid ${({ theme }) => theme.cardBorder};
+        border-radius: var(--radius-sm);
+        background: ${({ theme }) => theme.body};
+        padding-inline: 0.7rem;
+        color: inherit;
+        font-size: 0.78rem;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
 
     .nm {
         font-size: 0.9rem;
@@ -174,10 +260,32 @@ const Head = styled.div`
         white-space: nowrap;
     }
     .total {
+        white-space: nowrap;
         margin-left: auto;
         font-size: 1.05rem;
         font-weight: 900;
         color: ${({ theme }) => theme.accent};
+    }
+`;
+
+const Wishes = styled.div`
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    button {
+        min-height: 44px;
+        border: 1px solid ${({ theme }) => theme.cardBorder};
+        border-radius: var(--radius-sm);
+        background: ${({ theme }) => theme.body};
+        color: ${({ theme }) => theme.text};
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        &[aria-pressed="true"] {
+            color: ${({ theme }) => theme.accentText};
+            background: ${({ theme }) => theme.accent};
+        }
+        small { display: block; margin-top: 2px; }
     }
 `;
 
@@ -195,7 +303,7 @@ const Detail = styled.div`
         align-items: center;
         justify-content: space-between;
         gap: 0.4rem;
-        font-size: 0.68rem;
+        font-size: 0.76rem;
         color: ${({ theme }) => theme.placeholder};
 
         b { font-weight: 700; color: ${({ theme }) => theme.text}; }
@@ -203,7 +311,7 @@ const Detail = styled.div`
     .src {
         margin-left: 0.25rem;
         font-style: normal;
-        font-size: 0.58rem;
+        font-size: 0.68rem;
         font-weight: 700;
         padding: 0 0.25rem;
         border-radius: 3px;
@@ -250,7 +358,7 @@ const Section = styled.div`
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 0.66rem;
+        font-size: 0.75rem;
         font-weight: 700;
         color: ${({ theme }) => theme.placeholder};
     }
@@ -267,7 +375,7 @@ const ScopeTabs = styled.div`
         border: none;
         background: transparent;
         color: ${({ theme }) => theme.placeholder};
-        font-size: 0.62rem;
+        font-size: 0.74rem;
         font-weight: 800;
         padding: 0.1rem 0.45rem;
         cursor: pointer;
@@ -288,7 +396,7 @@ const TierGrid = styled.div`
         border: 1px solid transparent;
         border-radius: var(--radius-sm);
         background: transparent;
-        font-size: 0.68rem;
+        font-size: 0.76rem;
         font-weight: 700;
         cursor: pointer;
         text-align: left;

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import type * as React from 'react';
 import constate from 'constate';
 import { POSITIONS, OPERATORS, TIERS, tierStrength, parseRank, RANK_OPTIONS } from '../constants';
-import type { DraggedItem, DragTarget, LanesState, Player, Position, Tier } from '../types';
+import type { DraggedItem, DragTarget, LanesState, OperatorSymbol, Player, Position, Tier } from '../types';
 import type { PlayerRating } from '../services/ratings';
 import { riotTierToTier, laneProficiency, buildLaneStats, composeScore } from '../services/ratings';
 import type { LaneStatRow, LaneStatMap, LaneProficiency, BaseRank, ScoreParts } from '../services/ratings';
@@ -84,6 +84,9 @@ interface ContextMenuState {
 }
 
 const cloneLanes = (lanes: LanesState): LanesState => JSON.parse(JSON.stringify(lanes)) as LanesState;
+const reversed: Record<OperatorSymbol, OperatorSymbol> = {
+    '>': '<', '<': '>', '>=': '<=', '<=': '>=', '=': '=',
+};
 
 // 새로고침해도 팀 빌더 상태(테마/참가자/배치)가 유지되도록 localStorage에 저장한다
 const BUILDER_STORAGE = 'lol_teamtool:builder:v1';
@@ -240,7 +243,6 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
      */
     const [laneTiers, setLaneTiers] = useState<Record<string, Partial<Record<string, string>>>>({});
     const [nameToId, setNameToId] = useState<Record<string, string>>({});
-    const [idToName, setIdToName] = useState<Record<string, string>>({});
     /** 이 그룹에 등록된 참가자 이름 — 팀 빌더 검색창에서 불러올 목록 */
     const [groupRoster, setGroupRoster] = useState<string[]>([]);
     /** 이름 → 라이엇 최고 랭크 + 점수 가감에 쓰는 표본 */
@@ -260,7 +262,6 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
             nameById[p.id] = p.displayName.trim().toLowerCase();
         }
         setNameToId(idByName);
-        setIdToName(nameById);
         setGroupRoster(players.map(p => p.displayName));
 
         const map: Record<string, Partial<Record<string, string>>> = {};
@@ -280,15 +281,16 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
         }));
 
         setRiotRanks(toRankMap(ranks, nameById));
+        return nameById;
     };
 
     /**
      * 뒤이어 도착한 랭크를 합친다.
      * 인원이 많으면 서버가 나눠서 주기 때문에 첫 응답만으로는 명단 뒷사람들의 티어가 비어 있다.
      */
-    const mergeRiotRanks = (ranks: RiotRankRow[]) => {
+    const mergeRiotRanks = (ranks: RiotRankRow[], nameById: Record<string, string>) => {
         if (ranks.length === 0) return;
-        setRiotRanks(prev => ({ ...prev, ...toRankMap(ranks, idToName) }));
+        setRiotRanks(prev => ({ ...prev, ...toRankMap(ranks, nameById) }));
     };
 
     /*
@@ -299,6 +301,7 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
      */
     const selectedGroupId = useActiveGroupId();
     const activeGroupId = demo ? null : selectedGroupId;
+    const previousGroupId = useRef(activeGroupId);
     const [syncState, setSyncState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
     /** 마지막으로 롤 티어를 불러온 시각 — "언제 데이터인지"를 화면에 보여 준다 */
     const [lastSyncAt, setLastSyncAt] = useState<number | null>(null);
@@ -308,13 +311,18 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
 
     useEffect(() => {
         if (paused) return;
-        if (!activeGroupId) {
-            setSyncState('idle');
+        // 연습에서 돌아온 개인 명단의 임시 라인 티어는 그대로 둔다.
+        if (previousGroupId.current !== activeGroupId) {
+            previousGroupId.current = activeGroupId;
             setGroupRoster([]);
             setLaneTiers({});
+            setLaneStats({});
             setRiotRanks({});
             setNameToId({});
-            setIdToName({});
+            setLastSyncAt(null);
+        }
+        if (!activeGroupId) {
+            setSyncState('idle');
             return;
         }
         let stopped = false;
@@ -324,13 +332,12 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
             try {
                 const data = await api.getBuilderData(activeGroupId);
                 if (stopped) return;
-                applyBuilderData(
+                const nameById = applyBuilderData(
                     (data.players ?? []) as { id: string; displayName: string }[],
                     (data.laneTiers ?? []) as { playerId: string; position: string; tier: string }[],
                     (data.laneStats ?? []) as LaneStatRow[],
                     data.riotRanks ?? [],
                 );
-                setSyncState('done');
 
                 /*
                  * 인원이 많으면 서버가 티어를 나눠서 준다. 한 요청에 다 담으면 라이엇 호출
@@ -340,17 +347,19 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
                 while (cursor !== null && !stopped) {
                     const more = await api.getRanks(activeGroupId, cursor);
                     if (stopped) return;
-                    mergeRiotRanks(more.riotRanks ?? []);
-                    cursor = more.next;
+                    mergeRiotRanks(more.riotRanks ?? [], nameById);
+                    cursor = more.next != null && more.next > cursor ? more.next : null;
                 }
-                if (!stopped) setLastSyncAt(Date.now());
+                if (!stopped) {
+                    setLastSyncAt(Date.now());
+                    setSyncState('done');
+                }
             } catch {
                 if (!stopped) setSyncState('error');
             }
         })();
 
         return () => { stopped = true; };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [paused, activeGroupId, reloadTick]);
 
     /*
@@ -662,13 +671,6 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => setInputValue(e.target.value);
 
-    const handleInputSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.currentTarget.value.trim() !== '') {
-            importPlayers(e.currentTarget.value.trim().split(/\s+/));
-            setInputValue('');
-        }
-    };
-
     /** 그룹에 등록된 참가자를 전부 명단으로 불러온다 (이미 있는 사람은 건너뛴다) */
     const importGroupRoster = () => {
         const fresh = groupRoster.filter(n => !allPlayers.some(p => p.name === n));
@@ -684,7 +686,7 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
             const added: Player[] = unique
                 .filter(name => !existing.includes(name))
                 .map(name => ({ name }));
-            return [...prev, ...added];
+            return added.length ? [...prev, ...added] : prev;
         });
         recordRecent(unique);
     };
@@ -746,22 +748,25 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
         setAllPlayers(prev => prev.map(p => (p.name === name ? { ...p, scoreAdjust: 0 } : p)));
     };
 
-    /** 팀 위치 랜덤 — 라인별로 팀 배정을 섞는다 (누가 어느 팀인지만 바뀜) */
+    /** 같은 순열을 라인 전체에 적용해 팀 구성과 포지션을 유지한다. 기존 순서도 추첨 후보이다. */
+    const canDrawSides = lanes.탑.slots.every((_, t) => POSITIONS.some(pos => lanes[pos].slots[t]));
     const handleRandomizeSides = () => {
+        if (!canDrawSides) return;
+        const order = Array.from({ length: teamCount }, (_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [order[i], order[j]] = [order[j], order[i]];
+        }
+        if (order.every((t, i) => t === i)) return order;
         setLanes(prevLanes => {
             const newLanes = cloneLanes(prevLanes);
             for (const pos of POSITIONS) {
-                const slots = [...newLanes[pos].slots];
-                for (let i = slots.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [slots[i], slots[j]] = [slots[j], slots[i]];
-                }
-                newLanes[pos].slots = slots;
-                const op = newLanes[pos].operator;
-                newLanes[pos].operator = op === '>' ? '<' : op === '<' ? '>' : op;
+                newLanes[pos].slots = order.map(t => prevLanes[pos].slots[t]);
+                if (teamCount === 2) newLanes[pos].operator = reversed[prevLanes[pos].operator];
             }
             return newLanes;
         });
+        return order;
     };
 
     const handleReset = () => {
@@ -770,9 +775,6 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
     };
 
     const handleRandomAssign = () => {
-        const assigned = Object.values(lanes).flatMap(l => l.slots).filter(Boolean);
-        const unassignedPlayers = allPlayers.filter(p => !assigned.includes(p.name));
-
         const emptySlots: { position: Position; slot: number }[] = [];
         POSITIONS.forEach(pos => {
             lanes[pos].slots.forEach((v, i) => {
@@ -780,9 +782,9 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
             });
         });
 
-        if (unassignedPlayers.length === 0 || emptySlots.length === 0) return;
+        if (poolPlayers.length === 0 || emptySlots.length === 0) return;
 
-        const playerToAssign = unassignedPlayers[Math.floor(Math.random() * unassignedPlayers.length)];
+        const playerToAssign = poolPlayers[Math.floor(Math.random() * poolPlayers.length)];
         const slotToFill = emptySlots[Math.floor(Math.random() * emptySlots.length)];
 
         setLanes(prevLanes => {
@@ -790,6 +792,7 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
             newLanes[slotToFill.position].slots[slotToFill.slot] = playerToAssign.name;
             return newLanes;
         });
+        return { name: playerToAssign.name, ...slotToFill };
     };
 
     const onDragStart = (e: React.DragEvent, item: DraggedItem) => {
@@ -876,8 +879,7 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
             const out = cloneLanes(prev);
             const slots = out[position].slots;
             out[position].slots = slots.map((_, i) => slots[(i + slots.length - 1) % slots.length]);
-            const op = out[position].operator;
-            out[position].operator = op === '>' ? '<' : op === '<' ? '>' : op;
+            if (slots.length === 2) out[position].operator = reversed[out[position].operator];
             return out;
         });
     };
@@ -898,7 +900,10 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
      * 자동 팀 분배 — services/balance.ts의 제약 기반 탐색에 맡긴다.
      * 팀 총점 편차와 라인별 편차를 합격선 안에 넣고, 그 안에서 지망을 최대한 지킨다.
      */
-    const [balanceNote, setBalanceNote] = useState<BalanceNote | null>(null);
+    // 자동 분배 직후의 배치와 입력값에만 유효한 안내다.
+    const [lastNote, setBalanceNote] = useState<(BalanceNote & { board: LanesState }) | null>(null);
+    const balanceNote = lastNote?.board === lanes ? lastNote : null;
+    useEffect(() => setBalanceNote(null), [allPlayers, laneTiers, riotRanks, laneStats, ratings]);
 
     const autoBalance = () => {
         const result = balanceTeams({
@@ -910,11 +915,9 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
         });
         if (!result) return;
 
-        setLanes(prev => {
-            const out = cloneLanes(prev);
-            for (const pos of POSITIONS) out[pos].slots = result.board[pos];
-            return out;
-        });
+        const board = makeLanes(teamCount);
+        for (const pos of POSITIONS) board[pos].slots = result.board[pos];
+        setLanes(board);
 
         /*
          * 결과가 목표에 못 미치면 이유를 알려 준다.
@@ -925,11 +928,11 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
         if (result.overLanes.length) hard.push(`${result.overLanes.join('·')} 라인 격차가 큽니다`);
 
         if (hard.length) {
-            setBalanceNote({ kind: 'warn', text: `자동 분배 시점에 목표를 넘은 항목 · ${hard.join(' · ')}` });
+            setBalanceNote({ board, kind: 'warn', text: `목표를 넘은 항목 · ${hard.join(' · ')}` });
         } else if (result.wishTotal > 0 && result.wishMet < result.wishTotal) {
             setBalanceNote({
-                kind: 'info',
-                text: `균형·라인 매치업을 맞추느라 지망은 ${result.wishMet}/${result.wishTotal}명만 충족했습니다 (팀 총점 차 ${result.spread.toFixed(1)}점)`,
+                board, kind: 'info',
+                text: `배치된 참가자 중 희망 라인을 선택한 ${result.wishTotal}명 가운데 ${result.wishMet}명이 희망 라인에 배치됐습니다.`,
             });
         } else {
             setBalanceNote(null);
@@ -956,6 +959,7 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
         contextMenu,
         inputValue,
         poolPlayers,
+        canDrawSides,
         allPlayers,
         recentNames,
         ratings,
@@ -1002,7 +1006,6 @@ export const useTeamBuilderLogic = ({ demo = false, paused = false }: { demo?: b
             toggleCaptain,
             isCaptain,
             handleInputChange,
-            handleInputSubmit,
             setInputValue,
             handleContextMenu,
             handleDeletePlayer,

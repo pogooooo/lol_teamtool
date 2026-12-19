@@ -2,6 +2,7 @@ import { makeStore } from '../_lib/db.js';
 import { makeRiot, RiotError, toMatchRecord } from '../_lib/riot.js';
 import { getAssetMeta, getChampionImage, getItemImage, getRuneImage, getSpellImage } from '../_lib/assets.js';
 import { applyAuctionAction } from '../_lib/auctionEngine.js';
+import { saveManualMatch } from '../_lib/manualMatch.js';
 import {
     sheetsConfigured, serviceAccountEmail, spreadsheetIdOf,
     firstSheet, firstSheetTitle, readValues, writeValues, valuesToCsv, setTierDropdown, setTierColors, beautifySheet,
@@ -838,17 +839,12 @@ on('GET', '/groups/:groupId/stats', async ({ store, params }) =>
 on('GET', '/groups/:groupId/rankings', async ({ store, params }) =>
     json(await store.playerRankings(params.groupId)));
 
-// 데모 매치 저장 (프론트에서 생성한 레코드)
-on('POST', '/groups/:groupId/matches', async ({ store, params, body }) => {
-    const m = body;
-    if (!m?.riotMatchId || !Array.isArray(m.participants)) {
-        return json({ error: '잘못된 매치 데이터입니다.' }, 400);
-    }
-    const record = { ...m, groupId: params.groupId };
-    if (await store.insertMatch(record)) {
-        await grantMatchPoints(store, params.groupId, record);
-    }
-    return json({ ok: true });
+on('POST', '/groups/:groupId/matches', () =>
+    json({ error: '데모 경기 저장이 종료되었습니다. 새로고침 후 직접 기록을 이용해 주세요.' }, 410));
+
+on('POST', '/groups/:groupId/manual-matches', async ({ store, clientId, params, body }) => {
+    const { data, status } = await saveManualMatch(store, clientId, params.groupId, body);
+    return json(data, status);
 });
 
 on('DELETE', '/matches/:matchId', async ({ store, params }) => {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useTeamBuilderContext } from '../hooks/useTeamBuilderLogic';
 import { InputContainer, NameInput } from '../App.styles';
@@ -14,58 +14,69 @@ export const PlayerInput = () => {
     const { inputValue, handlers, groupRoster, allPlayers, recentNames } = useTeamBuilderContext();
     const [cursor, setCursor] = useState(0);
     const [focused, setFocused] = useState(false);
+    const input = useRef<HTMLInputElement>(null);
 
     const query = inputValue.trim();
     const inPool = new Set(allPlayers.map(p => p.name));
     const notAdded = groupRoster.filter(n => !inPool.has(n));
     // 검색어가 없으면 그룹 명단을 그대로 보여 준다 (누가 있는지 몰라도 고를 수 있게)
-    const suggestions = (query || focused)
+    const suggestions = focused
         ? notAdded.filter(n => matchesQuery(n, query)).slice(0, 8)
         : [];
     const remaining = notAdded.length;
 
-    const pick = (name: string) => {
-        handlers.importPlayers([name]);
+    const add = (names: string[]) => {
+        handlers.importPlayers(names);
         handlers.setInputValue('');
         setCursor(0);
+        input.current?.focus();
     };
 
     const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.nativeEvent.isComposing) return;
+        if (e.key === 'Escape') { setFocused(false); setCursor(0); return; }
+        if (!focused && e.key === 'ArrowDown') { setFocused(true); return; }
         if (suggestions.length > 0) {
             if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(c => (c + 1) % suggestions.length); return; }
             if (e.key === 'ArrowUp') { e.preventDefault(); setCursor(c => (c - 1 + suggestions.length) % suggestions.length); return; }
-            if (e.key === 'Enter') { e.preventDefault(); pick(suggestions[Math.min(cursor, suggestions.length - 1)]); return; }
+            if (!query && e.key === 'Enter') { e.preventDefault(); add([suggestions[Math.min(cursor, suggestions.length - 1)]]); }
         }
-        // 그룹에 없는 이름은 예전처럼 띄어쓰기로 여러 명을 한 번에 추가한다
-        handlers.handleInputSubmit(e);
     };
 
     return (
         <InputContainer>
-            <Row>
+            <Row onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+            }} onSubmit={event => {
+                event.preventDefault();
+                if (!query) return;
+                const match = suggestions[Math.min(cursor, suggestions.length - 1)];
+                add(match ? [match] : query.split(/\s+/));
+            }}>
                 <Box>
                     <NameInput
+                        ref={input}
+                        enterKeyHint="done"
                         aria-label="참가자 이름"
                         type="text"
                         placeholder={groupRoster.length
                             ? '이름 검색 (초성도 가능) 후 Enter · 그룹에 없으면 그대로 추가'
                             : '참가자 이름 입력 후 Enter'}
                         value={inputValue}
-                        onChange={(e) => { handlers.handleInputChange(e); setCursor(0); }}
+                        onChange={(e) => { handlers.handleInputChange(e); setFocused(true); setCursor(0); }}
                         onKeyDown={onKeyDown}
                         onFocus={() => setFocused(true)}
-                        /* 목록의 항목을 누를 시간을 주고 닫는다 */
-                        onBlur={() => setTimeout(() => setFocused(false), 150)}
                     />
                     {suggestions.length > 0 && (
                         <Suggest>
                             {suggestions.map((name, i) => (
                                 <button
+                                    type="button"
                                     key={name}
                                     className={i === Math.min(cursor, suggestions.length - 1) ? 'on' : ''}
                                     onMouseEnter={() => setCursor(i)}
-                                    onClick={() => pick(name)}
+                                    onMouseDown={event => event.preventDefault()}
+                                    onClick={() => add([name])}
                                 >
                                     {name}
                                 </button>
@@ -73,8 +84,10 @@ export const PlayerInput = () => {
                         </Suggest>
                     )}
                 </Box>
+                <AllButton type="submit" onMouseDown={event => event.preventDefault()} disabled={!query}>추가</AllButton>
                 {remaining > 0 && (
                     <AllButton
+                        type="button"
                         onClick={() => handlers.importGroupRoster()}
                         title="이 그룹에 등록된 참가자를 모두 명단에 넣습니다"
                     >
@@ -94,7 +107,7 @@ export const PlayerInput = () => {
     );
 };
 
-const Row = styled.div`
+const Row = styled.form`
     display: flex;
     gap: 0.4rem;
     /* 버튼이 입력칸과 같은 높이로 늘어나도록 stretch */
@@ -146,7 +159,13 @@ const AllButton = styled.button`
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
-    &:hover { background: ${({ theme }) => theme.dragOver}; }
+    &:hover:not(:disabled) { background: ${({ theme }) => theme.dragOver}; }
+    &:disabled { opacity: 0.6; cursor: default; }
+    &[type="submit"] {
+        background: ${({ theme }) => theme.accent};
+        color: ${({ theme }) => theme.accentText};
+    }
+    @media (max-width: 480px) { padding-inline: 0.6rem; }
 `;
 
 const InlineRecent = styled.div`

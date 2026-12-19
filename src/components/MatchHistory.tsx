@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { Card, CompactButton, SecondaryButton } from '../App.styles';
 import { useArchive } from '../hooks/useArchive';
 import { useTeamBuilderContext } from '../hooks/useTeamBuilderLogic';
-import { generateDemoMatch } from '../services/riot';
+import { ManualResult } from './history/ManualResult';
 import * as api from '../services/api';
 import { sortRankings, winRateOf } from '../services/api';
 import type { PlayerRanking } from '../services/api';
@@ -85,20 +85,21 @@ export const MatchHistory = () => {
 
     /* --- 대시보드 --- */
 
-    const handleCopyCode = () => {
-        navigator.clipboard.writeText(group.joinCode);
-        setCodeStatus('복사됨!');
+    const handleCopyCode = async () => {
+        try {
+            await navigator.clipboard.writeText(group.joinCode);
+            setCodeStatus('복사됨!');
+        } catch {
+            setCodeStatus('코드를 직접 복사하세요');
+        }
         setTimeout(() => setCodeStatus('복사'), 1500);
     };
 
     const handleSend = (names: string[]) => {
-        handlers.importPlayers(names);
-        setSendStatus(`${names.length}명을 팀 빌더에 추가했습니다. (팀 빌더 탭 확인)`);
+        const added = [...new Set(names)].filter(name => !handlers.findPlayer(name));
+        handlers.importPlayers(added);
+        setSendStatus(added.length ? added.length + '명을 팀 빌더에 추가했습니다.' : '이미 팀 빌더에 있는 명단입니다.');
         setTimeout(() => setSendStatus(''), 2500);
-    };
-
-    const handleDemo = () => {
-        archive.importMatches([generateDemoMatch(group.id, archive.players, archive.accounts)]);
     };
 
     const top3 = sortRankings(rankings, rankMode === 'duo' ? 'games' : rankMode).slice(0, 3);
@@ -179,13 +180,10 @@ export const MatchHistory = () => {
                 </div>
             </RosterCard>
 
-            <TournamentPanel archive={archive} groupId={group.id} />
+            <ManualResult key={group.id} group={group} archive={archive} />
+            {import.meta.env.DEV && <TournamentPanel archive={archive} groupId={group.id} />}
 
-            <ActionsRow>
-                <SecondaryButton onClick={handleDemo}>데모 내전 생성 (UI 확인용)</SecondaryButton>
-            </ActionsRow>
-
-            <MatchList archive={archive} />
+            <MatchList key={group.id} archive={archive} />
 
             <HelpSection />
 
@@ -389,11 +387,4 @@ const RosterCard = styled(Card)`
         display: flex;
         gap: 0.5rem;
     }
-`;
-
-const ActionsRow = styled.div`
-    display: flex;
-    gap: 0.75rem;
-
-    button { flex: 1; }
 `;

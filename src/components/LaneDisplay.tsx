@@ -6,7 +6,9 @@ import type { Position } from '../types';
 import { LaneIcon } from './ui/LaneIcon';
 import { TierEmblem } from './ui/TierEmblem';
 import { fmtScore } from '../services/ratings';
-import { decorate, FrameLayer } from './ui/NameFrame';
+import { PlayerNameButton } from './PlayerCard';
+import { FrameLayer } from './ui/NameFrame';
+import { decorate } from './ui/frameStyles';
 import { withAlpha } from '../services/color';
 
 const TEAM_COLORS = ['#4DA8DA', '#F07178', '#5FE3A3', '#C99BFF', '#FFC46B', '#7CE0E0'];
@@ -86,7 +88,7 @@ export const LaneDisplay = () => {
                         {handlers.cosmeticOf(name)?.titleName && (
                             <span className="ttl">[{handlers.cosmeticOf(name)!.titleName}]</span>
                         )}
-                        <span className="nm fx-text" data-text={name}>{name}</span>
+                        <PlayerNameButton className="nm" name={name} onOpen={event => handlers.handleContextMenu(event, name, pos)} />
                         {(() => {
                             const wishes = handlers.findPlayer(name)?.wishes ?? [];
                             const wi = wishes.indexOf(pos);
@@ -100,9 +102,9 @@ export const LaneDisplay = () => {
                             ) : null;
                         })()}
                         <ScoreLine $fixed={tuned} title={tuned ? `직접 조절 ${(player?.scoreAdjust ?? 0) > 0 ? '+' : '−'}${Math.abs(player?.scoreAdjust ?? 0)}` : '자동 계산 점수'}>
-                            <button className="step" onClick={(e) => { e.stopPropagation(); handlers.adjustScore(name, -1); }} title="점수 −1">−</button>
+                            <button className="step" aria-label={name + ' 점수 1점 빼기'} onDoubleClick={e => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); handlers.adjustScore(name, -1); }} title="점수 −1">−</button>
                             <span className="v tabular">{fmtScore(scoreOf(name, pos))}</span>
-                            <button className="step" onClick={(e) => { e.stopPropagation(); handlers.adjustScore(name, 1); }} title="점수 +1">+</button>
+                            <button className="step" aria-label={name + ' 점수 1점 더하기'} onDoubleClick={e => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); handlers.adjustScore(name, 1); }} title="점수 +1">+</button>
                         </ScoreLine>
                     </Card>
                 ) : (
@@ -188,6 +190,7 @@ export const LaneDisplay = () => {
                                 : wishersOf(pos).map(w => (
                                     <WishChip
                                         key={w.name}
+                                        aria-label={`${w.name} ${w.rank}지망 ${pos} 해제`}
                                         $rank={w.rank}
                                         onClick={() => handlers.toggleWish(w.name, pos)}
                                         title={`${w.name} ${w.rank}지망 — 누르면 해제`}

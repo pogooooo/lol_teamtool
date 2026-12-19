@@ -46,9 +46,12 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
     const champLabel = (champion: string) => champNames[champion] ?? champion;
     const itemLabel = (itemId: number) => itemNames[String(itemId)] ?? `아이템 ${itemId}`;
 
-    const filtered = archive.matches.filter(m => {
-        if (from && m.gameStart < new Date(from).getTime()) return false;
-        if (to && m.gameStart > new Date(to).getTime() + 86399999) return false;
+    const [demoOnly, setDemoOnly] = useState(false);
+    const showDemos = demoOnly && archive.legacyDemos.length > 0;
+    const matches = showDemos ? archive.legacyDemos : archive.matches;
+    const filtered = matches.filter(m => {
+        if (from && m.gameStart < new Date(from + 'T00:00:00').getTime()) return false;
+        if (to && m.gameStart > new Date(to + 'T23:59:59.999').getTime()) return false;
         if (playerId) {
             const pt = m.participants.find(p => p.playerId === playerId);
             if (!pt) return false;
@@ -104,8 +107,8 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
 
     /* 챔피언 옵션: 기록에 실제로 등장한 챔피언만 (참가자 선택 시 그 참가자의 픽으로 좁힌다) */
     const champMap = new Map<string, string>();
-    archive.matches.forEach(m => m.participants.forEach(pt => {
-        if (!playerId || pt.playerId === playerId) champMap.set(pt.champion, champLabel(pt.champion));
+    matches.forEach(m => m.participants.forEach(pt => {
+        if (pt.champion && (!playerId || pt.playerId === playerId)) champMap.set(pt.champion, champLabel(pt.champion));
     }));
     const champOptions = [...champMap.entries()]
         .map(([value, label]) => ({ value, label }))
@@ -131,7 +134,10 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
         playerName(pt.playerId) ?? pt.riotId.split('#')[0];
 
     const handleDelete = async (matchId: string) => {
-        await archive.deleteMatch(matchId);
+        if (!window.confirm('그룹 전체에서 이 경기 기록을 삭제할까요?')) return;
+        const result = await archive.deleteMatch(matchId);
+        if (!result.ok) { setDetailError(result.error); return; }
+        setDetailError('');
         if (expandedId === matchId) setExpandedId(null);
     };
 
@@ -209,6 +215,15 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
                 <CountChip className="tabular">{filtered.length}판</CountChip>
             </HeadRow>
 
+            {archive.legacyDemos.length > 0 && (
+                <label>
+                    <input type="checkbox" checked={showDemos} onChange={e => {
+                        setDemoOnly(e.target.checked);
+                        resetFilters();
+                        setExpandedId(null);
+                    }} /> 이전 모의 경기만 보기 ({archive.legacyDemos.length}판, 순위·숙련도 제외)
+                </label>
+            )}
             <FilterBar>
                 <DatePicker value={from} onChange={v => { setFrom(v); setPage(1); }} placeholder="시작일" />
                 <DatePicker value={to} onChange={v => { setTo(v); setPage(1); }} placeholder="종료일" />
@@ -266,7 +281,7 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
                 <ResetButton onClick={resetFilters} disabled={!hasFilter}>필터 초기화</ResetButton>
             </FilterBar>
 
-            {archive.matches.length > 0 && (
+            {!showDemos && matches.length > 0 && (
                 <SummaryBar>
                     <b className="tabular">{summaryGames}판</b>
                     {showRate ? (
@@ -288,8 +303,8 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
 
             {filtered.length === 0 ? (
                 <Empty>
-                    {archive.matches.length === 0
-                        ? '아직 기록된 내전이 없습니다. "데모 내전 생성"으로 화면을 미리 볼 수 있어요.'
+                    {matches.length === 0
+                        ? '첫 경기 후 위의 ‘5대5 경기 결과 기록’에서 실제 진영과 승리한 팀을 선택해 주세요.'
                         : '조건에 맞는 내전이 없습니다.'}
                 </Empty>
             ) : (
@@ -298,6 +313,42 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
                         const expanded = expandedId === m.id;
                         const blue = sortByLane(m.participants.filter(pt => pt.side === 'blue'));
                         const red = sortByLane(m.participants.filter(pt => pt.side === 'red'));
+                        if (m.source === 'manual') {
+                            return (
+                                <RowWrap key={m.id} $side={m.winningSide}>
+                                    <ManualRow
+                                        $side={m.winningSide}
+                                        $expanded={expanded}
+                                        aria-expanded={expanded}
+                                        onClick={() => { setDetailError(''); setExpandedId(expanded ? null : m.id); }}
+                                    >
+                                        <WinBadge $side={m.winningSide}>{m.winningSide === 'blue' ? '블루 승' : '레드 승'}</WinBadge>
+                                        <span>{fmtFullDate(m.gameStart)}</span>
+                                        <DemoBadge>직접 기록</DemoBadge>
+                                        <span aria-hidden>{expanded ? '▲' : '▼'}</span>
+                                        <span className="lineup">블루 · {blue.map(nickOf).join(' / ')}</span>
+                                        <span className="lineup">레드 · {red.map(nickOf).join(' / ')}</span>
+                                    </ManualRow>
+                                    {expanded && (
+                                        <Expansion>
+                                            <LineupTable>
+                                                <thead><tr><th>라인</th><th>블루</th><th>레드</th></tr></thead>
+                                                <tbody>{blue.map((pt, i) => (
+                                                    <tr key={pt.position}><th scope="row">{pt.position}</th>
+                                                        <td>{nickOf(pt)}</td><td>{red[i] ? nickOf(red[i]) : '—'}</td>
+                                                    </tr>
+                                                ))}</tbody>
+                                            </LineupTable>
+                                            <MetaLine>직접 입력한 승패와 라인만 표시합니다. 챔피언·킬 스코어는 수집하지 않았습니다.</MetaLine>
+                                            <ExpansionActions>
+                                                {detailError && <span role="alert" className="err">{detailError}</span>}
+                                                <CompactButton onClick={() => handleDelete(m.id)}>기록 삭제</CompactButton>
+                                            </ExpansionActions>
+                                        </Expansion>
+                                    )}
+                                </RowWrap>
+                            );
+                        }
                         const blueKills = teamKills(m.participants, 'blue');
                         const redKills = teamKills(m.participants, 'red');
                         return (
@@ -382,7 +433,7 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
             {/* 초와이드 화면 전용 사이드 패널 — 본문(800px)·광고(±560px) 바깥 여백을 활용한다 */}
             {createPortal(
                 <>
-                    <SideFloat $pos="left">
+                    {!showDemos && <SideFloat $pos="left">
                         <h4>검색 결과</h4>
                         <BigStat className="tabular">{summaryGames}<small>판</small></BigStat>
                         {showRate && summaryGames > 0 && (
@@ -395,7 +446,7 @@ export const MatchList = ({ archive }: { archive: Archive }) => {
                             </>
                         )}
                         <p className="cond">{conditionText || '필터를 선택하면 조건별 승률이 표시됩니다.'}</p>
-                    </SideFloat>
+                    </SideFloat>}
                     <SideFloat $pos="right">
                         <h4>듀오 승률 랭킹</h4>
                         {duoStats.length === 0 ? (
@@ -625,6 +676,22 @@ const MatchRow = styled.button<{ $expanded?: boolean; $side: TeamSide }>`
         gap: 0.35rem;
         padding: 0.55rem 0.55rem;
     }
+`;
+
+const ManualRow = styled(MatchRow)`
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    .lineup { width: 100%; overflow-wrap: anywhere; }
+`;
+
+const LineupTable = styled.table`
+    font-size: 0.85rem;
+    text-align: left;
+    table-layout: fixed;
+    th, td { padding: 0.35rem; overflow-wrap: anywhere; }
+    th:first-child { width: 4rem; }
 `;
 
 const MetaCol = styled.span`

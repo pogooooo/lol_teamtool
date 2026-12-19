@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { manualMatchStatements } from '../functions/_lib/manualMatch.js';
 
 /*
  * 로컬 SQLite 저장소 (PLANNING.md 6.3 데이터 모델의 로컬 버전).
@@ -315,6 +316,18 @@ export const findAccountInGroup = (groupId, puuid) =>
 
 /* --- 매치 --- */
 
+export const insertManualMatch = (match) => {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+        const [insert] = manualMatchStatements(match).map(({ sql, args }) => db.prepare(sql).run(...args));
+        db.exec('COMMIT');
+        return insert.changes === 1;
+    } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+    }
+};
+
 export const hasMatch = (groupId, riotMatchId) =>
     !!db.prepare('SELECT 1 FROM matches WHERE group_id = ? AND riot_match_id = ?').get(groupId, riotMatchId);
 
@@ -551,7 +564,7 @@ export const listLaneStats = (groupId) =>
                SUM(CASE WHEN mp.side = m.winning_side THEN 1 ELSE 0 END) AS wins
         FROM match_participants mp
         JOIN matches m ON m.id = mp.match_id
-        WHERE m.group_id = ? AND mp.player_id IS NOT NULL
+        WHERE m.group_id = ? AND m.source != 'demo' AND mp.player_id IS NOT NULL
         GROUP BY mp.player_id, mp.position
     `).all(groupId);
 
@@ -662,18 +675,18 @@ export const addFeedback = ({ id, message, contact, clientId, sent }) =>
 
 /** 요약 통계 — 출전 횟수 등 고정 집계는 SQL로 계산 */
 export const groupStats = (groupId) => {
-    const total = db.prepare('SELECT COUNT(*) AS c FROM matches WHERE group_id = ?').get(groupId).c;
+    const total = db.prepare("SELECT COUNT(*) AS c FROM matches WHERE group_id = ? AND source != 'demo'").get(groupId).c;
     const top = db.prepare(`
         SELECT p.display_name AS name, COUNT(*) AS c
         FROM match_participants mp
         JOIN matches m ON m.id = mp.match_id
         JOIN players p ON p.id = mp.player_id
-        WHERE m.group_id = ? AND mp.player_id IS NOT NULL
+        WHERE m.group_id = ? AND m.source != 'demo' AND mp.player_id IS NOT NULL
         GROUP BY mp.player_id
         ORDER BY c DESC, p.display_name
         LIMIT 1
     `).get(groupId);
-    const latest = db.prepare('SELECT game_start FROM matches WHERE group_id = ? ORDER BY game_start DESC LIMIT 1').get(groupId);
+    const latest = db.prepare("SELECT game_start FROM matches WHERE group_id = ? AND source != 'demo' ORDER BY game_start DESC LIMIT 1").get(groupId);
     return {
         totalMatches: total,
         topPlayerName: top?.name ?? null,
@@ -690,7 +703,7 @@ export const playerRankings = (groupId) =>
             COALESCE(SUM(CASE WHEN mp.side = m.winning_side THEN 1 ELSE 0 END), 0) AS wins
         FROM players p
         LEFT JOIN match_participants mp ON mp.player_id = p.id
-        LEFT JOIN matches m ON m.id = mp.match_id
+        LEFT JOIN matches m ON m.id = mp.match_id AND m.source != 'demo'
         WHERE p.group_id = ?
         GROUP BY p.id
         ORDER BY games DESC, p.display_name
