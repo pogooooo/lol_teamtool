@@ -1,16 +1,49 @@
-# React + Vite
+# 팀툴
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+롤 내전 참가자의 티어와 포지션을 기준으로 팀을 나누는 사이트
 
-Currently, two official plugins are available:
+[팀 빌더](https://lol-teamtool.pages.dev/#/builder) · [10명 예시로 실행](https://lol-teamtool.pages.dev/#/demo)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 사용 방법
 
-## React Compiler
+### 1. 명단 입력
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+참가자의 이름을 입력한 후 `Enter` 키를 누른다.
+참가자가 여러 명일 경우 `단풍 구름 노을 바다 별빛`과 같이 띄어쓰기로 구분한다.
 
-## Expanding the ESLint configuration
+### 2. 티어 및 라인 설정
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+참가자의 이름을 클릭하거나 카드를 우클릭하면 티어 및 희망 라인을 설정할 수 있다.
+
+- **기본 티어 지정**에서 아이언부터 챌린저까지 선택할 수 있다. 아이언부터 다이아몬드까지는 1~4단계 중 하나를 선택한다.
+- **희망 라인**은 탑, 정글, 미드, 원딜, 서포터 중에서 선택한다. 여러 개를 선택할 경우 누른 순서대로 1지망, 2지망이 된다. 선택한 라인을 다시 누르면 해제된다.
+
+### 3. 팀 분배 및 결과 공유
+
+**자동 분배**를 누른 후 팀별 총점과 라인별 점수를 확인한다.
+직접 변경할 경우 참가자 카드를 원하는 위치로 옮긴다. **팀 화면 복사**를 누르면 결과를 채팅창에 붙여 넣을 수 있다.
+
+## 팀 분배 기준
+
+두 팀의 총점이 같더라도 같은 라인에 배정된 참가자 간의 티어 차이가 크면 균형이 무너질 수 있다.
+
+아래는 라인별 점수를 가정한 예시이다.
+
+| 팀 | 탑 | 정글 | 미드 | 원딜 | 서포터 | 총점 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1팀 | 20 | 20 | **10** | 25 | 25 | 100 |
+| 2팀 | 15 | 15 | **30** | 20 | 20 | 100 |
+
+이 경우 두 팀의 총점은 100점으로 같지만 미드는 20점 차이가 난다.
+
+[balanceTeams](src/services/balance.ts)에서는 참가자의 자리를 서로 바꿔 가며 팀별 총점 차이와 라인별 점수 차이를 계산한다.
+두 기준의 허용 범위를 가장 적게 벗어난 조합을 먼저 고른다. 해당하는 조합이 여러 개일 경우 희망 라인과 지망 순서를 반영한 점수가 높은 조합을 우선한다.
+
+## 실행 방법
+
+```sh
+npm ci
+npm run dev
+```
+
+API 서버를 사용할 경우 별도 터미널에서 `npm run server`를 실행한다. 기본 포트는 `5175`이다.
